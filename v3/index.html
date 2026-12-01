@@ -123,7 +123,18 @@ header{position:sticky;top:0;z-index:30;background:rgba(10,31,30,.86);backdrop-f
 @keyframes thunk{from{scale:1.6;opacity:0}to{scale:1;opacity:1}}
 @media (max-width:520px){.slip{font-size:.6rem;padding:10px 10px 22px}.slip-head strong{font-size:.95rem}.hero .leg .s{display:none}.stamp{font-size:.95rem}.slip-row{gap:12px;width:100%}}
 
-/* ementa VIP (image 3 layout) */
+/* ementa VIP (image 3 layout, simplified to one plate per house) */
+.plates{list-style:none;margin:26px 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plate{position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:10px;border:1px dashed var(--line);border-radius:14px;padding:18px 16px 16px;background:rgba(7,22,21,.35);text-align:center;transition:transform .2s,border-color .2s}
+.plate:hover{transform:translateY(-3px);border-color:#3a6a5c}
+.plate.top{border:2px solid var(--gold);background:linear-gradient(160deg,rgba(240,178,58,.12),rgba(7,22,21,.35) 70%)}
+.plate .ribbon{left:50%;translate:-50% 0;white-space:nowrap}
+.plate-vip{font-family:var(--display);font-weight:900;font-size:2.4rem;line-height:1;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.plate-d{font-size:.88rem;color:var(--chalk-dim)}
+.plate-act{display:grid;gap:8px}
+.plate-act .btn{padding:.6em 1em;font-size:.86rem;white-space:normal}
+@media (max-width:1000px){.plates{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.plates{grid-template-columns:1fr}}
 .board{border:10px solid var(--wood);border-radius:12px;background:var(--panel);box-shadow:inset 0 0 90px rgba(0,0,0,.38),0 30px 60px -30px rgba(0,0,0,.8);padding:36px clamp(16px,4vw,48px) 28px}
 .board-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;border-bottom:2px dashed var(--line);padding-bottom:18px}
 .board-title h2{font-size:clamp(2.3rem,5.5vw,3.6rem)}
@@ -170,7 +181,11 @@ header{position:sticky;top:0;z-index:30;background:rgba(10,31,30,.86);backdrop-f
 .rank.best .n{color:var(--gold)}
 .rank .nm{font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rank .v{font-family:var(--mono);font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
-.rank .v.neg{color:var(--red)}
+.rank .v{color:var(--chalk-dim)}
+.rank .v em{font-style:normal}
+.g-t{color:var(--green)}.r-t{color:var(--red)}
+.rank .bar.split-bar{display:flex}
+.rank .bar.split-bar s{display:block;flex:1;height:100%;background:var(--red);opacity:.75;text-decoration:none}
 .rank .bar{grid-column:2/4;height:4px;border-radius:4px;background:#1d2a25;overflow:hidden}
 .rank .bar i{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .rank .bar i.neg{background:var(--red)}
@@ -292,7 +307,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
         </div>
         <div class="proof">
           <div><b><span class="ph" data-kpi="rate">00%</span></b><span>taxa de green (30 dias)</span></div>
-          <div><b><span class="ph" data-kpi="units">+00u</span></b><span>lucro em unidades</span></div>
+          <div><b><span class="ph" data-kpi="gr">00 / 00</span></b><span>greens / reds (30 dias)</span></div>
         </div>
         <ul class="feats"><li>Tips diárias</li><li>Boletins prontos</li><li>Análises</li><li>Resultados à vista</li></ul>
       </div>
@@ -303,13 +318,13 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
             <div class="slip-head"><strong>Múltipla</strong><span>#0413</span></div>
             <div class="leg"><span class="m">Frankfurt – Leipzig</span><span class="s">+2.5 golos</span><span class="o">1.58</span></div>
             <div class="leg"><span class="m">Arsenal – Chelsea</span><span class="s">Ambas marcam</span><span class="o">1.67</span></div>
-            <div class="slip-total"><span>Odd 2.64</span><span>1u</span></div>
+            <div class="slip-total"><span>Odd 2.64</span></div>
             <div class="stamp">✓ GREEN</div>
           </div>
           <div class="slip r2">
             <div class="slip-head"><strong>Simples</strong><span>#0410</span></div>
             <div class="leg"><span class="m">Sporting – Moreirense</span><span class="s">Sporting −1.5</span><span class="o">1.80</span></div>
-            <div class="slip-total"><span>Odd 1.80</span><span>2u</span></div>
+            <div class="slip-total"><span>Odd 1.80</span></div>
             <div class="stamp">✓ GREEN</div>
           </div>
         </div>
@@ -326,8 +341,8 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
           <h2>A ementa VIP</h2>
           <span class="hand">VIP grátis, por conta da casa</span>
         </div>
-        <p class="board-intro">Faz um <b style="color:var(--chalk)">novo registo</b> numa destas casas pelo nosso link e ganhas acesso grátis ao grupo VIP. Toca numa casa para ver os passos.</p>
-        <ul class="menu" id="menu"></ul>
+        <p class="board-intro">Novo registo numa destas casas = acesso grátis ao VIP.</p>
+        <ul class="plates" id="menu"></ul>
         <div class="board-foot"><span>+18 · Só contas novas. Aplicam-se os termos de cada casa.</span><span class="hand" style="font-size:1.25rem">bom proveito</span></div>
       </div>
     </div>
@@ -340,8 +355,8 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
         <div class="rv">
           <p class="eyebrow">Transparência</p>
           <h2 style="margin-top:10px">Os nossos <em>resultados</em></h2>
-          <div class="big" id="resTotal">+00u</div>
-          <p class="lead" id="resSub">Lucro em unidades nos últimos 6 meses (1u por aposta).</p>
+          <div class="big" id="resTotal">00%</div>
+          <p class="lead" id="resSub">Taxa de green nos últimos 6 meses: <b class="g-t">00 greens</b> e <b class="r-t">00 reds</b>.</p>
           <p class="disc">Resultados passados não garantem resultados futuros. Aposta só o que podes perder.</p>
           <p style="margin-top:22px"><b><span data-members>2.800+</span> membros na Tasca</b></p>
         </div>
@@ -383,7 +398,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
       <div class="faq">
         <details open><summary>Como ganho o VIP grátis?</summary><p>Cria uma conta nova numa casa parceira pelo nosso link, usa o código da Tasca e faz o depósito mínimo. Depois fala connosco no Telegram e entras no grupo VIP. Fairpari dá 3 meses, DBbet 1 mês, Betandyou e Casino Portugal 1 semana.</p></details>
         <details><summary>Posso juntar várias casas?</summary><p>Sim. Cada casa nova soma o seu tempo de VIP.</p></details>
-        <details><summary>O que é uma unidade (u)?</summary><p>É a forma de medir a stake sem falar em euros. 1u é 1% da tua banca. Se a tua banca for 500 €, uma aposta de 2u é 10 €.</p></details>
+        <details><summary>Como contam os resultados?</summary><p>Cada boletim fica marcado como green (ganho), red (perdido) ou nula. A taxa de green é o número de greens a dividir pelo total de greens e reds. As nulas não contam.</p></details>
         <details><summary>Como carrego os boletins?</summary><p>Em cada aposta há um código de boletim. Copias o código, abres Boletim → Carregar boletim na app da casa, colas e a aposta fica pronta.</p></details>
         <details><summary>Garantem lucro?</summary><p>Não. Ninguém pode garantir lucro em apostas. Mostramos todos os resultados, greens e reds. Aposta só o que podes perder.</p></details>
       </div>
@@ -460,7 +475,7 @@ var CONFIG = {
 };
 
 /* Boletins de reserva: usados quando data/boletins.json não carrega (por ex. ao abrir o ficheiro diretamente). */
-var FALLBACK = {"exemplo":true,"membros":"2.800+","meses":[{"nome":"Dezembro 2026","unidades":null},{"nome":"Novembro 2026","unidades":null},{"nome":"Outubro 2026","unidades":null},{"nome":"Setembro 2026","unidades":null},{"nome":"Agosto 2026","unidades":null},{"nome":"Julho 2026","unidades":null}],"boletins":[{"id":"0413","data":"2026-12-01","hora":"16:30","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Frankfurt – Leipzig","mercado":"+2.5 golos","odd":1.58},{"jogo":"Arsenal – Chelsea","mercado":"Ambas marcam","odd":1.67}],"odd":2.64,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO1"}],"resultado":"green"},{"id":"0414","data":"2026-12-01","hora":"20:15","tipo":"Simples","live":false,"canal":"vip","pernas":[{"jogo":"Sporting – Moreirense","mercado":"Sporting −1.5","odd":1.8}],"odd":1.8,"stake":2,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO2"}],"resultado":"green"},{"id":"0415","data":"2026-12-01","hora":"21:00","tipo":"Simples","live":true,"canal":"vip","pernas":[{"jogo":"Inter – Napoli","mercado":"Menos de 2.5 golos","odd":1.95}],"odd":1.95,"stake":1,"codigos":[],"resultado":"red"},{"id":"0410","data":"2026-11-30","hora":"15:00","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Benfica – Braga","mercado":"Benfica vence","odd":1.62},{"jogo":"Porto – Vitória","mercado":"+1.5 golos","odd":1.3},{"jogo":"Gil Vicente – Arouca","mercado":"Dupla hipótese 1X","odd":1.45}],"odd":3.05,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO3"}],"resultado":"green"},{"id":"0411","data":"2026-11-30","hora":"17:30","tipo":"Simples","live":false,"canal":"vip","pernas":[{"jogo":"Real Madrid – Sevilha","mercado":"Mais de 3.5 golos","odd":2.05}],"odd":2.05,"stake":1,"codigos":[],"resultado":"nula"},{"id":"0408","data":"2026-11-29","hora":"18:45","tipo":"Simples","live":false,"canal":"free","pernas":[{"jogo":"Liverpool – Aston Villa","mercado":"Liverpool vence","odd":1.55}],"odd":1.55,"stake":2,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO4"}],"resultado":"green"}]};
+var FALLBACK = {"exemplo":true,"membros":"2.800+","meses":[{"nome":"Dezembro 2026","greens":null,"reds":null},{"nome":"Novembro 2026","greens":null,"reds":null},{"nome":"Outubro 2026","greens":null,"reds":null},{"nome":"Setembro 2026","greens":null,"reds":null},{"nome":"Agosto 2026","greens":null,"reds":null},{"nome":"Julho 2026","greens":null,"reds":null}],"boletins":[{"id":"0413","data":"2026-12-01","hora":"16:30","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Frankfurt – Leipzig","mercado":"+2.5 golos","odd":1.58},{"jogo":"Arsenal – Chelsea","mercado":"Ambas marcam","odd":1.67}],"odd":2.64,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO1"}],"resultado":"green"},{"id":"0414","data":"2026-12-01","hora":"20:15","tipo":"Simples","live":false,"canal":"vip","pernas":[{"jogo":"Sporting – Moreirense","mercado":"Sporting −1.5","odd":1.8}],"odd":1.8,"stake":2,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO2"}],"resultado":"green"},{"id":"0415","data":"2026-12-01","hora":"21:00","tipo":"Simples","live":true,"canal":"vip","pernas":[{"jogo":"Inter – Napoli","mercado":"Menos de 2.5 golos","odd":1.95}],"odd":1.95,"stake":1,"codigos":[],"resultado":"red"},{"id":"0410","data":"2026-11-30","hora":"15:00","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Benfica – Braga","mercado":"Benfica vence","odd":1.62},{"jogo":"Porto – Vitória","mercado":"+1.5 golos","odd":1.3},{"jogo":"Gil Vicente – Arouca","mercado":"Dupla hipótese 1X","odd":1.45}],"odd":3.05,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO3"}],"resultado":"green"},{"id":"0411","data":"2026-11-30","hora":"17:30","tipo":"Simples","live":false,"canal":"vip","pernas":[{"jogo":"Real Madrid – Sevilha","mercado":"Mais de 3.5 golos","odd":2.05}],"odd":2.05,"stake":1,"codigos":[],"resultado":"nula"},{"id":"0408","data":"2026-11-29","hora":"18:45","tipo":"Simples","live":false,"canal":"free","pernas":[{"jogo":"Liverpool – Aston Villa","mercado":"Liverpool vence","odd":1.55}],"odd":1.55,"stake":2,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO4"}],"resultado":"green"}]};
 
 (function(){
   var $ = function(s,r){return (r||document).querySelector(s)}, $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -476,31 +491,16 @@ var FALLBACK = {"exemplo":true,"membros":"2.800+","meses":[{"nome":"Dezembro 202
   var tgIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4z"/></svg>';
 
   /* ---- Ementa VIP ---- */
-  $("#menu").innerHTML = CONFIG.casas.map(function(c,i){
-    var codeStep = c.codigo ? 'Usa o código <b>'+esc(c.codigo)+'</b> <button class="tag vip" style="cursor:pointer;background:none" data-copy="'+esc(c.codigo)+'">copiar</button> e faz o depósito mínimo de <b>'+esc(c.deposito)+'</b>.' : 'Não precisas de código. Faz o depósito mínimo de <b>'+esc(c.deposito)+'</b>.';
-    return '<li class="dish'+(i===0?' open':'')+'" id="ementa-'+c.id+'">'+
-      '<button class="dish-top" aria-expanded="'+(i===0)+'" aria-controls="dm-'+c.id+'">'+
-        '<span class="t">'+esc(c.nome)+(c.destaque?'<span class="tag top">Melhor oferta</span>':'')+'<span class="tag vip">VIP</span></span>'+
-        '<span class="dots"></span><span class="when">'+esc(c.vip)+' grátis</span><span class="chev" aria-hidden="true">+</span>'+
-      '</button>'+
-      '<div class="dish-body">'+
-        '<p class="d">Um novo registo na <b>'+esc(c.nome)+'</b> pelo nosso link dá-te acesso grátis ao VIP durante <b>'+esc(c.vip)+'</b>.</p>'+
-        '<div class="dish-more" id="dm-'+c.id+'"><div><ol class="recipe">'+
-          '<li><span>Cria uma <b>conta nova</b> na '+esc(c.nome)+' pelo botão abaixo.</span></li>'+
-          '<li><span>'+codeStep+'</span></li>'+
-          '<li><span>Entra no grupo e pede o teu acesso. Ficas com <b>'+esc(c.vip)+' de VIP</b>.</span></li>'+
-        '</ol></div></div>'+
-        '<div class="dish-actions">'+
-          '<a class="btn solid" href="'+esc(c.link)+'" target="_blank" rel="noopener sponsored">'+esc(c.vipLongo)+'</a>'+
-          '<a class="btn ghost" href="'+esc(CONFIG.grupoVip)+'" target="_blank" rel="noopener">'+tgIcon+'Entrar no grupo</a>'+
-        '</div>'+
+  $("#menu").innerHTML = CONFIG.casas.map(function(c){
+    return '<li class="plate'+(c.destaque?' top':'')+'">'+(c.destaque?'<span class="ribbon">Melhor oferta</span>':'')+
+      '<div class="plogo"><img src="'+esc(c.logo)+'" alt="'+esc(c.nome)+'" width="200" height="56"></div>'+
+      '<p class="plate-vip">'+esc(c.vip)+'</p>'+
+      '<p class="plate-d">de VIP grátis com um novo registo na '+esc(c.nome)+'</p>'+
+      '<div class="plate-act">'+
+        '<a class="btn solid" href="'+esc(c.link)+'" target="_blank" rel="noopener sponsored">'+esc(c.vip)+' de VIP grátis</a>'+
+        '<a class="btn ghost" href="'+esc(CONFIG.grupoVip)+'" target="_blank" rel="noopener">'+tgIcon+'Entrar no grupo</a>'+
       '</div></li>';
   }).join("");
-  $$(".dish-top").forEach(function(b){b.addEventListener("click",function(){
-    var li=b.closest(".dish"), open=!li.classList.contains("open");
-    $$(".dish.open").forEach(function(o){o.classList.remove("open");$(".dish-top",o).setAttribute("aria-expanded","false")});
-    if(open){li.classList.add("open");b.setAttribute("aria-expanded","true")}
-  })});
 
   /* ---- Parceiros ---- */
   $("#houses").innerHTML = CONFIG.casas.map(function(c){
@@ -519,8 +519,8 @@ var FALLBACK = {"exemplo":true,"membros":"2.800+","meses":[{"nome":"Dezembro 202
   }).join("");
 
   /* ---- Resultados + boletins (do bot) ---- */
-  function fmtU(v){return (v>0?"+":v<0?"−":"")+Math.abs(Math.round(v*10)/10).toString().replace(".",",")+"u"}
-  function profit(s){var st=+s.stake||0;return s.resultado==="green"?st*((+s.odd||1)-1):s.resultado==="red"?-st:0}
+  function pct(g,r){return g+r?Math.round(g/(g+r)*100):0}
+  function count(list){var g=0,r=0;list.forEach(function(b){if(b.resultado==="green")g++;else if(b.resultado==="red")r++});return {g:g,r:r}}
   var MESES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
   function dayLabel(d,today){var dt=new Date(d+"T12:00:00"),t=new Date(today+"T12:00:00"),diff=Math.round((t-dt)/864e5);
     if(diff===0)return"Hoje";if(diff===1)return"Ontem";return dt.getDate()+" "+MESES[dt.getMonth()].slice(0,3)}
@@ -528,14 +528,21 @@ var FALLBACK = {"exemplo":true,"membros":"2.800+","meses":[{"nome":"Dezembro 202
 
   function render(D){
     if(D.membros)$$("[data-members]").forEach(function(e){e.textContent=D.membros});
-    var meses=D.meses||[], real=meses.some(function(m){return typeof m.unidades==="number"});
-    var total=meses.reduce(function(a,m){return a+(+m.unidades||0)},0);
-    var tEl=$("#resTotal"); tEl.textContent=real?fmtU(total):"+00u";
-    var list=real?meses.slice().sort(function(a,b){return (b.unidades||0)-(a.unidades||0)}):meses;
-    var maxV=Math.max(1,Math.max.apply(null,meses.map(function(m){return Math.abs(+m.unidades||0)})));
-    $("#ranks").innerHTML=list.map(function(m,i){var v=+m.unidades||0,neg=v<0;
+    var meses=(D.meses||[]).slice();
+    // sem meses preenchidos e com dados reais: calcula a partir dos boletins
+    if(!D.exemplo&&!meses.some(function(m){return typeof m.greens==="number"})&&(D.boletins||[]).length){
+      var by={};(D.boletins||[]).forEach(function(b){var k=b.data.slice(0,7);(by[k]=by[k]||[]).push(b)});
+      meses=Object.keys(by).sort().reverse().slice(0,6).map(function(k){var c=count(by[k]);return {nome:MESES[+k.slice(5,7)-1].replace(/^./,function(x){return x.toUpperCase()})+" "+k.slice(0,4),greens:c.g,reds:c.r}});
+    }
+    var real=meses.some(function(m){return typeof m.greens==="number"});
+    var G=0,R=0;meses.forEach(function(m){G+=+m.greens||0;R+=+m.reds||0});
+    $("#resTotal").textContent=real?pct(G,R)+"%":"00%";
+    if(real)$("#resSub").innerHTML='Taxa de green nos últimos 6 meses: <b class="g-t">'+G+' greens</b> e <b class="r-t">'+R+' reds</b>.';
+    var list=real?meses.slice().sort(function(a,b){return pct(b.greens,b.reds)-pct(a.greens,a.reds)}):meses;
+    $("#ranks").innerHTML=list.map(function(m,i){var g=+m.greens||0,r=+m.reds||0,p=pct(g,r);
       return '<li class="rank'+(i===0?' best':'')+'"><span class="n">'+(i+1)+'</span><span class="nm">'+esc(m.nome)+(i===0?' <span class="tag vip">Melhor mês</span>':'')+'</span>'+
-        '<span class="v'+(neg?' neg':'')+'">'+(real?fmtU(v):"+00u")+'</span><span class="bar"><i class="'+(neg?'neg':'')+'" data-w="'+(real?Math.abs(v)/maxV*100:0)+'"></i></span></li>'}).join("");
+        '<span class="v">'+(real?'<em class="g-t">'+g+' G</em> · <em class="r-t">'+r+' R</em> · '+p+'%':'<em class="g-t">00 G</em> · <em class="r-t">00 R</em> · 00%')+'</span>'+
+        '<span class="bar split-bar"><i data-w="'+(real?p:0)+'"></i>'+(real&&g+r?'<s></s>':'')+'</span></li>'}).join("");
     setTimeout(function(){$$("#ranks .bar i").forEach(function(i){i.style.width=i.getAttribute("data-w")+"%"})},200);
 
     var bs=(D.boletins||[]).slice().sort(function(a,b){return (b.data+b.hora).localeCompare(a.data+a.hora)});
@@ -545,20 +552,20 @@ var FALLBACK = {"exemplo":true,"membros":"2.800+","meses":[{"nome":"Dezembro 202
     $("#exNote").hidden=!D.exemplo;
     // KPIs do topo (últimos 30 dias), só com dados reais
     if(!D.exemplo&&bs.length){var cut=new Date(Date.now()-30*864e5).toISOString().slice(0,10),rec=bs.filter(function(b){return b.data>=cut&&(b.resultado==="green"||b.resultado==="red")});
-      if(rec.length){var g=rec.filter(function(b){return b.resultado==="green"}).length,u=rec.reduce(function(a,b){return a+profit(b)},0);
-        $$("[data-kpi]").forEach(function(e){e.classList.remove("ph");e.textContent=e.getAttribute("data-kpi")==="rate"?Math.round(g/rec.length*100)+"%":fmtU(u)})}}
+      if(rec.length){var c=count(rec);
+        $$("[data-kpi]").forEach(function(e){e.classList.remove("ph");e.textContent=e.getAttribute("data-kpi")==="rate"?pct(c.g,c.r)+"%":c.g+" / "+c.r})}}
     var daysEl=$("#days");
     daysEl.innerHTML=days.map(function(d,i){return '<button type="button" data-day="'+d+'" aria-pressed="'+(i===0)+'">'+dayLabel(d,today)+'</button>'}).join("");
     function showDay(d){
       $$("button",daysEl).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-day")===d)});
       var ds=bs.filter(function(b){return b.data===d}).sort(function(a,b){return a.hora.localeCompare(b.hora)});
-      var g=ds.filter(function(b){return b.resultado==="green"}).length,r=ds.filter(function(b){return b.resultado==="red"}).length,u=ds.reduce(function(a,b){return a+profit(b)},0);
-      $("#daySum").innerHTML='<span><b>'+ds.length+'</b> boletins</span><span class="g"><b class="g">'+g+'</b> greens</span><span class="rd"><b class="rd">'+r+'</b> reds</span><span>Saldo <b class="'+(u>=0?'g':'rd')+'">'+fmtU(u)+'</b></span>';
+      var c=count(ds),g=c.g,r=c.r;
+      $("#daySum").innerHTML='<span><b>'+ds.length+'</b> boletins</span><span class="g"><b class="g">'+g+'</b> greens</span><span class="rd"><b class="rd">'+r+'</b> reds</span>'+(g+r?'<span>Taxa de green <b class="'+(g>=r?'g':'rd')+'">'+pct(g,r)+'%</b></span>':'');
       $("#slips").innerHTML=ds.length?ds.map(function(s){var st=STAMP[s.resultado]||STAMP.pendente;
         return '<article class="slip"><div class="slip-head"><strong>'+esc(s.tipo||"Aposta")+'</strong><span>#'+esc(s.id)+' · '+esc(s.hora)+'</span></div>'+
           '<div class="meta">'+(s.live?'<span class="chip live">● Live</span>':'')+'<span class="chip'+(s.canal==="vip"?' vip':'')+'">'+(s.canal==="vip"?"VIP":"Grátis")+'</span><span class="stamp '+st[1]+'">'+st[0]+'</span></div>'+
           (s.pernas||[]).map(function(p){return '<div class="leg"><span class="m">'+esc(p.jogo)+'</span><span class="s">'+esc(p.mercado)+'</span><span class="o">'+(+p.odd).toFixed(2)+'</span></div>'}).join("")+
-          '<div class="slip-total"><span>Odd '+(+s.odd).toFixed(2)+'</span><span>'+esc(s.stake)+'u</span></div>'+
+          '<div class="slip-total"><span>Odd '+(+s.odd).toFixed(2)+'</span></div>'+
           ((s.codigos||[]).length?'<div class="codes">'+s.codigos.map(function(c){return '<button type="button" data-copy="'+esc(c.codigo)+'" aria-label="Copiar código '+esc(c.codigo)+'"><span>'+esc(c.casa)+'</span>'+esc(c.codigo)+'</button>'}).join("")+'</div>':'')+
           '</article>'}).join(""):'<p class="empty">Ainda não há boletins neste dia.</p>';
     }
