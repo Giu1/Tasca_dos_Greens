@@ -45,3 +45,11 @@ Todas cortadas do logótipo mestre (`logo-master.jpg`):
 `logo-nav.png` (emblema redondo do menu), `crest-1024.jpg` / `crest-512.jpg` (emblema),
 `hero-bg.jpg` (fundo desfocado do topo), `og-image.jpg` (1200×630, partilhas),
 `telegram-avatar-640.jpg` / `-1024.jpg` (foto do canal, já com margem para o recorte redondo).
+
+## Promoção especial 48h (pop-up)
+No `CONFIG.promo` do `index.html`:
+- `ativo: true` / `false` liga ou desliga o pop-up.
+- `inicio` (data e hora de início) e `horas` (48). Antes do início mostra "Abre em", durante mostra "Fecha em", depois desaparece sozinho.
+- `link`: link do grupo especial (ainda `https://t.me/`).
+- Para testar sem mexer no ficheiro: `?promo=on` ou `?promo=off` no fim do link.
+Quem fecha o pop-up fica com um botão pequeno no canto para o voltar a abrir.

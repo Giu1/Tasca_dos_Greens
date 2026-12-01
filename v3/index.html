@@ -284,6 +284,35 @@ header{position:sticky;top:0;z-index:30;background:rgba(10,31,30,.86);backdrop-f
 @media (max-width:1000px){.house{grid-template-columns:180px 1fr}.h-act{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:center}.dep{grid-column:1/-1}}
 @media (max-width:640px){.house{grid-template-columns:1fr;padding:22px 16px 16px}.h-act{grid-template-columns:1fr}}
 
+/* promo overlay (48h special) */
+.promo{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px}
+.promo[hidden],.promo-pill[hidden]{display:none}
+.promo-bg{position:absolute;inset:0;background:rgba(3,10,10,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .3s both}
+.promo-card{position:relative;width:min(480px,100%);max-height:calc(100dvh - 32px);overflow:auto;text-align:center;border-radius:22px;padding:28px 24px 20px;background:radial-gradient(120% 60% at 50% 0%,rgba(240,178,58,.22),transparent 60%),linear-gradient(180deg,#12302b,#0a1f1e);border:2px solid var(--gold);box-shadow:0 0 0 6px rgba(240,178,58,.1),0 40px 80px -20px rgba(0,0,0,.9);animation:popIn .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0;scale:.9;translate:0 20px}}
+.promo-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--chalk);font-size:1.4rem;line-height:1;cursor:pointer}
+.promo-crest{width:96px;height:96px;margin:0 auto;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 30px rgba(240,178,58,.45)}
+.promo-tag{margin-top:14px}
+.promo h2{font-size:clamp(2.4rem,9vw,3.4rem);margin-top:6px;color:var(--chalk)}
+.promo-lede{color:var(--chalk-dim);margin-top:8px;font-size:.98rem}
+.promo-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;text-align:left}
+.promo-list li{display:grid;grid-template-columns:26px 1fr;gap:2px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(7,22,21,.45)}
+.promo-list li::before{content:"✓";grid-row:1/3;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:#0b231b;font-weight:800;font-size:.8rem}
+.promo-list b{font-size:.95rem}
+.promo-list span{font-size:.82rem;color:var(--chalk-dim);grid-column:2}
+.promo-when{margin-top:18px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--chalk-dim)}
+.promo-clock{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.promo-clock div{min-width:76px;border-radius:12px;padding:8px 6px;background:#071615;border:1px solid rgba(240,178,58,.4)}
+.promo-clock b{display:block;font-family:var(--display);font-weight:900;font-size:2.4rem;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.promo-clock span{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--chalk-dim)}
+.promo-cta{width:100%;margin-top:18px;font-size:1rem;padding:.9em 1.2em;white-space:normal}
+.promo-later{margin-top:8px;background:none;border:0;color:var(--chalk-dim);font:500 .88rem var(--body);text-decoration:underline;cursor:pointer;padding:6px}
+.promo-rg{font-size:.72rem;color:#7f8d84;margin-top:4px}
+.promo-pill{position:fixed;z-index:40;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;border:1px solid var(--gold);background:rgba(7,22,21,.94);color:var(--chalk);border-radius:999px;padding:10px 16px;font:700 .85rem var(--body);cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+.promo-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(240,178,58,.25);animation:pulse 2s infinite}
+@media (max-width:420px){.promo-clock div{min-width:64px}.promo-clock b{font-size:2rem}.promo-card{padding:24px 16px 16px}}
+
 /* faq + final + footer */
 .faq{display:grid;gap:10px;max-width:820px;margin:0 auto}
 details{border:1px solid var(--line);border-radius:12px;background:rgba(22,52,40,.4)}
@@ -467,6 +496,29 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- PROMOÇÃO ESPECIAL 48H (liga/desliga em CONFIG.promo) -->
+<div class="promo" id="promo" hidden>
+  <div class="promo-bg" data-promo-close></div>
+  <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+    <button class="promo-x" type="button" data-promo-close aria-label="Fechar">×</button>
+    <img class="promo-crest" src="img/crest-512.jpg" alt="" width="120" height="120">
+    <p class="eyebrow promo-tag" id="promoTag">Especial da época · só 48 horas</p>
+    <h2 id="promoTitle">Mesa Privada 48H</h2>
+    <p class="promo-lede">Um grupo exclusivo, aberto só durante 2 dias. Mais boletins do que em qualquer outro grupo da Tasca.</p>
+    <ul class="promo-list">
+      <li><b>Mais boletins</b><span>do que o canal grátis e o VIP juntos</span></li>
+      <li><b>Feedback ao extremo</b><span>análise, acompanhamento e respostas em cada aposta</span></li>
+      <li><b>Só 48 horas</b><span>quando o tempo acaba, o grupo fecha</span></li>
+    </ul>
+    <p class="promo-when" id="promoWhen">Acaba em</p>
+    <div class="promo-clock" id="promoClock" aria-live="off"><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
+    <a class="btn solid promo-cta" id="promoCta" href="https://t.me/" target="_blank" rel="noopener">Quero entrar na Mesa Privada</a>
+    <button class="promo-later" type="button" data-promo-close>Agora não</button>
+    <p class="promo-rg">+18 · Joga com responsabilidade.</p>
+  </div>
+</div>
+<button class="promo-pill" id="promoPill" type="button" hidden><span class="dot"></span><span id="promoPillTxt">Mesa Privada 48H</span></button>
+
 <script>
 /* ============================================================
    CONFIG · edita aqui. Casas, ofertas, links e Telegram.
@@ -474,6 +526,15 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 var CONFIG = {
   telegram: "https://t.me/",          // link do canal grátis
   grupoVip: "https://t.me/",          // link para pedir a entrada no VIP (bot ou conta de suporte)
+  // PROMOÇÃO ESPECIAL (pop-up). ativo:false desliga tudo. Também dá para testar com ?promo=on / ?promo=off no link.
+  promo: {
+    ativo: true,
+    inicio: "2026-12-02T00:00:00+00:00",   // começo (hora de Lisboa no inverno = +00:00)
+    horas: 48,                             // duração
+    link: "https://t.me/",                 // link para entrar no grupo especial
+    titulo: "Mesa Privada 48H",
+    etiqueta: "Especial da época"
+  },
   dados: "data/boletins.json",        // ficheiro que o bot de boletins vai atualizar
   casas: [
     { id:"fairpari", cor:"#2f7bff", nome:"Fairpari", logo:"img/partners/fairpari.jpg", tag:"Recomendada", destaque:true,
@@ -630,6 +691,33 @@ var FALLBACK = {"exemplo":true,"atualizado":"2026-12-01T22:30:00Z","membros":"2.
     if(days.length)showDay(days[0]);else{$("#slips").innerHTML='<p class="empty">Os boletins do dia aparecem aqui.</p>'}
   }
   fetch(CONFIG.dados,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){render(FALLBACK)});
+
+  /* ---- Promoção especial 48h ---- */
+  (function(){
+    var P=CONFIG.promo||{}, q=(location.search.match(/[?&]promo=(on|off)/)||[])[1];
+    var on = q ? q==="on" : !!P.ativo; if(!on) return;
+    var start=Date.parse(P.inicio)||Date.now(), end=start+(+P.horas||48)*36e5;
+    if(q==="on" && Date.now()>=end){start=Date.now();end=start+(+P.horas||48)*36e5}
+    if(Date.now()>=end) return;
+    var box=$("#promo"), pill=$("#promoPill"), KEY="tdg-promo-fechado-"+start;
+    $("#promoTitle").textContent=P.titulo||"Mesa Privada 48H"; $("#promoPillTxt").textContent=P.titulo||"Mesa Privada 48H";
+    if(P.etiqueta)$("#promoTag").textContent=P.etiqueta+" · só "+(+P.horas||48)+" horas";
+    $("#promoCta").href=P.link||CONFIG.telegram;
+    function pad(n){return (n<10?"0":"")+n}
+    function tick(){var now=Date.now(), before=now<start, t=Math.max(0,(before?start:end)-now);
+      if(!before&&t<=0){box.hidden=true;pill.hidden=true;clearInterval(iv);return}
+      $("#promoWhen").textContent=before?"Abre em":"Fecha em";
+      var h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3),b=$$("#promoClock b");
+      b[0].textContent=pad(h);b[1].textContent=pad(m);b[2].textContent=pad(s);}
+    function open(){box.hidden=false;pill.hidden=true;document.body.style.overflow="hidden";setTimeout(function(){$("#promoCta").focus()},50)}
+    function close(){box.hidden=true;pill.hidden=false;document.body.style.overflow="";try{sessionStorage.setItem(KEY,"1")}catch(e){}}
+    $$("[data-promo-close]").forEach(function(b){b.addEventListener("click",close)});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close()});
+    pill.addEventListener("click",open);
+    tick(); var iv=setInterval(tick,1000);
+    var seen=false;try{seen=sessionStorage.getItem(KEY)==="1"}catch(e){}
+    if(seen) pill.hidden=false; else setTimeout(open,1200);
+  })();
 
   /* ---- reveal ---- */
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});$$(".rv").forEach(function(e){io.observe(e)})}
