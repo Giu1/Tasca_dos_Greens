@@ -201,7 +201,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(10,31,30,.86);backdrop-f
 .day-sum b{color:var(--chalk);font-weight:600}
 .day-sum .g{color:var(--green)}.day-sum .rd{color:var(--red)}
 .slips{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 22px;align-items:flex-start}
-.slips>.slip{flex:0 1 270px;min-width:0}
+.slips>.slip{flex:0 1 250px;min-width:0}
 .slips>.empty{flex:1 1 100%}
 .slips .slip{font-size:.76rem;transition:transform .2s}
 .slips .slip:nth-child(odd){transform:rotate(-1.2deg)}.slips .slip:nth-child(even){transform:rotate(1.2deg)}
@@ -248,6 +248,38 @@ header{position:sticky;top:0;z-index:30;background:rgba(10,31,30,.86);backdrop-f
 .h-act{min-width:0}
 .h-act .btn{width:100%;white-space:normal;text-align:center}
 .dep{font-size:.8rem;color:var(--chalk-dim);text-align:center}
+/* partners V2: cards with each house's colour */
+.pv-switch{display:flex;justify-content:center;align-items:center;gap:4px;width:max-content;max-width:100%;margin:-20px auto 28px;padding:5px;border-radius:999px;border:1px solid var(--line);font-family:var(--mono);font-size:.72rem}
+.pv-switch span{padding:0 8px;color:var(--chalk-dim);text-transform:uppercase;letter-spacing:.1em}
+.pv-switch button{font:600 .75rem var(--mono);color:var(--chalk-dim);background:none;border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.pv-switch button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+[data-pvv][hidden]{display:none!important}
+.pcards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pc{--h:var(--green);position:relative;display:flex;flex-direction:column;border-radius:20px;padding:1px;background:linear-gradient(160deg,color-mix(in srgb,var(--h) 70%,transparent),rgba(36,71,63,.6) 45%,rgba(36,71,63,.4));transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--h) 60%,transparent)}
+.pc.featured{background:linear-gradient(160deg,var(--gold),color-mix(in srgb,var(--h) 60%,transparent) 40%,rgba(240,178,58,.5))}
+.pc-in{flex:1;display:flex;flex-direction:column;gap:18px;border-radius:19px;padding:22px;background:radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,var(--h) 18%,transparent),transparent 60%),#0c2321;overflow:hidden}
+.pc .ribbon{left:auto;right:22px}
+.pc-top{display:flex;align-items:center;gap:16px}
+.pc-logo{flex:none;display:grid;place-items:center;width:150px;height:64px;border-radius:12px;background:#050607;border:1px solid color-mix(in srgb,var(--h) 45%,transparent);box-shadow:0 0 30px -8px color-mix(in srgb,var(--h) 55%,transparent);padding:8px}
+.pc-logo img{max-height:44px;object-fit:contain}
+.pc-name{font-weight:800;font-size:1.15rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pc-name+p{font-size:.82rem;color:var(--chalk-dim);margin-top:2px}
+.pc-vip{display:flex;align-items:center;gap:14px;border-radius:14px;padding:14px 16px;background:linear-gradient(100deg,rgba(240,178,58,.18),rgba(240,178,58,.04));border:1px solid rgba(240,178,58,.45)}
+.pc-vip svg{flex:none;width:34px;height:34px;color:var(--gold)}
+.pc-vip b{display:block;font-family:var(--display);font-weight:900;font-size:1.9rem;line-height:1;text-transform:uppercase;color:var(--gold)}
+.pc-vip span{font-size:.8rem;color:var(--chalk-dim)}
+.pc-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pc-list li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.pc-list i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--h) 22%,transparent);color:color-mix(in srgb,var(--h) 70%,#fff);font-style:normal;font-size:.95rem}
+.pc-list b{display:block;font-weight:800;font-size:.98rem;line-height:1.3}
+.pc-list span{font-size:.86rem;color:var(--chalk-dim)}
+.pc-foot{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding-top:16px;border-top:1px dashed var(--line)}
+.pc-foot .pcode{min-width:0}
+.pc-foot .btn{width:100%;white-space:normal;text-align:center;padding:.7em 1em}
+.pc-foot .dep{grid-column:1/-1;margin:0}
+@media (max-width:900px){.pcards{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+@media (max-width:460px){.pc-in{padding:18px 16px}.pc-top{flex-direction:column;align-items:flex-start}.pc-logo{width:100%}.pc-foot{grid-template-columns:1fr}}
 .terms{margin-top:22px;text-align:center;font-size:.85rem;color:var(--chalk-dim)}
 @media (max-width:1000px){.house{grid-template-columns:180px 1fr}.h-act{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:center}.dep{grid-column:1/-1}}
 @media (max-width:640px){.house{grid-template-columns:1fr;padding:22px 16px 16px}.h-act{grid-template-columns:1fr}}
@@ -388,7 +420,9 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
         <h2>Escolhe a tua <em>casa</em></h2>
         <p>Cria conta pelo nosso link com o código da Tasca, aproveita o bónus da casa e o VIP é teu, sem pagar nada.</p>
       </div>
-      <div class="houses" id="houses"></div>
+      <div class="pv-switch" role="group" aria-label="Versão dos parceiros"><span>Versão</span><button type="button" data-pv="1">V1 · lista</button><button type="button" data-pv="2">V2 · cartões</button></div>
+      <div class="houses" id="houses" data-pvv="1"></div>
+      <div class="pcards" id="houses2" data-pvv="2"></div>
       <p class="terms">+18 · Joga com responsabilidade. Bónus sujeitos aos termos e condições de cada casa.</p>
     </div>
   </section>
@@ -442,7 +476,7 @@ var CONFIG = {
   grupoVip: "https://t.me/",          // link para pedir a entrada no VIP (bot ou conta de suporte)
   dados: "data/boletins.json",        // ficheiro que o bot de boletins vai atualizar
   casas: [
-    { id:"fairpari", nome:"Fairpari", logo:"img/partners/fairpari.jpg", tag:"Recomendada", destaque:true,
+    { id:"fairpari", cor:"#2f7bff", nome:"Fairpari", logo:"img/partners/fairpari.jpg", tag:"Recomendada", destaque:true,
       vip:"3 meses", vipLongo:"3 meses de VIP grátis", deposito:"20 €", codigo:"TDG777",
       link:"https://fairpari-84777.top/pt/line?tag=d_6330821m_72465c_TDG777",
       nota:"Os boletins que publicamos são códigos da Fairpari.",
@@ -450,7 +484,7 @@ var CONFIG = {
         { t:"Bónus de primeiro depósito", d:"100% até 100 EUR" },
         { t:"Sexta-feira de Bónus", d:"Receba até 100 EUR todas as sextas-feiras" }
       ]},
-    { id:"dbbet", nome:"DBbet", logo:"img/partners/dbbet.jpg", tag:"Novo",
+    { id:"dbbet", cor:"#e3263f", nome:"DBbet", logo:"img/partners/dbbet.jpg", tag:"Novo",
       vip:"1 mês", vipLongo:"1 mês de VIP grátis", deposito:"15 €", codigo:"TASCAVIP",
       link:"https://db-bet-11501.pro/pt?tag=d_5028709m_11213c_",
       nota:"Usa o código ao criar conta.",
@@ -458,7 +492,7 @@ var CONFIG = {
         { t:"Bónus de boas-vindas", d:"Receba um bónus de 100% no seu primeiro depósito!" },
         { t:"Bónus de depósito no sábado", d:"Inicie o seu fim de semana com +100% no seu depósito" }
       ]},
-    { id:"betandyou", nome:"Betandyou", logo:"img/partners/betandyou.jpg",
+    { id:"betandyou", cor:"#f5c400", nome:"Betandyou", logo:"img/partners/betandyou.jpg",
       vip:"1 semana", vipLongo:"1 semana de VIP grátis", deposito:"10 €", codigo:"TASCA",
       link:"https://bet-51991.com/pt/registration?tag=d_2480407m_65229c_&type=phone&bonus=SPORT&currency=EUR",
       nota:"Usa o código ao criar conta.",
@@ -466,7 +500,7 @@ var CONFIG = {
         { t:"Boas-vindas desportivo até 470%", d:"Registe-se e receba até 450 EUR nos seus primeiros quatro depósitos!" },
         { t:"Quintas-feiras", d:"100% até 150 € todas as quintas-feiras" }
       ]},
-    { id:"casinoportugal", nome:"Casino Portugal", logo:"img/partners/casino-portugal.jpg",
+    { id:"casinoportugal", cor:"#d9a632", nome:"Casino Portugal", logo:"img/partners/casino-portugal.jpg",
       vip:"1 semana", vipLongo:"1 semana de VIP grátis", deposito:"10 €", codigo:"",
       link:"https://www.casinoportugal.pt/desporto?btag=108005608_520279#registar",
       nota:"Não precisa de código: regista-te pelo nosso link.",
@@ -477,7 +511,7 @@ var CONFIG = {
 };
 
 /* Boletins de reserva: usados quando data/boletins.json não carrega (por ex. ao abrir o ficheiro diretamente). */
-var FALLBACK = {"exemplo":true,"membros":"2.800+","meses":[{"nome":"Dezembro 2026","greens":null,"reds":null},{"nome":"Novembro 2026","greens":null,"reds":null},{"nome":"Outubro 2026","greens":null,"reds":null},{"nome":"Setembro 2026","greens":null,"reds":null},{"nome":"Agosto 2026","greens":null,"reds":null},{"nome":"Julho 2026","greens":null,"reds":null}],"boletins":[{"id":"0413","data":"2026-12-01","hora":"16:30","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Frankfurt – Leipzig","mercado":"+2.5 golos","odd":1.58},{"jogo":"Arsenal – Chelsea","mercado":"Ambas marcam","odd":1.67}],"odd":2.64,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO1"}],"resultado":"green"},{"id":"0414","data":"2026-12-01","hora":"20:15","tipo":"Simples","live":false,"canal":"vip","pernas":[{"jogo":"Sporting – Moreirense","mercado":"Sporting −1.5","odd":1.8}],"odd":1.8,"stake":2,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO2"}],"resultado":"green"},{"id":"0415","data":"2026-12-01","hora":"21:00","tipo":"Simples","live":true,"canal":"vip","pernas":[{"jogo":"Inter – Napoli","mercado":"Menos de 2.5 golos","odd":1.95}],"odd":1.95,"stake":1,"codigos":[],"resultado":"red"},{"id":"0410","data":"2026-11-30","hora":"15:00","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Benfica – Braga","mercado":"Benfica vence","odd":1.62},{"jogo":"Porto – Vitória","mercado":"+1.5 golos","odd":1.3},{"jogo":"Gil Vicente – Arouca","mercado":"Dupla hipótese 1X","odd":1.45}],"odd":3.05,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO3"}],"resultado":"green"},{"id":"0411","data":"2026-11-30","hora":"17:30","tipo":"Simples","live":false,"canal":"vip","pernas":[{"jogo":"Real Madrid – Sevilha","mercado":"Mais de 3.5 golos","odd":2.05}],"odd":2.05,"stake":1,"codigos":[],"resultado":"nula"},{"id":"0408","data":"2026-11-29","hora":"18:45","tipo":"Simples","live":false,"canal":"free","pernas":[{"jogo":"Liverpool – Aston Villa","mercado":"Liverpool vence","odd":1.55}],"odd":1.55,"stake":2,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO4"}],"resultado":"green"}]};
+var FALLBACK = {"exemplo":true,"atualizado":"2026-12-01T22:30:00Z","membros":"2.800+","meses":[{"nome":"Dezembro 2026","greens":null,"reds":null},{"nome":"Novembro 2026","greens":null,"reds":null},{"nome":"Outubro 2026","greens":null,"reds":null},{"nome":"Setembro 2026","greens":null,"reds":null},{"nome":"Agosto 2026","greens":null,"reds":null},{"nome":"Julho 2026","greens":null,"reds":null}],"boletins":[{"id":"0384","data":"2026-12-01","hora":"19:45","tipo":"Múltipla","live":true,"canal":"free","pernas":[{"jogo":"Benfica – Braga","mercado":"Benfica vence","odd":1.62},{"jogo":"Newcastle – Brighton","mercado":"+2.5 golos","odd":1.62},{"jogo":"Man. City – Tottenham","mercado":"+1.5 golos","odd":1.22}],"odd":3.2,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO384"}],"resultado":"green"},{"id":"0383","data":"2026-12-01","hora":"18:00","tipo":"Múltipla","live":true,"canal":"free","pernas":[{"jogo":"Benfica – Braga","mercado":"Benfica vence","odd":1.62},{"jogo":"Newcastle – Brighton","mercado":"+2.5 golos","odd":1.62}],"odd":2.62,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO383"}],"resultado":"green"},{"id":"0382","data":"2026-12-01","hora":"15:00","tipo":"Simples","live":false,"canal":"free","pernas":[{"jogo":"Juventus – Roma","mercado":"Menos de 2.5 golos","odd":1.65}],"odd":1.65,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO382"}],"resultado":"green"},{"id":"0381","data":"2026-12-01","hora":"13:30","tipo":"Múltipla","live":true,"canal":"vip","pernas":[{"jogo":"Gil Vicente – Arouca","mercado":"Dupla hipótese 1X","odd":1.45},{"jogo":"Barcelona – Villarreal","mercado":"Ambas marcam","odd":1.72},{"jogo":"Newcastle – Brighton","mercado":"+2.5 golos","odd":1.62}],"odd":4.04,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO381"}],"resultado":"green"},{"id":"0387","data":"2026-11-30","hora":"18:00","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Benfica – Braga","mercado":"Benfica vence","odd":1.62},{"jogo":"Milan – Lazio","mercado":"Milan ou empate","odd":1.35},{"jogo":"Liverpool – Aston Villa","mercado":"Liverpool vence","odd":1.55}],"odd":3.39,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO387"}],"resultado":"green"},{"id":"0386","data":"2026-11-30","hora":"16:30","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Newcastle – Brighton","mercado":"+2.5 golos","odd":1.62},{"jogo":"Leverkusen – Stuttgart","mercado":"Leverkusen vence","odd":1.68},{"jogo":"Liverpool – Aston Villa","mercado":"Liverpool vence","odd":1.55}],"odd":4.22,"stake":1,"codigos":[],"resultado":"green"},{"id":"0385","data":"2026-11-30","hora":"15:00","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Gil Vicente – Arouca","mercado":"Dupla hipótese 1X","odd":1.45},{"jogo":"Newcastle – Brighton","mercado":"+2.5 golos","odd":1.62},{"jogo":"Bayern – Dortmund","mercado":"+2.5 golos","odd":1.48}],"odd":3.48,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO385"}],"resultado":"green"},{"id":"0391","data":"2026-11-29","hora":"21:00","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Juventus – Roma","mercado":"Menos de 2.5 golos","odd":1.65},{"jogo":"Benfica – Braga","mercado":"Benfica vence","odd":1.62}],"odd":2.67,"stake":1,"codigos":[],"resultado":"green"},{"id":"0390","data":"2026-11-29","hora":"19:45","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Porto – Vitória SC","mercado":"+1.5 golos","odd":1.3},{"jogo":"Gil Vicente – Arouca","mercado":"Dupla hipótese 1X","odd":1.45},{"jogo":"Famalicão – Estoril","mercado":"+1.5 golos","odd":1.38}],"odd":2.6,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO390"}],"resultado":"green"},{"id":"0389","data":"2026-11-29","hora":"18:00","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Famalicão – Estoril","mercado":"+1.5 golos","odd":1.38},{"jogo":"Ajax – PSV","mercado":"Ambas marcam","odd":1.57}],"odd":2.17,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO389"}],"resultado":"green"},{"id":"0388","data":"2026-11-29","hora":"16:30","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Real Madrid – Sevilha","mercado":"Real Madrid −1","odd":1.75},{"jogo":"Frankfurt – Leipzig","mercado":"+2.5 golos","odd":1.58}],"odd":2.77,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO388"}],"resultado":"green"},{"id":"0396","data":"2026-11-28","hora":"21:00","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Arsenal – Chelsea","mercado":"Ambas marcam","odd":1.67},{"jogo":"Real Madrid – Sevilha","mercado":"Real Madrid −1","odd":1.75}],"odd":2.92,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO396"}],"resultado":"green"},{"id":"0395","data":"2026-11-28","hora":"20:15","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Barcelona – Villarreal","mercado":"Ambas marcam","odd":1.72},{"jogo":"Frankfurt – Leipzig","mercado":"+2.5 golos","odd":1.58}],"odd":2.72,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO395"}],"resultado":"green"},{"id":"0394","data":"2026-11-28","hora":"19:45","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Santa Clara – Nacional","mercado":"Menos de 3.5 golos","odd":1.33},{"jogo":"Atlético – Betis","mercado":"Atlético vence","odd":1.7},{"jogo":"Bayern – Dortmund","mercado":"+2.5 golos","odd":1.48}],"odd":3.35,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO394"}],"resultado":"green"},{"id":"0393","data":"2026-11-28","hora":"18:00","tipo":"Múltipla","live":true,"canal":"vip","pernas":[{"jogo":"Santa Clara – Nacional","mercado":"Menos de 3.5 golos","odd":1.33},{"jogo":"Porto – Vitória SC","mercado":"+1.5 golos","odd":1.3}],"odd":1.73,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO393"}],"resultado":"green"},{"id":"0392","data":"2026-11-28","hora":"16:30","tipo":"Múltipla","live":true,"canal":"free","pernas":[{"jogo":"Newcastle – Brighton","mercado":"+2.5 golos","odd":1.62},{"jogo":"Atlético – Betis","mercado":"Atlético vence","odd":1.7}],"odd":2.75,"stake":1,"codigos":[],"resultado":"green"},{"id":"0400","data":"2026-11-27","hora":"19:45","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Sporting – Moreirense","mercado":"Sporting −1.5","odd":1.8},{"jogo":"Arsenal – Chelsea","mercado":"Ambas marcam","odd":1.67}],"odd":3.01,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO400"}],"resultado":"green"},{"id":"0399","data":"2026-11-27","hora":"18:00","tipo":"Simples","live":false,"canal":"vip","pernas":[{"jogo":"Sporting – Moreirense","mercado":"Sporting −1.5","odd":1.8}],"odd":1.8,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO399"}],"resultado":"green"},{"id":"0398","data":"2026-11-27","hora":"16:30","tipo":"Múltipla","live":true,"canal":"free","pernas":[{"jogo":"Real Madrid – Sevilha","mercado":"Real Madrid −1","odd":1.75},{"jogo":"Arsenal – Chelsea","mercado":"Ambas marcam","odd":1.67}],"odd":2.92,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO398"}],"resultado":"green"},{"id":"0397","data":"2026-11-27","hora":"15:00","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Casa Pia – Rio Ave","mercado":"Dupla hipótese X2","odd":1.52},{"jogo":"Inter – Napoli","mercado":"Menos de 3.5 golos","odd":1.4}],"odd":2.13,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO397"}],"resultado":"green"},{"id":"0404","data":"2026-11-26","hora":"20:15","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Arsenal – Chelsea","mercado":"Ambas marcam","odd":1.67},{"jogo":"Casa Pia – Rio Ave","mercado":"Dupla hipótese X2","odd":1.52},{"jogo":"Gil Vicente – Arouca","mercado":"Dupla hipótese 1X","odd":1.45}],"odd":3.68,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO404"}],"resultado":"green"},{"id":"0403","data":"2026-11-26","hora":"19:45","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Frankfurt – Leipzig","mercado":"+2.5 golos","odd":1.58},{"jogo":"Gil Vicente – Arouca","mercado":"Dupla hipótese 1X","odd":1.45}],"odd":2.29,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO403"}],"resultado":"green"},{"id":"0402","data":"2026-11-26","hora":"15:00","tipo":"Múltipla","live":true,"canal":"free","pernas":[{"jogo":"Leverkusen – Stuttgart","mercado":"Leverkusen vence","odd":1.68},{"jogo":"Man. City – Tottenham","mercado":"+1.5 golos","odd":1.22}],"odd":2.05,"stake":1,"codigos":[],"resultado":"green"},{"id":"0401","data":"2026-11-26","hora":"13:30","tipo":"Múltipla","live":false,"canal":"vip","pernas":[{"jogo":"Santa Clara – Nacional","mercado":"Menos de 3.5 golos","odd":1.33},{"jogo":"Casa Pia – Rio Ave","mercado":"Dupla hipótese X2","odd":1.52}],"odd":2.02,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO401"}],"resultado":"green"},{"id":"0407","data":"2026-11-25","hora":"19:45","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Inter – Napoli","mercado":"Menos de 3.5 golos","odd":1.4},{"jogo":"Ajax – PSV","mercado":"Ambas marcam","odd":1.57}],"odd":2.2,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO407"}],"resultado":"green"},{"id":"0406","data":"2026-11-25","hora":"18:00","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Atlético – Betis","mercado":"Atlético vence","odd":1.7},{"jogo":"Ajax – PSV","mercado":"Ambas marcam","odd":1.57}],"odd":2.67,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO406"}],"resultado":"green"},{"id":"0405","data":"2026-11-25","hora":"15:00","tipo":"Múltipla","live":false,"canal":"free","pernas":[{"jogo":"Barcelona – Villarreal","mercado":"Ambas marcam","odd":1.72},{"jogo":"Milan – Lazio","mercado":"Milan ou empate","odd":1.35}],"odd":2.32,"stake":1,"codigos":[{"casa":"Fairpari","codigo":"EXEMPLO405"}],"resultado":"green"}]};
 
 (function(){
   var $ = function(s,r){return (r||document).querySelector(s)}, $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -519,6 +553,27 @@ var FALLBACK = {"exemplo":true,"membros":"2.800+","meses":[{"nome":"Dezembro 202
         '<p class="dep">Depósito mínimo '+esc(c.deposito)+'</p>'+
       '</div></article>';
   }).join("");
+
+  var gift='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
+  var icons=["%","★","€","↻"];
+  $("#houses2").innerHTML = CONFIG.casas.map(function(c){
+    return '<article class="pc'+(c.destaque?' featured':'')+'" style="--h:'+esc(c.cor||"#56c98d")+'"><div class="pc-in">'+(c.destaque?'<span class="ribbon">Melhor oferta</span>':'')+
+      '<div class="pc-top"><div class="pc-logo"><img src="'+esc(c.logo)+'" alt="'+esc(c.nome)+'" width="150" height="44"></div>'+
+        '<div><div class="pc-name">'+esc(c.nome)+(c.tag?' <span class="tag vip">'+esc(c.tag)+'</span>':'')+'</div><p>'+esc(c.nota)+'</p></div></div>'+
+      '<div class="pc-vip">'+gift+'<div><b>'+esc(c.vipLongo)+'</b><span>Oferta Tasca para contas novas</span></div></div>'+
+      '<ul class="pc-list">'+c.bonus.map(function(b,i){return '<li><i aria-hidden="true">'+icons[i%icons.length]+'</i><div><b>'+esc(b.t)+'</b><span>'+esc(b.d)+'</span></div></li>'}).join("")+'</ul>'+
+      '<div class="pc-foot">'+
+        (c.codigo?'<div class="pcode"><span class="code-box">'+esc(c.codigo)+'</span><button class="copy" type="button" data-copy="'+esc(c.codigo)+'">Copiar</button></div>':'<div class="pcode"><span class="code-box nocode">Sem código</span></div>')+
+        '<a class="btn green" href="'+esc(c.link)+'" target="_blank" rel="noopener sponsored">Criar conta</a>'+
+        '<p class="dep">Depósito mínimo '+esc(c.deposito)+'</p>'+
+      '</div></div></article>';
+  }).join("");
+  (function(){var KEY="tdg-v3-parceiros";
+    function show(v){$$("[data-pvv]").forEach(function(e){e.hidden=e.getAttribute("data-pvv")!==v});$$(".pv-switch button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-pv")===v)});try{localStorage.setItem(KEY,v)}catch(e){}}
+    var v="2";try{v=localStorage.getItem(KEY)||"2"}catch(e){}
+    $$(".pv-switch button").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-pv"))})});
+    show(v==="1"?"1":"2");
+  })();
 
   /* ---- Resultados + boletins (do bot) ---- */
   function pct(g,r){return g+r?Math.round(g/(g+r)*100):0}
