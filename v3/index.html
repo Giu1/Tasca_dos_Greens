@@ -200,7 +200,9 @@ header{position:sticky;top:0;z-index:30;background:rgba(10,31,30,.86);backdrop-f
 .day-sum{display:flex;flex-wrap:wrap;gap:10px 24px;margin:22px 0 26px;font-family:var(--mono);font-size:.85rem;color:var(--chalk-dim)}
 .day-sum b{color:var(--chalk);font-weight:600}
 .day-sum .g{color:var(--green)}.day-sum .rd{color:var(--red)}
-.slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px;align-items:start}
+.slips{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 22px;align-items:flex-start}
+.slips>.slip{flex:0 1 270px;min-width:0}
+.slips>.empty{flex:1 1 100%}
 .slips .slip{font-size:.76rem;transition:transform .2s}
 .slips .slip:nth-child(odd){transform:rotate(-1.2deg)}.slips .slip:nth-child(even){transform:rotate(1.2deg)}
 .slips .slip:hover{transform:rotate(0) translateY(-4px)}
