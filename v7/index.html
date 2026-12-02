@@ -480,8 +480,9 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 .pv-switch[hidden]{display:none!important}
 
 /* v7: cores do topo Mesa Privada (variáveis + painel) */
-.hpromo{--hp-bg1:#020805;--hp-bg2:#0b2a1b;--hp-g1:#1fbf6a;--hp-g2:#0d5a35;--hp-acc:#2fd27f;--hp-c1:#0f3322;--hp-c2:#030806;
-  background:radial-gradient(ellipse at 75% 20%,color-mix(in srgb,var(--hp-g1) 30%,transparent),transparent 55%),radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--hp-g2) 30%,transparent),transparent 55%),linear-gradient(160deg,var(--hp-bg1),var(--hp-bg2))!important}
+:root{--hp-bg1:#000000;--hp-bg2:#0a0a0a;--hp-g1:#56c98d;--hp-g2:#1b1b1b;--hp-acc:#56c98d;--hp-c1:#141414;--hp-c2:#000000}
+.hpromo{border-bottom:0!important;
+  background:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--board) 35%,transparent) 65%,color-mix(in srgb,var(--board) 80%,transparent) 88%,var(--board) 100%),radial-gradient(ellipse at 75% 20%,color-mix(in srgb,var(--hp-g1) 30%,transparent),transparent 55%),radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--hp-g2) 30%,transparent),transparent 55%),linear-gradient(160deg,var(--hp-bg1),var(--hp-bg2))!important}
 .hpromo .hp-card{border-color:var(--hp-acc);background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--hp-acc) 24%,transparent),transparent 60%),linear-gradient(180deg,var(--hp-c1),var(--hp-c2));box-shadow:0 0 0 8px color-mix(in srgb,var(--hp-acc) 9%,transparent),0 40px 80px -30px #000}
 .hpromo .pill{border-color:color-mix(in srgb,var(--hp-acc) 55%,transparent);background:color-mix(in srgb,var(--hp-acc) 12%,transparent);color:var(--hp-acc)}
 .hpromo .pill::before{background:var(--hp-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--hp-acc) 22%,transparent)}
@@ -504,6 +505,9 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 .cp-actions button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--chalk);font:600 .78rem var(--body);cursor:pointer}
 .cp-note{margin:10px 0 0;font-size:.72rem;color:var(--chalk-dim)}
 @media (max-width:600px){.hero-switch #coresBtn{padding:6px 8px}}
+
+/* v7: transição orgânica do topo Mesa Privada para a secção seguinte (segue as cores do topo) */
+body:has(.hpromo:not([hidden])) .invest{position:relative;margin-top:-1px;background:linear-gradient(180deg,var(--board) 0,transparent 160px),radial-gradient(80% 340px at 50% 140px,color-mix(in srgb,var(--hp-g1) 7%,transparent),transparent 80%)}
 </style>
 </head>
 <body>
@@ -896,16 +900,16 @@ var CONFIG = {
   /* ---- v7: cores do topo Mesa Privada (predefinições + personalizar) ---- */
   (function(){
     var hero=$(".hpromo"), panel=$("#coresPanel"), btn=$("#coresBtn"); if(!hero||!panel||!btn) return;
-    var K="tdg-v7-cores";
+    var K="tdg-v7-cores2", root=document.documentElement;
     var CAMPOS=[["bg1","Fundo 1"],["bg2","Fundo 2"],["g1","Brilho 1"],["g2","Brilho 2"],["acc","Destaque"],["c1","Cartão topo"],["c2","Cartão base"]];
     var PRESETS={
+      "preto":{nome:"Preto e verde",bg1:"#000000",bg2:"#0a0a0a",g1:"#56c98d",g2:"#1b1b1b",acc:"#56c98d",c1:"#141414",c2:"#000000"},
       "verde-preto":{nome:"Verde e preto",bg1:"#020805",bg2:"#0b2a1b",g1:"#1fbf6a",g2:"#0d5a35",acc:"#2fd27f",c1:"#0f3322",c2:"#030806"},
       "esmeralda":{nome:"Esmeralda escuro",bg1:"#000000",bg2:"#06281c",g1:"#10d48e",g2:"#0a3d2a",acc:"#10d48e",c1:"#08291d",c2:"#000000"},
-      "dourado":{nome:"Dourado (anterior)",bg1:"#0a1f1e",bg2:"#0a1f1e",g1:"#f0b23a",g2:"#56c98d",acc:"#f0b23a",c1:"#173a34",c2:"#0a1f1e"},
-      "preto":{nome:"Preto e verde",bg1:"#000000",bg2:"#0a0a0a",g1:"#56c98d",g2:"#1b1b1b",acc:"#56c98d",c1:"#141414",c2:"#000000"}
+      "dourado":{nome:"Dourado (anterior)",bg1:"#0a1f1e",bg2:"#0a1f1e",g1:"#f0b23a",g2:"#56c98d",acc:"#f0b23a",c1:"#173a34",c2:"#0a1f1e"}
     };
-    var DEF="verde-preto", cur;
-    function apply(c){cur=c;CAMPOS.forEach(function(f){hero.style.setProperty("--hp-"+f[0],c[f[0]]);var i=$("#cp-"+f[0]);if(i)i.value=c[f[0]]});
+    var DEF="preto", cur;
+    function apply(c){cur=c;CAMPOS.forEach(function(f){root.style.setProperty("--hp-"+f[0],c[f[0]]);var i=$("#cp-"+f[0]);if(i)i.value=c[f[0]]});
       $$("#coresPresets button").forEach(function(b){var p=PRESETS[b.getAttribute("data-p")];b.setAttribute("aria-pressed",CAMPOS.every(function(f){return p[f[0]].toLowerCase()===String(c[f[0]]).toLowerCase()}))});
       try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
     var pre=$("#coresPresets");
