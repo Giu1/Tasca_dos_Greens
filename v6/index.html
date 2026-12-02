@@ -393,6 +393,36 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 .crest{margin-top:-20px}
 .slip-row{width:100%!important;justify-content:center}
 .promo-crest,.final-l img{object-fit:contain!important;background:radial-gradient(circle,#3a2a10,#0e0b07 70%);padding:6px}
+
+/* v6: second hero (Mesa Privada 48H) + switch */
+[data-hero][hidden]{display:none!important}
+.hpromo{background:radial-gradient(ellipse at 75% 20%,rgba(240,178,58,.28),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(86,201,141,.12),transparent 55%)}
+.hpromo::before,.hpromo::after{display:none}
+.hp-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hpromo h1{font-size:clamp(3.4rem,10vw,7rem)}
+.hpromo h1 em{color:var(--gold);font-style:italic}
+.hpromo .pill{border-color:rgba(240,178,58,.5);background:rgba(240,178,58,.12);color:var(--gold)}
+.hpromo .pill::before{background:var(--gold);box-shadow:0 0 0 4px rgba(240,178,58,.2)}
+.hp-list{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;max-width:520px}
+.hp-list li{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(13,10,6,.6)}
+.hp-list li::before{content:"✓";grid-row:1/3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#0b231b;font-weight:800;font-size:.85rem}
+.hp-list b{font-size:1rem}
+.hp-list span{grid-column:2;font-size:.88rem;color:var(--chalk-dim)}
+.hp-cta{font-size:1.02rem;padding:.9em 1.5em}
+.hp-card{position:relative;text-align:center;border-radius:24px;padding:28px 24px 20px;border:2px solid var(--gold);background:radial-gradient(120% 60% at 50% 0%,rgba(240,178,58,.24),transparent 60%),linear-gradient(180deg,var(--card2),var(--board));box-shadow:0 0 0 8px rgba(240,178,58,.08),0 40px 80px -30px #000}
+.hp-card img{width:min(220px,60%);height:auto;margin:-10px auto 0;filter:drop-shadow(0 0 30px rgba(240,178,58,.35))}
+.hp-when{margin-top:10px;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--chalk-dim)}
+.hp-clock div{min-width:92px}
+.hp-clock b{font-size:3.2rem}
+.hp-dates{margin-top:12px;font-size:.9rem;color:var(--chalk-dim)}
+@media (max-width:900px){.hp-grid{grid-template-columns:1fr;gap:32px}.hpromo{padding-block:40px 56px}}
+@media (max-width:420px){.hp-clock div{min-width:70px}.hp-clock b{font-size:2.4rem}}
+.hero-switch{position:fixed;z-index:41;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(13,10,6,.94);border:1px solid var(--gold);box-shadow:0 10px 30px -10px rgba(0,0,0,.8);font-family:var(--mono);font-size:.75rem}
+.hero-switch[hidden]{display:none}
+@media (max-width:600px){.hero-switch{font-size:.68rem}.hero-switch span{display:none}.promo-pill{bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
+.hero-switch span{padding:0 8px;color:var(--chalk-dim);text-transform:uppercase;letter-spacing:.1em}
+.hero-switch button{font:600 .8rem var(--mono);color:var(--chalk);background:none;border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.hero-switch button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -412,8 +442,37 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 
 <main id="top">
 
-  <!-- 1 · TOPO (imagem 2) -->
-  <section class="hero">
+  <!-- 1 · TOPO V2: Mesa Privada 48H em destaque (só aparece com a promoção ativa) -->
+  <section class="hero hpromo" data-hero="2" hidden>
+    <div class="wrap hp-grid">
+      <div>
+        <span class="pill" id="hpPill">Aberta agora · só 48 horas</span>
+        <p class="eyebrow" style="margin-top:22px">Especial da época · grupo exclusivo</p>
+        <h1 style="margin-top:14px">Mesa <em>Privada</em> 48H</h1>
+        <p class="lede">Um grupo exclusivo, aberto só durante 2 dias. Mais boletins do que em qualquer outro grupo da Tasca, com feedback ao extremo em cada aposta.</p>
+        <ul class="hp-list">
+          <li><b>Mais boletins</b><span>do que o canal grátis e o VIP juntos</span></li>
+          <li><b>Feedback ao extremo</b><span>análise, acompanhamento e respostas em cada aposta</span></li>
+          <li><b>Só 48 horas</b><span>quando o tempo acaba, a mesa fecha</span></li>
+        </ul>
+        <div class="ctas">
+          <a class="btn gold hp-cta" data-promo-link href="https://t.me/" target="_blank" rel="noopener">Quero entrar na Mesa Privada</a>
+          <a class="btn ghost" href="#ementa">Ou VIP grátis</a>
+        </div>
+      </div>
+      <div class="hp-card">
+        <img src="../v5/img/crest-512.png" alt="Caneca da Tasca dos Greens" width="220" height="220">
+        <p class="hp-when" data-when>Fecha em</p>
+        <div class="promo-clock hp-clock" data-clock><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
+        <p class="hp-dates" id="hpDates"></p>
+        <a class="btn gold hp-cta" data-promo-link href="https://t.me/" target="_blank" rel="noopener" style="width:100%;margin-top:18px">Reservar o meu lugar</a>
+        <p class="promo-rg">+18 · Joga com responsabilidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 · TOPO V1 (imagem 2) -->
+  <section class="hero" data-hero="1">
     <div class="wrap hero-grid">
       <div>
         <span class="pill"><span data-members>2.800+</span>&nbsp;membros no canal grátis</span>
@@ -520,6 +579,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
   </div>
 </footer>
 
+<div class="hero-switch" id="heroSwitch" role="group" aria-label="Versão do topo" hidden><span>Topo</span><button type="button" data-v="1">V1</button><button type="button" data-v="2">V2 · 48H</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- PROMOÇÃO ESPECIAL 48H (liga/desliga em CONFIG.promo) -->
@@ -536,8 +596,8 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
       <li><b>Feedback ao extremo</b><span>análise, acompanhamento e respostas em cada aposta</span></li>
       <li><b>Só 48 horas</b><span>quando o tempo acaba, o grupo fecha</span></li>
     </ul>
-    <p class="promo-when" id="promoWhen">Acaba em</p>
-    <div class="promo-clock" id="promoClock" aria-live="off"><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
+    <p class="promo-when" id="promoWhen" data-when>Acaba em</p>
+    <div class="promo-clock" id="promoClock" data-clock aria-live="off"><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
     <a class="btn solid promo-cta" id="promoCta" href="https://t.me/" target="_blank" rel="noopener">Quero entrar na Mesa Privada</a>
     <button class="promo-later" type="button" data-promo-close>Agora não</button>
     <p class="promo-rg">+18 · Joga com responsabilidade.</p>
@@ -673,18 +733,30 @@ var CONFIG = {
     function pad(n){return (n<10?"0":"")+n}
     function tick(){var now=Date.now(), before=now<start, t=Math.max(0,(before?start:end)-now);
       if(!before&&t<=0){box.hidden=true;pill.hidden=true;$("#topstrip").hidden=true;clearInterval(iv);return}
-      $("#promoWhen").textContent=before?"Abre em":"Fecha em";
-      var h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3),b=$$("#promoClock b");
-      b[0].textContent=pad(h);b[1].textContent=pad(m);b[2].textContent=pad(s);}
+      $$("[data-when]").forEach(function(e){e.textContent=before?"Abre em":"Fecha em"});
+      $("#hpPill").textContent=before?"Abre em breve · só 48 horas":"Aberta agora · só 48 horas";
+      var h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
+      $$("[data-clock]").forEach(function(c){var b=$$("b",c);b[0].textContent=pad(h);b[1].textContent=pad(m);b[2].textContent=pad(s)});}
     function open(){box.hidden=false;pill.hidden=true;document.body.style.overflow="hidden";setTimeout(function(){$("#promoCta").focus()},50)}
     function close(){box.hidden=true;pill.hidden=false;document.body.style.overflow="";try{sessionStorage.setItem(KEY,"1")}catch(e){}}
     $$("[data-promo-close]").forEach(function(b){b.addEventListener("click",close)});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close()});
     pill.addEventListener("click",open);
     var strip=$("#topstrip"); strip.hidden=false; $("#topstripTxt").textContent=P.titulo||"Mesa Privada 48H"; strip.addEventListener("click",open);
+    $$("[data-promo-link]").forEach(function(a){a.href=P.link||CONFIG.telegram});
+    var DIAS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+    function fmt(ms){var d=new Date(ms);return DIAS[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1)+" às "+pad(d.getHours())+":"+pad(d.getMinutes())}
+    $("#hpDates").textContent="De "+fmt(start)+" a "+fmt(end);
     tick(); var iv=setInterval(tick,1000);
+    // Topo V1 / V2 (V2 = Mesa Privada em destaque). Por defeito V2 enquanto a promoção está ativa.
+    var HK="tdg-v6-topo", sw=$("#heroSwitch"), cur="2";
+    try{cur=localStorage.getItem(HK)||"2"}catch(e){}
+    function showHero(v){$$("[data-hero]").forEach(function(h){h.hidden=h.getAttribute("data-hero")!==v});$$("button",sw).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});try{localStorage.setItem(HK,v)}catch(e){}}
+    $$("button",sw).forEach(function(b){b.addEventListener("click",function(){showHero(b.getAttribute("data-v"))})});
+    sw.hidden=false; showHero(cur==="1"?"1":"2");
+    var _end=end; setTimeout(function(){showHero("1");sw.hidden=true},Math.max(0,_end-Date.now()));
     var seen=false;try{seen=sessionStorage.getItem(KEY)==="1"}catch(e){}
-    if(seen) pill.hidden=false; else setTimeout(open,1200);
+    if(seen||cur!=="1") pill.hidden=false; else setTimeout(open,1200);
   })();
 
   /* ---- reveal ---- */
