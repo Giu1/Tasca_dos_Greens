@@ -54,3 +54,7 @@ No `CONFIG.promo` do `index.html`:
 - `link`: link do grupo especial (ainda `https://t.me/`).
 - Para testar sem mexer no ficheiro: `?promo=on` ou `?promo=off` no fim do link.
 Quem fecha o pop-up fica com um botão pequeno no canto para o voltar a abrir.
+
+## Contas (registo e login)
+
+O botão **Entrar** no topo vem de `../conta/`. Configuração e instalação: `../conta/GUIA-CONTAS.md`.
