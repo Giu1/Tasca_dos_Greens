@@ -462,6 +462,10 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 .invest-head h2 em{color:var(--green);font-style:normal}
 .invest-card{margin:0 auto;max-width:1060px;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -30px #000,0 0 60px -20px rgba(240,178,58,.35);background:#0b0805}
 .invest-card img{display:block;width:100%;height:auto}
+.invest-card{width:100%;box-sizing:border-box}
+.invest-card img{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:1774/887;object-fit:contain}
+.invest-cta{display:flex;justify-content:center;margin-top:26px}
+.invest-cta .btn{font-size:1.08rem;padding:1em 2.4em}
 @media (max-width:600px){.invest{padding-block:40px 44px}.invest-card{border-radius:14px}}
 </style>
 </head>
@@ -549,6 +553,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
     <div class="wrap">
       <div class="invest-head"><span class="pill">Hoje</span><h2>Investimento <em>do Dia</em></h2></div>
       <figure class="invest-card rv"><img id="investImg" src="vfinal/img/investimento-do-dia.jpg" alt="Investimento do dia: 5 stakes no Barcelona – Atlético de Madrid" width="1774" height="887"></figure>
+      <div class="invest-cta"><a class="btn gold" data-promo-link href="https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20mesa%20privada." target="_blank" rel="noopener">Ver apostas</a></div>
     </div>
   </section>
 
