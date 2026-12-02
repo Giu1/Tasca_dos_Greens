@@ -508,6 +508,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 
 /* v7: transição orgânica do topo Mesa Privada para a secção seguinte (segue as cores do topo) */
 body:has(.hpromo:not([hidden])) .invest{position:relative;margin-top:-1px;background:linear-gradient(180deg,var(--board) 0,transparent 160px),radial-gradient(80% 340px at 50% 140px,color-mix(in srgb,var(--hp-g1) 7%,transparent),transparent 80%)}
+.when-live.when-aberta{color:#10d48e}
 </style>
 </head>
 <body>
@@ -720,6 +721,7 @@ var CONFIG = {
   promo: {
     ativo: true,
     inicio: "2026-12-02T23:00:00+00:00",   // começo: quarta 2/12 às 23:00 (Lisboa/GMT+0); antes disso mostra "Abre em"
+    vagasDesde: "2026-12-03T16:00:00+00:00", // até aqui mostra "Mesa aberta" (conta até quinta 3/12 às 16:00); depois "Últimas vagas"
     vagasAte: "2026-12-04T16:00:00+00:00", // "Últimas vagas" conta até aqui (sexta 4/12 às 16:00)
     horas: 41,                             // duração: fecha sexta 4/12 às 16:00
     link: "https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20mesa%20privada.",        // link da Mesa Privada (conversa com @donotasca)
@@ -867,10 +869,10 @@ var CONFIG = {
     if(P.etiqueta)$("#promoTag").textContent=P.etiqueta+" · só 24 horas";
     $("#promoCta").href=P.link||CONFIG.telegram;
     function pad(n){return (n<10?"0":"")+n}
-    var vagas=Date.parse(P.vagasAte)||0;
-    function tick(){var now=Date.now(), before=now<start, live=!before&&vagas&&now<vagas, t=Math.max(0,(before?start:live?vagas:end)-now);
+    var vagas=Date.parse(P.vagasAte)||0, vdesde=Date.parse(P.vagasDesde)||0;
+    function tick(){var now=Date.now(), before=now<start, aberta=!before&&vdesde&&now<vdesde, live=!before&&!aberta&&vagas&&now<vagas, t=Math.max(0,(before?start:aberta?vdesde:live?vagas:end)-now);
       if(!before&&t<=0){box.hidden=true;pill.hidden=true;$("#topstrip").hidden=true;clearInterval(iv);return}
-      document.documentElement.classList.toggle("mesa-vagas",!!live);var W=before?"Abre em":live?'<span class="when-live">Últimas vagas</span>':"Fecha em";$$("[data-when]").forEach(function(e){if(e.innerHTML!==W)e.innerHTML=W});
+      document.documentElement.classList.toggle("mesa-vagas",!!live);var W=before?"Abre em":aberta?'<span class="when-live when-aberta">Mesa aberta</span>':live?'<span class="when-live">Últimas vagas</span>':"Fecha em";$$("[data-when]").forEach(function(e){if(e.innerHTML!==W)e.innerHTML=W});
       $("#hpPill").textContent=before?"Abre em breve · só 24 horas":"Aberta agora · só 24 horas";
       var h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
       $$("[data-clock]").forEach(function(c){var b=$$("b",c);b[0].textContent=pad(h);b[1].textContent=pad(m);b[2].textContent=pad(s)});}
