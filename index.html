@@ -470,7 +470,9 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 @media (max-width:600px){.invest{padding-block:40px 44px}.invest-card{border-radius:14px}}
 
 #ementa[hidden],header li[hidden]{display:none!important}
-.when-live{display:inline-block;font-family:var(--display);color:#10d48e;font-weight:900;font-size:2.4em;letter-spacing:.06em;line-height:1.1}
+.when-live{display:inline-block;font-family:var(--display);color:#ff3b3b;font-weight:900;font-size:2.4em;letter-spacing:.06em;line-height:1.1;animation:vagas 1.2s ease-in-out infinite}
+@keyframes vagas{0%,100%{opacity:1;transform:scale(1);text-shadow:0 0 6px rgba(255,59,59,.5)}50%{opacity:.75;transform:scale(1.06);text-shadow:0 0 22px rgba(255,59,59,.95),0 0 40px rgba(255,59,59,.5)}}
+@media (prefers-reduced-motion:reduce){.when-live{animation:none}}
 .mesa-final img.mesa-tbl{width:min(560px,88vw);transform:none;margin-bottom:8px}
 </style>
 </head>
@@ -613,7 +615,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <section style="padding-top:0">
     <div class="wrap">
       <div class="mesa-final rv">
-        <img class="mesa-tbl" src="vfinal/img/mesa-final.webp" alt="Mesa da Tasca com quatro cervejas e petiscos" width="1100" height="550" loading="lazy">
+        <img class="mesa-tbl" src="vfinal/img/mesa-final.webp" alt="Mesa da Tasca com quatro cervejas e petiscos" width="1100" height="553" loading="lazy">
         <h2>Há mesa <em>livre.</em></h2>
         <a class="btn solid" href="https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20mesa%20privada." target="_blank" rel="noopener">Entrar na mesa</a>
       </div>
