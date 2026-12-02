@@ -386,6 +386,13 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 .toast.on{opacity:1;translate:-50% 0}
 .rv{opacity:0;translate:0 18px;transition:opacity .6s,translate .6s}
 .rv.in{opacity:1;translate:0 0}
+
+/* v5: transparent PNG logo, centred */
+.crest img{-webkit-mask:none!important;mask:none!important;object-fit:contain;filter:drop-shadow(0 0 40px rgba(240,178,58,.28)) drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.stage{justify-self:center!important;margin-right:0!important;width:min(560px,100%)!important;justify-items:center}
+.crest{margin-top:-20px}
+.slip-row{width:100%!important;justify-content:center}
+.promo-crest,.final-l img{object-fit:contain!important;background:radial-gradient(circle,#3a2a10,#0e0b07 70%);padding:6px}
 </style>
 </head>
 <body>
@@ -425,7 +432,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
         <ul class="feats"><li>Tips diárias</li><li>Boletins prontos</li><li>Análises</li><li>Resultados à vista</li></ul>
       </div>
       <div class="stage" aria-label="Emblema da Tasca dos Greens com exemplos de boletins">
-        <div class="crest"><img src="img/crest-1024.jpg" alt="Emblema da Tasca dos Greens: caneca de cerveja com trevo" width="1024" height="1024" fetchpriority="high"></div>
+        <div class="crest"><img src="img/crest-1024.png" alt="Emblema da Tasca dos Greens: caneca de cerveja com trevo" width="1024" height="1024" fetchpriority="high"></div>
         <div class="slip-row">
           <div class="slip r1">
             <div class="slip-head"><strong>Múltipla</strong><span>#0413</span></div>
@@ -527,7 +534,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 
   <section style="padding-top:0">
     <div class="wrap final">
-      <div class="final-l"><img src="img/crest-512.jpg" alt="" width="200" height="200" loading="lazy"><h2>Há mesa livre.</h2></div>
+      <div class="final-l"><img src="img/crest-512.png" alt="" width="200" height="200" loading="lazy"><h2>Há mesa livre.</h2></div>
       <div class="ctas" style="margin-top:0">
         <a class="btn solid" data-tg href="https://t.me/" target="_blank" rel="noopener">Entrar no canal grátis</a>
         <a class="btn ghost" href="#ementa">VIP grátis</a>
@@ -556,7 +563,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
   <div class="promo-bg" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
     <button class="promo-x" type="button" data-promo-close aria-label="Fechar">×</button>
-    <img class="promo-crest" src="img/crest-512.jpg" alt="" width="120" height="120">
+    <img class="promo-crest" src="img/crest-512.png" alt="" width="120" height="120">
     <p class="eyebrow promo-tag" id="promoTag">Especial da época · só 48 horas</p>
     <h2 id="promoTitle">Mesa Privada 48H</h2>
     <p class="promo-lede">Um grupo exclusivo, aberto só durante 2 dias. Mais boletins do que em qualquer outro grupo da Tasca.</p>
