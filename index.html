@@ -454,6 +454,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 
 /* contador a verde-esmeralda */
 .promo-clock b{color:#10d48e!important;text-shadow:0 0 18px rgba(16,212,142,.35)}
+.mesa-vagas [data-clock] b{color:#ff3b3b!important;text-shadow:0 0 18px rgba(255,59,59,.45)!important}
 
 /* Investimento do Dia */
 .invest{padding-block:56px 64px}
@@ -804,7 +805,7 @@ var CONFIG = {
     var vagas=Date.parse(P.vagasAte)||0;
     function tick(){var now=Date.now(), before=now<start, live=!before&&vagas&&now<vagas, t=Math.max(0,(before?start:live?vagas:end)-now);
       if(!before&&t<=0){box.hidden=true;pill.hidden=true;$("#topstrip").hidden=true;clearInterval(iv);return}
-      var W=before?"Abre em":live?'<span class="when-live">Últimas vagas</span>':"Fecha em";$$("[data-when]").forEach(function(e){if(e.innerHTML!==W)e.innerHTML=W});
+      document.documentElement.classList.toggle("mesa-vagas",!!live);var W=before?"Abre em":live?'<span class="when-live">Últimas vagas</span>':"Fecha em";$$("[data-when]").forEach(function(e){if(e.innerHTML!==W)e.innerHTML=W});
       $("#hpPill").textContent=before?"Abre em breve · só 48 horas":"Aberta agora · só 48 horas";
       var h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
       $$("[data-clock]").forEach(function(c){var b=$$("b",c);b[0].textContent=pad(h);b[1].textContent=pad(m);b[2].textContent=pad(s)});}
