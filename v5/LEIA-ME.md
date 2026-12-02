@@ -10,3 +10,11 @@ a caneca de cerveja com trevo e a faixa "TASCA DOS GREENS".
 
 Os logótipos das casas e os boletins continuam partilhados com a v3 (`../v3/img/partners/`, `../v3/data/boletins.json`).
 Casas, links e promoção: bloco `CONFIG` no fim do `index.html`.
+
+## Fundo de estádio interativo
+Fundo em `<canvas id="pitchbg">` desenhado com código próprio (no fim do `index.html`, "Fundo interativo"):
+relvado em perspetiva com riscas e linhas, 4 torres de holofotes e partículas douradas.
+- O rato (ou inclinar o telemóvel) move a câmara e acende mais o holofote mais perto.
+- Ao fazer scroll a câmara avança pelo relvado.
+- As partículas fogem do cursor.
+- Com "reduzir movimento" ativo no sistema fica uma imagem parada.
