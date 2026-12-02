@@ -10,8 +10,8 @@ window.TASCA_CONTA = {
   // Supabase > Project Settings > API Keys > "anon public" (ou "publishable")
   supabaseAnonKey: "COLA_AQUI_A_ANON_KEY",
 
-  // Nome do bot do Telegram usado no botão "Log in with Telegram", sem @.
-  // Deixa vazio ("") para esconder o botão até estar configurado.
+  // OBRIGATÓRIO: nome do bot do Telegram do botão "Log in with Telegram", sem @.
+  // O login é feito com o Telegram. Sem isto ninguém consegue entrar.
   telegramBot: "",                                  // ex: "TascaDosGreensBot"
 
   // Ligar/desligar o botão "Entrar" no topo das páginas v3 e v4.

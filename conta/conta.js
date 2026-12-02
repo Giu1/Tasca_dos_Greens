@@ -1,10 +1,15 @@
-/* Tasca dos Greens · contas de utilizador (Supabase).
+/* Tasca dos Greens · contas de utilizador (Telegram + Supabase).
    Inclui-se numa página com:
      <link rel="stylesheet" href="../conta/conta.css">
      <script src="../conta/config.js"></script>
      <script src="../conta/conta.js" defer></script>
-   Acrescenta o botão "Entrar" ao topo (header .nav) e a janela de registo / login / conta.
-   Configuração em conta/config.js. */
+   Acrescenta o botão "Entrar" ao topo (header .nav) e a janela de login / registo / conta.
+
+   Como funciona (100% grátis, o Supabase não envia emails):
+   1. A pessoa carrega em "Log in with Telegram" (obrigatório).
+   2. O servidor (functions/api/telegram-login.js) confirma a assinatura do Telegram.
+   3. Se for nova, mostramos o formulário: email (opcional), 18+ (obrigatório), marketing (opcional).
+   4. O servidor cria/encontra a conta e devolve um código de uso único, que aqui vira sessão. */
 (function () {
   "use strict";
   var CFG = window.TASCA_CONTA || {};
@@ -16,11 +21,13 @@
   // Pasta raiz do site (onde está /conta/), para links e para a API do Cloudflare.
   var me = document.currentScript || document.querySelector('script[src*="conta/conta.js"]');
   var ROOT = new URL("../", me ? me.src : location.href).href;
+  var API = ROOT + "api/telegram-login";
 
-  var configured = /^https:\/\/.+/.test(CFG.supabaseUrl || "") && (CFG.supabaseAnonKey || "").length > 20 &&
+  var sbReady = /^https:\/\/.+/.test(CFG.supabaseUrl || "") && (CFG.supabaseAnonKey || "").length > 20 &&
     !/COLA_AQUI/.test(CFG.supabaseAnonKey);
+  var botReady = /^[A-Za-z0-9_]{5,32}$/.test(CFG.telegramBot || "");
 
-  var sb = null, session = null, profile = null, view = "registo";
+  var sb = null, session = null, profile = null, view = "entrar", pendingTg = null;
   var LOGO = (document.querySelector(".logo img") || {}).src || "";
 
   // ---------- origem do registo (para anúncios) ----------
@@ -32,7 +39,7 @@
         utm_source: q.get("utm_source"), utm_medium: q.get("utm_medium"), utm_campaign: q.get("utm_campaign")
       }));
     }
-    if (!sessionStorage.getItem(SRC_KEY + "_ref")) {
+    if (sessionStorage.getItem(SRC_KEY + "_ref") === null) {
       sessionStorage.setItem(SRC_KEY + "_ref", document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : "");
     }
   } catch (e) {}
@@ -52,22 +59,15 @@
     t.textContent = msg; t.classList.add("on");
     clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("on"); }, 2600);
   }
-  function cleanTg(v) { return String(v || "").trim().replace(/^@+/, "").replace(/^https?:\/\/t\.me\//i, ""); }
-  function validTg(v) { return /^[A-Za-z0-9_]{5,32}$/.test(v); }
+  function validEmail(v) { return /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/.test(v); }
 
   var ERR = [
-    [/invalid login credentials/i, "Email ou palavra-passe errados."],
-    [/email not confirmed/i, "Ainda não confirmaste o email. Abre o link que te enviámos (vê também o spam)."],
-    [/user already registered|already been registered/i, "Já existe uma conta com este email. Usa \"Entrar\"."],
-    [/password should be at least|password.*(short|characters)/i, "A palavra-passe tem de ter pelo menos 8 caracteres."],
-    [/weak.?password|pwned|leaked/i, "Essa palavra-passe é fraca ou já apareceu em fugas de dados. Escolhe outra."],
-    [/rate limit|too many|security purposes/i, "Demasiadas tentativas. Espera um minuto e tenta outra vez."],
-    [/unable to validate email|invalid.*email|email.*invalid/i, "Esse email não parece válido."],
-    [/failed to fetch|network/i, "Sem ligação. Verifica a internet e tenta outra vez."],
-    [/same.?password|different from the old/i, "A nova palavra-passe tem de ser diferente da antiga."],
-    [/telegram_ja_ligado/, "Esse Telegram já está ligado a outra conta."],
-    [/assinatura_telegram_invalida|login_telegram_expirado/, "Não deu para confirmar o Telegram. Tenta outra vez."],
-    [/servidor_nao_configurado/, "A verificação do Telegram ainda não está ativa no servidor."]
+    [/email_invalido|email_format/i, "Esse email não parece válido."],
+    [/assinatura_telegram_invalida|dados_telegram_em_falta/, "Não deu para confirmar o Telegram. Tenta outra vez."],
+    [/login_telegram_expirado|otp_expired|expired/i, "O login do Telegram expirou. Carrega outra vez no botão."],
+    [/servidor_nao_configurado/, "O login ainda não está ativo no servidor (faltam as chaves no Cloudflare)."],
+    [/rate limit|too many|429/i, "Demasiadas tentativas. Espera um minuto e tenta outra vez."],
+    [/failed to fetch|network/i, "Sem ligação. Verifica a internet e tenta outra vez."]
   ];
   function msgFor(err) {
     var m = (err && (err.message || err.error || err)) + "";
@@ -79,10 +79,7 @@
   var ICON = '<svg class="ct-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   var btn = el('<button type="button" class="btn ghost ct-btn" aria-haspopup="dialog">' + ICON + '<span class="ct-txt">Entrar</span></button>');
   var nav = $("header .nav");
-  if (nav) {
-    var tgBtn = nav.querySelector(".btn");
-    nav.insertBefore(btn, tgBtn || null);
-  }
+  if (nav) nav.insertBefore(btn, nav.querySelector(".btn") || null);
   function paintBtn() {
     var on = !!session;
     btn.classList.toggle("on", on);
@@ -90,14 +87,14 @@
     btn.setAttribute("aria-label", on ? "A minha conta" : "Entrar ou criar conta");
   }
   paintBtn();
-  btn.addEventListener("click", function () { open(session ? "conta" : "registo"); });
+  btn.addEventListener("click", function () { open(session ? "conta" : "entrar"); });
 
-  // Qualquer link com data-conta abre a janela (ex: <a href="#" data-conta="registo">Criar conta</a>)
+  // Qualquer link com data-conta abre a janela (ex: <a href="#" data-conta>Criar conta</a>)
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-conta]");
     if (!a) return;
     e.preventDefault();
-    open(session ? "conta" : (a.getAttribute("data-conta") || "registo"));
+    open(session ? "conta" : "entrar");
   });
 
   // ---------- janela ----------
@@ -128,74 +125,54 @@
     document.documentElement.style.overflow = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
-
   function setHead(title, sub) { $("#ctTitle").textContent = title; $("#ctSub").textContent = sub || ""; }
-  function tabs(active) {
-    return '<div class="ct-tabs" role="tablist">' +
-      '<button type="button" role="tab" data-go="registo" aria-selected="' + (active === "registo") + '">Criar conta</button>' +
-      '<button type="button" role="tab" data-go="entrar" aria-selected="' + (active === "entrar") + '">Entrar</button></div>';
+
+  function notReady() {
+    var miss = [];
+    if (!sbReady) miss.push("o endereço e a chave do Supabase");
+    if (!botReady) miss.push("o nome do bot do Telegram");
+    return miss.length ? '<p class="ct-msg warn">Contas ainda não ligadas: falta pôr ' + miss.join(" e ") + ' em <b>conta/config.js</b>.</p>' : "";
   }
-  var notReady = configured ? "" :
-    '<p class="ct-msg warn">Contas ainda não ligadas: falta pôr o endereço e a chave do Supabase em <b>conta/config.js</b>.</p>';
 
   function render(v) {
     view = v;
-    var body = $("#ctBody");
-    var html = "";
-    if (v === "registo") {
-      setHead("Cria a tua conta", "Grátis. Guardamos o teu lugar na mesa.");
-      html = tabs("registo") + notReady +
-        '<form id="ctForm" novalidate>' +
-          '<div class="ct-f"><label for="ctEmail">Email</label><input id="ctEmail" type="email" autocomplete="email" inputmode="email" required></div>' +
-          '<div class="ct-f"><label for="ctPass">Palavra-passe</label><div class="ct-in"><input id="ctPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="ct-eye" data-eye>Mostrar</button></div><small>Pelo menos 8 caracteres.</small></div>' +
-          '<div class="ct-f"><label for="ctTg">Username do Telegram</label><div class="ct-in"><span class="at">@</span><input id="ctTg" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="o_teu_username"></div><small>É assim que te damos acesso ao VIP. Encontras em Telegram &gt; Definições.</small></div>' +
-          '<label class="ct-chk"><input type="checkbox" id="ctAge" required><span><b>Tenho 18 anos ou mais</b> e aceito a <a href="' + PRIV + '" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>' +
-          '<label class="ct-chk"><input type="checkbox" id="ctMkt"><span>Quero receber por email e Telegram as tips, promoções e ofertas das casas parceiras da Tasca dos Greens, e ver publicidade da Tasca nas redes sociais. Posso cancelar quando quiser. <i>(opcional)</i></span></label>' +
+    var body = $("#ctBody"), html = "";
+    if (v === "entrar") {
+      setHead("Entra na Tasca", "Com o teu Telegram. Um clique, sem palavras-passe.");
+      html = notReady() +
+        '<div style="display:grid;gap:14px">' +
+          '<ul class="ct-perks"><li>Acesso ao VIP e às promoções ligado ao teu Telegram</li><li>Primeira vez? É o mesmo botão: a conta é criada na hora</li></ul>' +
+          '<div class="ct-tg" id="ctTgWidget"></div>' +
           '<p class="ct-msg" id="ctMsg" hidden></p>' +
-          '<button class="btn green" type="submit">Criar conta</button>' +
-        '</form>';
-    } else if (v === "entrar") {
-      setHead("Bem-vindo de volta", "Entra com o teu email.");
-      html = tabs("entrar") + notReady +
-        '<form id="ctForm" novalidate>' +
-          '<div class="ct-f"><label for="ctEmail">Email</label><input id="ctEmail" type="email" autocomplete="email" inputmode="email" required></div>' +
-          '<div class="ct-f"><label for="ctPass">Palavra-passe</label><div class="ct-in"><input id="ctPass" type="password" autocomplete="current-password" required><button type="button" class="ct-eye" data-eye>Mostrar</button></div></div>' +
-          '<div class="ct-row"><button type="button" class="ct-link" data-go="recuperar">Esqueci-me da palavra-passe</button></div>' +
-          '<p class="ct-msg" id="ctMsg" hidden></p>' +
-          '<button class="btn solid" type="submit">Entrar</button>' +
-        '</form>';
-    } else if (v === "recuperar") {
-      setHead("Recuperar acesso", "Enviamos-te um link para criares uma nova palavra-passe.");
-      html = notReady +
-        '<form id="ctForm" novalidate>' +
-          '<div class="ct-f"><label for="ctEmail">Email da conta</label><input id="ctEmail" type="email" autocomplete="email" inputmode="email" required></div>' +
-          '<p class="ct-msg" id="ctMsg" hidden></p>' +
-          '<button class="btn solid" type="submit">Enviar link</button>' +
-          '<button type="button" class="ct-link" data-go="entrar">Voltar a entrar</button>' +
-        '</form>';
-    } else if (v === "nova-pass") {
-      setHead("Nova palavra-passe", "Escolhe uma palavra-passe nova.");
+          '<p class="ct-sub" style="font-size:.78rem">O Telegram pede-te para confirmar no telemóvel. Só recebemos o teu nome, @username e ID do Telegram, nunca o teu número.</p>' +
+        '</div>';
+    } else if (v === "registo") {
+      var who = pendingTg && pendingTg.username ? "@" + pendingTg.username : (pendingTg && pendingTg.first_name) || "";
+      setHead("Falta só isto", "");
       html =
         '<form id="ctForm" novalidate>' +
-          '<div class="ct-f"><label for="ctPass">Nova palavra-passe</label><div class="ct-in"><input id="ctPass" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="ct-eye" data-eye>Mostrar</button></div><small>Pelo menos 8 caracteres.</small></div>' +
+          '<div class="ct-box"><div class="ct-kv"><span>Telegram</span><b id="ctWho"></b></div></div>' +
+          '<div class="ct-f"><label for="ctEmail">Email <i style="font-weight:500">(opcional)</i></label><input id="ctEmail" type="email" autocomplete="email" inputmode="email" placeholder="o_teu@email.pt"><small>Para te avisarmos de ofertas e do VIP se o Telegram falhar.</small></div>' +
+          '<label class="ct-chk"><input type="checkbox" id="ctAge" required><span><b>Tenho 18 anos ou mais</b> e aceito a <a href="' + PRIV + '" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>' +
+          '<label class="ct-chk"><input type="checkbox" id="ctMkt"><span>Quero receber por Telegram e email as tips, promoções e ofertas das casas parceiras da Tasca dos Greens, e ver publicidade da Tasca nas redes sociais. Posso cancelar quando quiser. <i>(opcional)</i></span></label>' +
           '<p class="ct-msg" id="ctMsg" hidden></p>' +
-          '<button class="btn green" type="submit">Guardar</button>' +
+          '<button class="btn green" type="submit">Criar conta</button>' +
+          '<button type="button" class="ct-link" data-go="entrar">Usar outro Telegram</button>' +
         '</form>';
-    } else if (v === "confirmar") {
-      setHead("Falta só um passo", "");
-      html = '<div class="ct-big"><span class="em">📩</span><p>Enviámos um email para <b id="ctSentTo"></b>.<br>Abre o link para confirmar a conta.</p><p class="ct-sub">Não chegou? Vê a pasta de spam ou promoções.</p>' +
-        '<button type="button" class="btn ghost" data-ct-close>Fechar</button></div>';
+      body.innerHTML = html;
+      $("#ctWho").textContent = who;
+      wire(v);
+      return;
     } else if (v === "conta") {
       setHead("A minha conta", "");
       html =
         '<div style="display:grid;gap:14px">' +
-          '<div class="ct-box"><div class="ct-kv"><span>Email</span><b id="ctMe"></b></div></div>' +
-          '<div class="ct-box"><div class="ct-row"><h3>Telegram</h3><span id="ctTgBadge"></span></div>' +
-            '<form id="ctTgForm" class="ct-f" novalidate><label for="ctTg">O teu username</label><div class="ct-in"><span class="at">@</span><input id="ctTg" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="o_teu_username"></div>' +
-              '<button class="btn ghost" type="submit" style="margin-top:6px">Guardar username</button></form>' +
-            '<div id="ctTgVerify" hidden><small class="ct-sub">Confirma que és mesmo tu (1 clique, abre o Telegram):</small><div class="ct-tg" id="ctTgWidget"></div></div>' +
-          '</div>' +
-          '<div class="ct-box"><label class="ct-chk"><input type="checkbox" id="ctMkt"><span>Quero receber tips, promoções e ofertas por email e Telegram, e ver publicidade da Tasca nas redes sociais.</span></label></div>' +
+          '<div class="ct-box"><div class="ct-row"><h3>Telegram</h3><span class="ct-badge ok">✓ Verificado</span></div>' +
+            '<div class="ct-kv"><span>Conta</span><b id="ctMe">…</b></div></div>' +
+          '<form class="ct-box" id="ctMailForm" novalidate><div class="ct-f"><label for="ctEmail">Email <i style="font-weight:500">(opcional)</i></label>' +
+            '<input id="ctEmail" type="email" autocomplete="email" inputmode="email" placeholder="o_teu@email.pt"></div>' +
+            '<button class="btn ghost" type="submit">Guardar email</button></form>' +
+          '<div class="ct-box"><label class="ct-chk"><input type="checkbox" id="ctMkt"><span>Quero receber tips, promoções e ofertas por Telegram e email, e ver publicidade da Tasca nas redes sociais.</span></label></div>' +
           '<p class="ct-msg" id="ctMsg" hidden></p>' +
           '<div class="ct-foot"><button type="button" class="btn ghost" id="ctOut" style="width:auto">Sair</button>' +
             '<button type="button" class="ct-link ct-danger" id="ctDel">Apagar a minha conta</button></div>' +
@@ -203,8 +180,6 @@
     }
     body.innerHTML = html;
     wire(v);
-    var first = body.querySelector("input,button");
-    if (first && window.matchMedia("(min-width:821px)").matches) first.focus();
   }
 
   function say(text, kind) {
@@ -217,108 +192,92 @@
     if (on) { b.dataset.l = b.textContent; b.textContent = label || "Um momento…"; b.disabled = true; }
     else { b.textContent = b.dataset.l || b.textContent; b.disabled = false; }
   }
-  function needSb(form) {
-    if (sb) return true;
-    say(configured ? "A carregar… tenta outra vez dentro de 2 segundos." : "As contas ainda não estão ligadas (falta configurar o Supabase).", "warn");
-    return false;
-  }
 
   function wire(v) {
     var body = $("#ctBody");
     body.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { render(b.getAttribute("data-go")); }); });
-    body.querySelectorAll("[data-eye]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var i = b.previousElementSibling; var show = i.type === "password";
-        i.type = show ? "text" : "password"; b.textContent = show ? "Esconder" : "Mostrar";
-      });
-    });
-    var form = $("#ctForm");
 
-    if (v === "registo") form.addEventListener("submit", async function (e) {
+    if (v === "entrar" && botReady) mountTelegram($("#ctTgWidget"));
+
+    if (v === "registo") $("#ctForm").addEventListener("submit", async function (e) {
       e.preventDefault();
-      var email = $("#ctEmail").value.trim(), pass = $("#ctPass").value, tg = cleanTg($("#ctTg").value);
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say("Esse email não parece válido.");
-      if (pass.length < 8) return say("A palavra-passe tem de ter pelo menos 8 caracteres.");
-      if (tg && !validTg(tg)) return say("O username do Telegram só tem letras, números e _ (5 a 32 caracteres).");
+      var form = e.target, email = $("#ctEmail").value.trim();
+      if (email && !validEmail(email)) return say("Esse email não parece válido.");
       if (!$("#ctAge").checked) return say("Tens de confirmar que tens 18 anos ou mais e aceitar a Política de Privacidade.");
-      if (!needSb()) return;
       busy(form, true, "A criar conta…"); say("");
-      var meta = Object.assign(origem(), { telegram_username: tg || null, marketing_consent: $("#ctMkt").checked, age_terms: true });
-      var r = await sb.auth.signUp({ email: email, password: pass, options: { data: meta, emailRedirectTo: location.origin + location.pathname } });
+      var reg = Object.assign(origem(), { age_terms: true, email: email || null, marketing_consent: $("#ctMkt").checked });
+      var ok = await loginWith(pendingTg, reg);
       busy(form, false);
-      if (r.error) return say(msgFor(r.error));
-      // Supabase devolve um utilizador sem "identities" quando o email já existe (para não revelar contas).
-      if (r.data && r.data.user && r.data.user.identities && r.data.user.identities.length === 0) {
-        return say("Já existe uma conta com este email. Usa \"Entrar\".");
-      }
-      if (r.data && r.data.session) { toast("Conta criada. Bem-vindo à Tasca!"); return; } // confirmação de email desligada
-      render("confirmar"); $("#ctSentTo").textContent = email;
-    });
-
-    if (v === "entrar") form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      if (!needSb()) return;
-      busy(form, true, "A entrar…"); say("");
-      var r = await sb.auth.signInWithPassword({ email: $("#ctEmail").value.trim(), password: $("#ctPass").value });
-      busy(form, false);
-      if (r.error) return say(msgFor(r.error));
-      toast("Bem-vindo de volta!");
-    });
-
-    if (v === "recuperar") form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      if (!needSb()) return;
-      busy(form, true); say("");
-      var r = await sb.auth.resetPasswordForEmail($("#ctEmail").value.trim(), { redirectTo: location.origin + location.pathname });
-      busy(form, false);
-      if (r.error) return say(msgFor(r.error));
-      say("Se existir uma conta com esse email, vais receber o link dentro de minutos.", "ok");
-    });
-
-    if (v === "nova-pass") form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      var p = $("#ctPass").value;
-      if (p.length < 8) return say("A palavra-passe tem de ter pelo menos 8 caracteres.");
-      busy(form, true); say("");
-      var r = await sb.auth.updateUser({ password: p });
-      busy(form, false);
-      if (r.error) return say(msgFor(r.error));
-      toast("Palavra-passe atualizada."); render("conta");
+      if (ok) toast("Conta criada. Bem-vindo à Tasca!");
     });
 
     if (v === "conta") wireAccount();
   }
 
+  // ---------- Telegram ----------
+  function mountTelegram(slot) {
+    if (!slot) return;
+    var s = document.createElement("script");
+    s.async = true; s.src = TG_WIDGET;
+    s.setAttribute("data-telegram-login", CFG.telegramBot);
+    s.setAttribute("data-size", "large");
+    s.setAttribute("data-radius", "12");
+    s.setAttribute("data-userpic", "false");
+    s.setAttribute("data-request-access", "write"); // deixa o bot mandar-lhe mensagens (ofertas, acesso VIP)
+    s.setAttribute("data-onauth", "TascaConta.onTelegram(user)");
+    slot.appendChild(s);
+  }
+
+  async function onTelegram(user) {
+    pendingTg = user;
+    say("A entrar…", "warn");
+    var ok = await loginWith(user, null);
+    if (ok) toast("Bem-vindo de volta" + (user.first_name ? ", " + user.first_name : "") + "!");
+  }
+
+  // Pede ao servidor para entrar (ou criar conta com "reg"). Devolve true quando há sessão.
+  async function loginWith(tg, reg) {
+    if (!sb) { say(sbReady ? "A carregar… tenta outra vez dentro de 2 segundos." : "As contas ainda não estão ligadas (falta configurar o Supabase)."); return false; }
+    try {
+      var res = await fetch(API, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(reg ? { tg: tg, registo: reg } : { tg: tg })
+      });
+      var j = await res.json().catch(function () { return {}; });
+      if (!res.ok) { say(msgFor(j.error || res.status)); return false; }
+      if (j.novo) { render("registo"); return false; }
+      var r = await sb.auth.verifyOtp({ token_hash: j.token_hash, type: "magiclink" });
+      if (r.error) { say(msgFor(r.error)); return false; }
+      return true; // onAuthStateChange abre "A minha conta"
+    } catch (e) { say(msgFor(e)); return false; }
+  }
+
   // ---------- a minha conta ----------
   async function loadProfile() {
     if (!sb || !session) { profile = null; return; }
-    var r = await sb.from("profiles").select("email,telegram_username,telegram_verified_at,marketing_consent").eq("id", session.user.id).maybeSingle();
+    var r = await sb.from("profiles").select("email,telegram_username,telegram_id,marketing_consent").eq("id", session.user.id).maybeSingle();
     profile = r.data || null;
   }
 
   async function wireAccount() {
     if (!session) return render("entrar");
-    $("#ctMe").textContent = session.user.email;
     await loadProfile();
     if (view !== "conta") return;
     var p = profile || {};
-    var tgIn = $("#ctTg"), badge = $("#ctTgBadge");
-    tgIn.value = p.telegram_username || "";
-    badge.innerHTML = p.telegram_verified_at ? '<span class="ct-badge ok">✓ Verificado</span>'
-      : (p.telegram_username ? '<span class="ct-badge no">Por verificar</span>' : '<span class="ct-badge no">Em falta</span>');
+    $("#ctMe").textContent = p.telegram_username ? "@" + p.telegram_username : (p.telegram_id ? "ID " + p.telegram_id : "…");
+    $("#ctEmail").value = p.email || "";
     $("#ctMkt").checked = !!p.marketing_consent;
+    if (!p.telegram_username) say("Dica: cria um @username no Telegram (Definições) e volta a entrar, para te encontrarmos mais depressa.", "warn");
 
-    if (CFG.telegramBot && !p.telegram_verified_at) mountTelegram();
-
-    $("#ctTgForm").addEventListener("submit", async function (e) {
+    $("#ctMailForm").addEventListener("submit", async function (e) {
       e.preventDefault();
-      var tg = cleanTg(tgIn.value);
-      if (tg && !validTg(tg)) return say("O username do Telegram só tem letras, números e _ (5 a 32 caracteres).");
+      var email = $("#ctEmail").value.trim();
+      if (email && !validEmail(email)) return say("Esse email não parece válido.");
       busy(e.target, true); say("");
-      var r = await sb.from("profiles").update({ telegram_username: tg || null }).eq("id", session.user.id);
+      var r = await sb.from("profiles").update({ email: email || null }).eq("id", session.user.id);
       busy(e.target, false);
       if (r.error) return say(msgFor(r.error));
-      toast("Username guardado."); render("conta");
+      toast(email ? "Email guardado." : "Email removido.");
     });
 
     $("#ctMkt").addEventListener("change", async function (e) {
@@ -340,65 +299,22 @@
     });
   }
 
-  function mountTelegram() {
-    var wrap = $("#ctTgVerify"), slot = $("#ctTgWidget");
-    if (!wrap || !slot) return;
-    wrap.hidden = false;
-    var s = document.createElement("script");
-    s.async = true; s.src = TG_WIDGET;
-    s.setAttribute("data-telegram-login", CFG.telegramBot);
-    s.setAttribute("data-size", "large");
-    s.setAttribute("data-radius", "12");
-    s.setAttribute("data-userpic", "false");
-    s.setAttribute("data-request-access", "write"); // deixa o bot mandar-lhe mensagens (ofertas, acesso VIP)
-    s.setAttribute("data-onauth", "TascaConta.onTelegram(user)");
-    slot.appendChild(s);
-  }
-
-  async function onTelegram(user) {
-    if (!session) return;
-    say("A confirmar o Telegram…", "warn");
-    try {
-      var res = await fetch(ROOT + "api/telegram-link", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
-        body: JSON.stringify(user)
-      });
-      var j = await res.json().catch(function () { return {}; });
-      if (!res.ok) return say(msgFor(j.error || res.status));
-      if (!j.telegram_username) {
-        toast("Telegram ligado. Dica: cria um @username no Telegram para te encontrarmos mais depressa.");
-      } else toast("Telegram @" + j.telegram_username + " verificado!");
-      render("conta");
-    } catch (e) { say(msgFor(e)); }
-  }
-
   window.TascaConta = { open: open, close: close, onTelegram: onTelegram };
 
   // ---------- arrancar o Supabase ----------
-  if (!configured) return;
+  if (!sbReady) return;
   function boot() {
     if (!window.supabase || !window.supabase.createClient) return;
     sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
     });
-    var fromLink = /(^|[#&?])(access_token|type=|error_description)/.test(location.hash + location.search);
     sb.auth.onAuthStateChange(function (event, s) {
       session = s; paintBtn();
-      if (event === "PASSWORD_RECOVERY") { open("nova-pass"); return; }
-      if (event === "SIGNED_IN") {
-        setTimeout(function () {
-          if (fromLink) { fromLink = false; toast("Email confirmado. Bem-vindo à Tasca!"); open("conta"); }
-          else if (!box.hidden && (view === "entrar" || view === "registo")) render("conta");
-        }, 0);
+      if (event === "SIGNED_IN" && !box.hidden && (view === "entrar" || view === "registo")) {
+        setTimeout(function () { render("conta"); }, 0);
       }
       if (event === "SIGNED_OUT" && !box.hidden && view === "conta") close();
     });
-    // Erro no link do email (ex: link expirado)
-    var h = new URLSearchParams(location.hash.slice(1));
-    if (h.get("error_description")) {
-      setTimeout(function () { open("entrar"); say("O link expirou ou já foi usado. Entra com o email e a palavra-passe ou pede um novo link."); }, 50);
-    }
   }
   var tag = document.createElement("script");
   tag.src = SUPABASE_JS; tag.async = true; tag.onload = boot;
