@@ -396,7 +396,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 .slip-row{width:100%!important;justify-content:center}
 .promo-crest,.final-l img{object-fit:contain!important;background:radial-gradient(circle,#1c4a40,#071615 70%);padding:6px}
 
-/* v6: second hero (Mesa Privada 48H) + switch */
+/* v6: second hero (Mesa Privada 24H) + switch */
 [data-hero][hidden]{display:none!important}
 .hpromo{background:radial-gradient(ellipse at 75% 20%,rgba(240,178,58,.28),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(86,201,141,.12),transparent 55%)}
 .hpromo::before,.hpromo::after{display:none}
@@ -512,7 +512,7 @@ body:has(.hpromo:not([hidden])) .invest{position:relative;margin-top:-1px;backgr
 </head>
 <body>
 
-<button class="topstrip" id="topstrip" type="button" hidden>🔥 Especial da época: <span id="topstripTxt">Mesa Privada 48H</span> aberta só 2 dias <b>Ver oferta →</b></button>
+<button class="topstrip" id="topstrip" type="button" hidden>🔥 Especial da época: <span id="topstripTxt">Mesa Privada 24H</span> aberta só 24 horas <b>Ver oferta →</b></button>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Tasca dos Greens, início"><img class="logo-trevo" src="../img/trevo/trevo-96.png" alt="" width="42" height="42"><span>Tasca dos Greens</span></a>
@@ -528,18 +528,18 @@ body:has(.hpromo:not([hidden])) .invest{position:relative;margin-top:-1px;backgr
 
 <main id="top">
 
-  <!-- 1 · TOPO V2: Mesa Privada 48H em destaque (só aparece com a promoção ativa) -->
+  <!-- 1 · TOPO V2: Mesa Privada 24H em destaque (só aparece com a promoção ativa) -->
   <section class="hero hpromo" data-hero="2" hidden>
     <div class="wrap hp-grid">
       <div>
-        <span class="pill" id="hpPill">Aberta agora · só 48 horas</span>
+        <span class="pill" id="hpPill">Aberta agora · só 24 horas</span>
         <p class="eyebrow" style="margin-top:22px">Especial da época · grupo exclusivo</p>
-        <h1 style="margin-top:14px">Mesa <em>Privada</em> 48H</h1>
-        <p class="lede">Um grupo exclusivo, aberto só durante 2 dias. Mais boletins do que em qualquer outro grupo da Tasca, com feedback ao extremo em cada aposta.</p>
+        <h1 style="margin-top:14px">Mesa <em>Privada</em> 24H</h1>
+        <p class="lede">Um grupo exclusivo, aberto só durante 24 horas. Mais boletins do que em qualquer outro grupo da Tasca, com feedback ao extremo em cada aposta.</p>
         <ul class="hp-list">
           <li><b>Mais boletins</b><span>do que o canal grátis e o VIP juntos</span></li>
           <li><b>Feedback ao extremo</b><span>análise, acompanhamento e respostas em cada aposta</span></li>
-          <li><b>Só 48 horas</b><span>quando o tempo acaba, a mesa fecha</span></li>
+          <li><b>Só 24 horas</b><span>quando o tempo acaba, a mesa fecha</span></li>
         </ul>
       </div>
       <div class="hp-card">
@@ -678,19 +678,19 @@ body:has(.hpromo:not([hidden])) .invest{position:relative;margin-top:-1px;backgr
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- PROMOÇÃO ESPECIAL 48H (liga/desliga em CONFIG.promo) -->
+<!-- PROMOÇÃO ESPECIAL 24H (liga/desliga em CONFIG.promo) -->
 <div class="promo" id="promo" hidden>
   <div class="promo-bg" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
     <button class="promo-x" type="button" data-promo-close aria-label="Fechar">×</button>
     <img class="promo-crest" src="../vfinal/img/caneca-final.png" alt="" width="120" height="132">
-    <p class="eyebrow promo-tag" id="promoTag">Especial da época · só 48 horas</p>
-    <h2 id="promoTitle">Mesa Privada 48H</h2>
-    <p class="promo-lede">Um grupo exclusivo, aberto só durante 2 dias. Mais boletins do que em qualquer outro grupo da Tasca.</p>
+    <p class="eyebrow promo-tag" id="promoTag">Especial da época · só 24 horas</p>
+    <h2 id="promoTitle">Mesa Privada 24H</h2>
+    <p class="promo-lede">Um grupo exclusivo, aberto só durante 24 horas. Mais boletins do que em qualquer outro grupo da Tasca.</p>
     <ul class="promo-list">
       <li><b>Mais boletins</b><span>do que o canal grátis e o VIP juntos</span></li>
       <li><b>Feedback ao extremo</b><span>análise, acompanhamento e respostas em cada aposta</span></li>
-      <li><b>Só 48 horas</b><span>quando o tempo acaba, o grupo fecha</span></li>
+      <li><b>Só 24 horas</b><span>quando o tempo acaba, o grupo fecha</span></li>
     </ul>
     <p class="promo-when" id="promoWhen" data-when>Acaba em</p>
     <div class="promo-clock" id="promoClock" data-clock aria-live="off"><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
@@ -699,7 +699,7 @@ body:has(.hpromo:not([hidden])) .invest{position:relative;margin-top:-1px;backgr
     <p class="promo-rg">+18 · Joga com responsabilidade.</p>
   </div>
 </div>
-<button class="promo-pill" id="promoPill" type="button" hidden><span class="dot"></span><span id="promoPillTxt">Mesa Privada 48H</span></button>
+<button class="promo-pill" id="promoPill" type="button" hidden><span class="dot"></span><span id="promoPillTxt">Mesa Privada 24H</span></button>
 
 <script>
 /* ============================================================
@@ -719,11 +719,11 @@ var CONFIG = {
   },
   promo: {
     ativo: true,
-    inicio: "2026-12-02T16:00:00+00:00",   // começo: 2/12 às 16:00 (Lisboa/GMT+0)
-    vagasAte: "2026-12-02T20:00:00+00:00", // "Mesa Live / Últimas vagas" conta até aqui (2/12 às 20:00)
-    horas: 4,                              // duração: fecha a 2/12 às 20:00
+    inicio: "2026-12-03T16:00:00+00:00",   // começo: quinta 3/12 às 16:00 (Lisboa/GMT+0); antes disso mostra "Abre em"
+    vagasAte: "2026-12-04T16:00:00+00:00", // "Últimas vagas" conta até aqui (sexta 4/12 às 16:00)
+    horas: 24,                             // duração: fecha sexta 4/12 às 16:00
     link: "https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20mesa%20privada.",        // link da Mesa Privada (conversa com @donotasca)
-    titulo: "Mesa Privada 48H",
+    titulo: "Mesa Privada 24H",
     etiqueta: "Especial da época"
   },
   casas: [
@@ -863,15 +863,15 @@ var CONFIG = {
     if(q==="on" && Date.now()>=end){start=Date.now();end=start+(+P.horas||48)*36e5}
     if(Date.now()>=end) return;
     var box=$("#promo"), pill=$("#promoPill"), KEY="tdg-promo-fechado-"+start;
-    $("#promoTitle").textContent=P.titulo||"Mesa Privada 48H"; $("#promoPillTxt").textContent=P.titulo||"Mesa Privada 48H";
-    if(P.etiqueta)$("#promoTag").textContent=P.etiqueta+" · só 48 horas";
+    $("#promoTitle").textContent=P.titulo||"Mesa Privada 24H"; $("#promoPillTxt").textContent=P.titulo||"Mesa Privada 24H";
+    if(P.etiqueta)$("#promoTag").textContent=P.etiqueta+" · só 24 horas";
     $("#promoCta").href=P.link||CONFIG.telegram;
     function pad(n){return (n<10?"0":"")+n}
     var vagas=Date.parse(P.vagasAte)||0;
     function tick(){var now=Date.now(), before=now<start, live=!before&&vagas&&now<vagas, t=Math.max(0,(before?start:live?vagas:end)-now);
       if(!before&&t<=0){box.hidden=true;pill.hidden=true;$("#topstrip").hidden=true;clearInterval(iv);return}
       document.documentElement.classList.toggle("mesa-vagas",!!live);var W=before?"Abre em":live?'<span class="when-live">Últimas vagas</span>':"Fecha em";$$("[data-when]").forEach(function(e){if(e.innerHTML!==W)e.innerHTML=W});
-      $("#hpPill").textContent=before?"Abre em breve · só 48 horas":"Aberta agora · só 48 horas";
+      $("#hpPill").textContent=before?"Abre em breve · só 24 horas":"Aberta agora · só 24 horas";
       var h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
       $$("[data-clock]").forEach(function(c){var b=$$("b",c);b[0].textContent=pad(h);b[1].textContent=pad(m);b[2].textContent=pad(s)});}
     function open(){box.hidden=false;pill.hidden=true;document.body.style.overflow="hidden";setTimeout(function(){$("#promoCta").focus()},50)}
@@ -879,7 +879,7 @@ var CONFIG = {
     $$("[data-promo-close]").forEach(function(b){b.addEventListener("click",close)});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close()});
     pill.addEventListener("click",open);
-    var strip=$("#topstrip"); strip.hidden=false; $("#topstripTxt").textContent=P.titulo||"Mesa Privada 48H"; strip.addEventListener("click",open);
+    var strip=$("#topstrip"); strip.hidden=false; $("#topstripTxt").textContent=P.titulo||"Mesa Privada 24H"; strip.addEventListener("click",open);
     $$("[data-promo-link]").forEach(function(a){a.href=P.link||CONFIG.telegram});
     var DIAS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
     function fmt(ms){var d=new Date(ms);return DIAS[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1)+" às "+pad(d.getHours())+":"+pad(d.getMinutes())}
