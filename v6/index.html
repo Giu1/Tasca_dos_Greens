@@ -423,6 +423,11 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 .hero-switch span{padding:0 8px;color:var(--chalk-dim);text-transform:uppercase;letter-spacing:.1em}
 .hero-switch button{font:600 .8rem var(--mono);color:var(--chalk);background:none;border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
 .hero-switch button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+
+/* nav/footer logo = transparent mug PNG; "Privada" green */
+.logo img,.foot-l img{width:48px!important;height:48px!important;object-fit:contain;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+@media (max-width:820px){.logo img{width:40px!important;height:40px!important}}
+.hpromo h1 em{color:var(--green)!important}
 </style>
 </head>
 <body>
@@ -430,7 +435,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 <button class="topstrip" id="topstrip" type="button" hidden>🔥 Especial da época: <span id="topstripTxt">Mesa Privada 48H</span> aberta só 2 dias <b>Ver oferta →</b></button>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Tasca dos Greens, início"><img src="../v5/img/logo-nav.png" alt="" width="42" height="42"><span>Tasca dos Greens</span></a>
+    <a class="logo" href="#top" aria-label="Tasca dos Greens, início"><img src="img/logo-nav-mug.png" alt="" width="48" height="48"><span>Tasca dos Greens</span></a>
     <ul>
       <li><a href="#ementa">Ementa VIP</a></li>
       <li><a href="#parceiros">Parceiros</a></li>
@@ -455,10 +460,6 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
           <li><b>Feedback ao extremo</b><span>análise, acompanhamento e respostas em cada aposta</span></li>
           <li><b>Só 48 horas</b><span>quando o tempo acaba, a mesa fecha</span></li>
         </ul>
-        <div class="ctas">
-          <a class="btn gold hp-cta" data-promo-link href="https://t.me/" target="_blank" rel="noopener">Quero entrar na Mesa Privada</a>
-          <a class="btn ghost" href="#ementa">Ou VIP grátis</a>
-        </div>
       </div>
       <div class="hp-card">
         <img src="../v5/img/crest-512.png" alt="Caneca da Tasca dos Greens" width="220" height="220">
@@ -569,7 +570,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div class="foot-l"><img src="../v5/img/logo-nav.png" alt="" width="44" height="44" loading="lazy">
+      <div class="foot-l"><img src="img/logo-nav-mug.png" alt="" width="48" height="48" loading="lazy">
         <div><strong style="color:var(--chalk);font-family:var(--display);font-size:1.3rem;text-transform:uppercase">Tasca dos Greens</strong>
         <p>Telegram <span class="ph">@link-do-canal</span></p></div>
       </div>
@@ -615,8 +616,8 @@ var CONFIG = {
   // PROMOÇÃO ESPECIAL (pop-up). ativo:false desliga tudo. Também dá para testar com ?promo=on / ?promo=off no link.
   promo: {
     ativo: true,
-    inicio: "2026-12-02T00:00:00+00:00",   // começo (hora de Lisboa no inverno = +00:00)
-    horas: 48,                             // duração
+    inicio: "2026-12-02T16:00:00+00:00",   // começo: 2/12 às 16:00 (Lisboa/GMT+0)
+    horas: 32,                             // duração: fecha a 4/12 às 00:00
     link: "https://t.me/",                 // link para entrar no grupo especial
     titulo: "Mesa Privada 48H",
     etiqueta: "Especial da época"
