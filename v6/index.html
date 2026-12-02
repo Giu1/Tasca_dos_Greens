@@ -431,10 +431,14 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 
 /* Secção final "Há mesa livre." (centrada, um só botão) */
 .mesa-final{position:relative;max-width:760px;margin:0 auto;text-align:center;padding:56px 24px 52px;border-radius:28px;border:1px solid rgba(240,178,58,.35);background:radial-gradient(70% 60% at 50% 0%,rgba(240,178,58,.20),transparent 70%),radial-gradient(60% 50% at 50% 100%,rgba(86,201,141,.10),transparent 70%),linear-gradient(180deg,rgba(26,20,12,.92),rgba(11,8,5,.92));box-shadow:0 0 0 8px rgba(240,178,58,.05),0 40px 80px -40px #000;overflow:hidden}
-.mesa-final img{display:block;width:min(190px,48vw);height:auto;margin:0 auto 16px;transform:translateX(12%);filter:drop-shadow(0 18px 30px rgba(240,178,58,.28))}
+.mesa-final img{display:block;width:min(190px,48vw);height:auto;margin:0 auto 16px;transform:translateX(13.5%);filter:drop-shadow(0 18px 30px rgba(240,178,58,.28))}
 .mesa-final h2{font-size:clamp(2.6rem,8vw,4.8rem);line-height:.95;margin:0}
 .mesa-final h2 em{color:var(--green);font-style:normal}
 .mesa-final .btn{margin-top:28px;font-size:1.08rem;padding:1em 2.2em}
+
+/* caneca sem faixa: centrar o corpo da caneca (a asa fica à direita) */
+.hp-card img{width:min(180px,50%)!important;margin:4px auto 6px!important;transform:translateX(13.5%)}
+.crest img{transform:translateX(13.5%)}
 </style>
 </head>
 <body>
@@ -469,7 +473,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
         </ul>
       </div>
       <div class="hp-card">
-        <img src="../v5/img/crest-512.png" alt="Caneca da Tasca dos Greens" width="220" height="220">
+        <img src="img/caneca-final.png" alt="Caneca da Tasca dos Greens" width="190" height="210">
         <p class="hp-when" data-when>Fecha em</p>
         <div class="promo-clock hp-clock" data-clock><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
         <p class="hp-dates" id="hpDates"></p>
@@ -494,7 +498,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
         <ul class="feats"><li>Tips diárias</li><li>Boletins prontos</li><li>Análises</li><li>VIP grátis</li></ul>
       </div>
       <div class="stage" aria-label="Emblema da Tasca dos Greens com exemplos de boletins">
-        <div class="crest"><img src="../v5/img/crest-1024.png" alt="Emblema da Tasca dos Greens: caneca de cerveja com trevo" width="1024" height="1024" fetchpriority="high"></div>
+        <div class="crest"><img src="img/caneca-sem-faixa.png" alt="Caneca de cerveja da Tasca dos Greens com trevo" width="900" height="992" fetchpriority="high"></div>
         <div class="slip-row">
           <div class="slip r1">
             <div class="slip-head"><strong>Múltipla</strong><span>#0413</span></div>
@@ -595,7 +599,7 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
   <div class="promo-bg" data-promo-close></div>
   <div class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
     <button class="promo-x" type="button" data-promo-close aria-label="Fechar">×</button>
-    <img class="promo-crest" src="../v5/img/crest-512.png" alt="" width="120" height="120">
+    <img class="promo-crest" src="img/caneca-final.png" alt="" width="120" height="132">
     <p class="eyebrow promo-tag" id="promoTag">Especial da época · só 48 horas</p>
     <h2 id="promoTitle">Mesa Privada 48H</h2>
     <p class="promo-lede">Um grupo exclusivo, aberto só durante 2 dias. Mais boletins do que em qualquer outro grupo da Tasca.</p>
