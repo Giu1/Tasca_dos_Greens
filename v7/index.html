@@ -473,6 +473,11 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 #ementa[hidden],header li[hidden]{display:none!important}
 .when-live{display:inline-block;font-family:var(--display);color:#fff;font-weight:900;font-size:2.4em;letter-spacing:.06em;line-height:1.1;text-shadow:none}
 .mesa-final img.mesa-tbl{width:min(560px,88vw);transform:none;margin-bottom:8px}
+
+/* marquee infinito sem falhas: o JS repete os itens até encher o ecrã e duplica o grupo */
+.marquee .track{gap:0!important;will-change:transform}
+.marquee .track span{padding-right:36px}
+.pv-switch[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -591,7 +596,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
         <h2>Escolhe a tua <em>casa</em></h2>
         <p>Cria conta pelo nosso link com o código da Tasca, aproveita o bónus da casa e o VIP é teu, sem pagar nada.</p>
       </div>
-      <div class="pv-switch" role="group" aria-label="Versão dos parceiros"><span>Versão</span><button type="button" data-pv="1">V1 · lista</button><button type="button" data-pv="2">V2 · cartões</button></div>
+      <div class="pv-switch" hidden role="group" aria-label="Versão dos parceiros"><span>Versão</span><button type="button" data-pv="1">V1 · lista</button><button type="button" data-pv="2">V2 · cartões</button></div>
       <div class="houses" id="houses" data-pvv="1"></div>
       <div class="pcards" id="houses2" data-pvv="2"></div>
       <p class="terms">+18 · Joga com responsabilidade. Bónus sujeitos aos termos e condições de cada casa.</p>
@@ -783,9 +788,32 @@ var CONFIG = {
   }).join("");
   (function(){var KEY="tdg-vfinal-parceiros";
     function show(v){$$("[data-pvv]").forEach(function(e){e.hidden=e.getAttribute("data-pvv")!==v});$$(".pv-switch button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-pv")===v)});try{localStorage.setItem(KEY,v)}catch(e){}}
-    var v="2";try{v=localStorage.getItem(KEY)||"2"}catch(e){}
+    var v="2"; // só V2 (cartões); o seletor de versão está escondido
     $$(".pv-switch button").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-pv"))})});
     show(v==="1"?"1":"2");
+  })();
+
+
+  /* ---- Marquee infinito (enche qualquer largura e repete sem saltos) ---- */
+  (function(){
+    var tracks=$$(".marquee .track");
+    tracks.forEach(function(t){
+      var items=[].slice.call(t.children), n=items.length;
+      // os itens vêm repetidos 2x no HTML: guarda só o primeiro grupo
+      if(n%2===0){var a=items.slice(0,n/2).map(function(e){return e.textContent}).join("|"),b=items.slice(n/2).map(function(e){return e.textContent}).join("|");if(a===b)items=items.slice(0,n/2)}
+      t._base=items.map(function(e){return e.cloneNode(true)});
+    });
+    function build(){
+      tracks.forEach(function(t){
+        t.innerHTML="";var group=document.createElement("div");group.style.cssText="display:inline-flex;flex:none";
+        t.appendChild(group);
+        var guard=0;do{t._base.forEach(function(e){group.appendChild(e.cloneNode(true))});guard++}while(group.offsetWidth<window.innerWidth+200&&guard<40);
+        var clone=group.cloneNode(true);t.appendChild(clone);
+        var w=group.offsetWidth;t.style.animationDuration=Math.max(12,w/60)+"s";
+      });
+    }
+    build();var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(build,200)});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
   })();
 
   /* ---- Promoção especial 48h ---- */
