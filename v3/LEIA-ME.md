@@ -21,6 +21,7 @@ Se o ficheiro não carregar, usa os exemplos embutidos no `index.html` (`FALLBAC
   "exemplo": false,                 // true mostra o aviso "Exemplo" e esconde os números do topo
   "atualizado": "2026-12-01T22:30:00Z",
   "membros": "2.800+",
+  "kpis": { "greens": 77, "reds": 22 },  // opcional: números do topo (30 dias). Se faltar, calculados dos boletins
   "meses": [ { "nome": "Dezembro 2026", "greens": 18, "reds": 7 } ],   // null = ainda sem número (00%). Se faltar, é calculado dos boletins
   "boletins": [
     {

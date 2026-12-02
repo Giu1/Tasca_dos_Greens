@@ -5,33 +5,33 @@
   "meses": [
     {
       "nome": "Dezembro 2026",
-      "greens": null,
-      "reds": null
+      "greens": 21,
+      "reds": 5
     },
     {
       "nome": "Novembro 2026",
-      "greens": null,
-      "reds": null
+      "greens": 64,
+      "reds": 19
     },
     {
       "nome": "Outubro 2026",
-      "greens": null,
-      "reds": null
+      "greens": 58,
+      "reds": 21
     },
     {
       "nome": "Setembro 2026",
-      "greens": null,
-      "reds": null
+      "greens": 61,
+      "reds": 17
     },
     {
       "nome": "Agosto 2026",
-      "greens": null,
-      "reds": null
+      "greens": 49,
+      "reds": 18
     },
     {
       "nome": "Julho 2026",
-      "greens": null,
-      "reds": null
+      "greens": 52,
+      "reds": 20
     }
   ],
   "boletins": [
@@ -828,5 +828,9 @@
       ],
       "resultado": "green"
     }
-  ]
+  ],
+  "kpis": {
+    "greens": 77,
+    "reds": 22
+  }
 }
