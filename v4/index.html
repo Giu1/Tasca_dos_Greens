@@ -385,6 +385,13 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 .toast.on{opacity:1;translate:-50% 0}
 .rv{opacity:0;translate:0 18px;transition:opacity .6s,translate .6s}
 .rv.in{opacity:1;translate:0 0}
+
+/* Secção final "Há mesa livre." (centrada, um só botão) */
+.mesa-final{position:relative;max-width:760px;margin:0 auto;text-align:center;padding:56px 24px 52px;border-radius:28px;border:1px solid rgba(240,178,58,.35);background:radial-gradient(70% 60% at 50% 0%,rgba(240,178,58,.20),transparent 70%),radial-gradient(60% 50% at 50% 100%,rgba(86,201,141,.10),transparent 70%),linear-gradient(180deg,rgba(26,20,12,.92),rgba(11,8,5,.92));box-shadow:0 0 0 8px rgba(240,178,58,.05),0 40px 80px -40px #000;overflow:hidden}
+.mesa-final img{display:block;width:min(190px,48vw);height:auto;margin:0 auto 16px;transform:translateX(12%);filter:drop-shadow(0 18px 30px rgba(240,178,58,.28))}
+.mesa-final h2{font-size:clamp(2.6rem,8vw,4.8rem);line-height:.95;margin:0}
+.mesa-final h2 em{color:var(--green);font-style:normal}
+.mesa-final .btn{margin-top:28px;font-size:1.08rem;padding:1em 2.2em}
 </style>
 </head>
 <body>
@@ -525,11 +532,11 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
   </section>
 
   <section style="padding-top:0">
-    <div class="wrap final">
-      <div class="final-l"><img src="../v3/img/crest-512.jpg" alt="" width="200" height="200" loading="lazy"><h2>Há mesa livre.</h2></div>
-      <div class="ctas" style="margin-top:0">
-        <a class="btn solid" data-tg href="https://t.me/" target="_blank" rel="noopener">Entrar no canal grátis</a>
-        <a class="btn ghost" href="#ementa">VIP grátis</a>
+    <div class="wrap">
+      <div class="mesa-final rv">
+        <img src="../v6/img/caneca-final.png" alt="Caneca da Tasca dos Greens" width="190" height="210" loading="lazy">
+        <h2>Há mesa <em>livre.</em></h2>
+        <a class="btn solid" data-tg href="https://t.me/" target="_blank" rel="noopener">Entrar na mesa</a>
       </div>
     </div>
   </section>
