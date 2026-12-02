@@ -672,8 +672,9 @@ var CONFIG = {
   },
   promo: {
     ativo: true,
-    inicio: "2026-12-02T20:00:00+00:00",   // começo: 2/12 às 20:00 (Lisboa/GMT+0)
-    horas: 44,                             // duração: fecha a 4/12 às 16:00
+    inicio: "2026-12-02T16:00:00+00:00",   // começo: 2/12 às 16:00 (Lisboa/GMT+0)
+    vagasAte: "2026-12-02T20:00:00+00:00", // "Mesa Live / Últimas vagas" conta até aqui (2/12 às 20:00)
+    horas: 4,                              // duração: fecha a 2/12 às 20:00
     link: "https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20mesa%20privada.",        // link da Mesa Privada (conversa com @donotasca)
     titulo: "Mesa Privada 48H",
     etiqueta: "Especial da época"
@@ -796,9 +797,10 @@ var CONFIG = {
     if(P.etiqueta)$("#promoTag").textContent=P.etiqueta+" · só 48 horas";
     $("#promoCta").href=P.link||CONFIG.telegram;
     function pad(n){return (n<10?"0":"")+n}
-    function tick(){var now=Date.now(), before=now<start, t=Math.max(0,(before?start:end)-now);
+    var vagas=Date.parse(P.vagasAte)||0;
+    function tick(){var now=Date.now(), before=now<start, live=!before&&vagas&&now<vagas, t=Math.max(0,(before?start:live?vagas:end)-now);
       if(!before&&t<=0){box.hidden=true;pill.hidden=true;$("#topstrip").hidden=true;clearInterval(iv);return}
-      var W=before?"Abre em":'<span class="when-live">Mesa Live</span><br>Últimas vagas';$$("[data-when]").forEach(function(e){if(e.innerHTML!==W)e.innerHTML=W});
+      var W=before?"Abre em":live?'<span class="when-live">Mesa Live</span><br>Últimas vagas':"Fecha em";$$("[data-when]").forEach(function(e){if(e.innerHTML!==W)e.innerHTML=W});
       $("#hpPill").textContent=before?"Abre em breve · só 48 horas":"Aberta agora · só 48 horas";
       var h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
       $$("[data-clock]").forEach(function(c){var b=$$("b",c);b[0].textContent=pad(h);b[1].textContent=pad(m);b[2].textContent=pad(s)});}
@@ -811,7 +813,7 @@ var CONFIG = {
     $$("[data-promo-link]").forEach(function(a){a.href=P.link||CONFIG.telegram});
     var DIAS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
     function fmt(ms){var d=new Date(ms);return DIAS[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1)+" às "+pad(d.getHours())+":"+pad(d.getMinutes())}
-    $("#hpDates").textContent="De "+fmt(start)+" a "+fmt(end);
+    $("#hpDates").textContent=new Date(start).toDateString()===new Date(end).toDateString()?fmt(start).replace(" às "," das ").replace(/^./,function(c){return c.toUpperCase()})+" às "+fmt(end).split(" às ")[1]:"De "+fmt(start)+" a "+fmt(end);
     tick(); var iv=setInterval(tick,1000);
     // Topo V1 / V2 (V2 = Mesa Privada em destaque). Por defeito V2 enquanto a promoção está ativa.
     var HK="tdg-vfinal-topo", sw=$("#heroSwitch"), cur="2";
