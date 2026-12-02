@@ -478,6 +478,32 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 .marquee .track{gap:0!important;will-change:transform}
 .marquee .track span{padding-right:36px}
 .pv-switch[hidden]{display:none!important}
+
+/* v7: cores do topo Mesa Privada (variáveis + painel) */
+.hpromo{--hp-bg1:#020805;--hp-bg2:#0b2a1b;--hp-g1:#1fbf6a;--hp-g2:#0d5a35;--hp-acc:#2fd27f;--hp-c1:#0f3322;--hp-c2:#030806;
+  background:radial-gradient(ellipse at 75% 20%,color-mix(in srgb,var(--hp-g1) 30%,transparent),transparent 55%),radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--hp-g2) 30%,transparent),transparent 55%),linear-gradient(160deg,var(--hp-bg1),var(--hp-bg2))!important}
+.hpromo .hp-card{border-color:var(--hp-acc);background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--hp-acc) 24%,transparent),transparent 60%),linear-gradient(180deg,var(--hp-c1),var(--hp-c2));box-shadow:0 0 0 8px color-mix(in srgb,var(--hp-acc) 9%,transparent),0 40px 80px -30px #000}
+.hpromo .pill{border-color:color-mix(in srgb,var(--hp-acc) 55%,transparent);background:color-mix(in srgb,var(--hp-acc) 12%,transparent);color:var(--hp-acc)}
+.hpromo .pill::before{background:var(--hp-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--hp-acc) 22%,transparent)}
+.hpromo .eyebrow{color:var(--hp-acc)}
+.hpromo .hp-list li{background:color-mix(in srgb,var(--hp-c2) 70%,transparent);border-color:color-mix(in srgb,var(--hp-acc) 22%,transparent)}
+.hpromo .promo-clock div{border-color:color-mix(in srgb,var(--hp-acc) 35%,transparent)}
+.cores-panel{position:fixed;z-index:42;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(70px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;padding:14px 16px;border-radius:18px;background:rgba(6,14,12,.97);border:1px solid var(--line2);box-shadow:0 20px 50px -10px rgba(0,0,0,.85);font-size:.85rem}
+.cores-panel[hidden]{display:none}
+.cp-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cp-head button{background:none;border:0;color:var(--chalk);font-size:1.4rem;line-height:1;cursor:pointer}
+.cp-lbl{margin:12px 0 6px;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--chalk-dim)}
+.cp-presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cp-presets button{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--chalk);font:600 .78rem var(--body);cursor:pointer;text-align:left}
+.cp-presets button[aria-pressed="true"]{border-color:var(--gold);background:rgba(240,178,58,.12)}
+.cp-presets i{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.2)}
+.cp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cp-grid label{display:flex;align-items:center;gap:8px;color:var(--chalk-dim);font-size:.78rem}
+.cp-grid input{width:34px;height:28px;padding:0;border:1px solid var(--line2);border-radius:6px;background:none;cursor:pointer}
+.cp-actions{display:flex;gap:8px;margin-top:12px}
+.cp-actions button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--chalk);font:600 .78rem var(--body);cursor:pointer}
+.cp-note{margin:10px 0 0;font-size:.72rem;color:var(--chalk-dim)}
+@media (max-width:600px){.hero-switch #coresBtn{padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -636,7 +662,16 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   </div>
 </footer>
 
-<div class="hero-switch" id="heroSwitch" hidden></div>
+<div class="hero-switch" id="heroSwitch" hidden><span>Topo</span><button type="button" data-v="1">V1 · normal</button><button type="button" data-v="2">V2 · Mesa Privada</button><button type="button" id="coresBtn" aria-expanded="false" title="Mudar cores do topo">🎨 Cores</button></div>
+<div class="cores-panel" id="coresPanel" hidden>
+  <div class="cp-head"><b>Cores do topo Mesa Privada</b><button type="button" id="coresFechar" aria-label="Fechar">×</button></div>
+  <p class="cp-lbl">Predefinições</p>
+  <div class="cp-presets" id="coresPresets"></div>
+  <p class="cp-lbl">Personalizar</p>
+  <div class="cp-grid" id="coresInputs"></div>
+  <div class="cp-actions"><button type="button" id="coresCopiar">Copiar cores</button><button type="button" id="coresRepor">Repor</button></div>
+  <p class="cp-note">As cores ficam guardadas só neste browser. Para fixar no site, copia e envia.</p>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- PROMOÇÃO ESPECIAL 48H (liga/desliga em CONFIG.promo) -->
@@ -849,12 +884,46 @@ var CONFIG = {
     // Topo V1 / V2 (V2 = Mesa Privada em destaque). Por defeito V2 enquanto a promoção está ativa.
     var HK="tdg-vfinal-topo", sw=$("#heroSwitch"), cur="2";
     try{cur=localStorage.getItem(HK)||"2"}catch(e){}
-    function showHero(v){$$("[data-hero]").forEach(function(h){h.hidden=h.getAttribute("data-hero")!==v});$$("button",sw).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});try{localStorage.setItem(HK,v)}catch(e){}}
-    $$("button",sw).forEach(function(b){b.addEventListener("click",function(){showHero(b.getAttribute("data-v"))})});
-    sw.remove(); cur="2"; showHero("2");  // só o topo da Mesa Privada (sem seletor V1/V2)
-    var _end=end; setTimeout(function(){showHero("1");sw.hidden=true},Math.max(0,_end-Date.now()));
+    function showHero(v){$$("[data-hero]").forEach(function(h){h.hidden=h.getAttribute("data-hero")!==v});$$("button[data-v]",sw).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});try{localStorage.setItem(HK,v)}catch(e){}}
+    $$("button[data-v]",sw).forEach(function(b){b.addEventListener("click",function(){showHero(b.getAttribute("data-v"))})});
+    sw.hidden=false; showHero(cur);  // v7: seletor de topo visível (V1 normal / V2 Mesa Privada)
+    var _end=end; setTimeout(function(){showHero("1");sw.hidden=true;$("#coresPanel").hidden=true},Math.max(0,_end-Date.now()));
     var seen=false;try{seen=sessionStorage.getItem(KEY)==="1"}catch(e){}
     if(seen||cur!=="1") pill.hidden=false; else setTimeout(open,1200);
+  })();
+
+
+  /* ---- v7: cores do topo Mesa Privada (predefinições + personalizar) ---- */
+  (function(){
+    var hero=$(".hpromo"), panel=$("#coresPanel"), btn=$("#coresBtn"); if(!hero||!panel||!btn) return;
+    var K="tdg-v7-cores";
+    var CAMPOS=[["bg1","Fundo 1"],["bg2","Fundo 2"],["g1","Brilho 1"],["g2","Brilho 2"],["acc","Destaque"],["c1","Cartão topo"],["c2","Cartão base"]];
+    var PRESETS={
+      "verde-preto":{nome:"Verde e preto",bg1:"#020805",bg2:"#0b2a1b",g1:"#1fbf6a",g2:"#0d5a35",acc:"#2fd27f",c1:"#0f3322",c2:"#030806"},
+      "esmeralda":{nome:"Esmeralda escuro",bg1:"#000000",bg2:"#06281c",g1:"#10d48e",g2:"#0a3d2a",acc:"#10d48e",c1:"#08291d",c2:"#000000"},
+      "dourado":{nome:"Dourado (anterior)",bg1:"#0a1f1e",bg2:"#0a1f1e",g1:"#f0b23a",g2:"#56c98d",acc:"#f0b23a",c1:"#173a34",c2:"#0a1f1e"},
+      "preto":{nome:"Preto e verde",bg1:"#000000",bg2:"#0a0a0a",g1:"#56c98d",g2:"#1b1b1b",acc:"#56c98d",c1:"#141414",c2:"#000000"}
+    };
+    var DEF="verde-preto", cur;
+    function apply(c){cur=c;CAMPOS.forEach(function(f){hero.style.setProperty("--hp-"+f[0],c[f[0]]);var i=$("#cp-"+f[0]);if(i)i.value=c[f[0]]});
+      $$("#coresPresets button").forEach(function(b){var p=PRESETS[b.getAttribute("data-p")];b.setAttribute("aria-pressed",CAMPOS.every(function(f){return p[f[0]].toLowerCase()===String(c[f[0]]).toLowerCase()}))});
+      try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
+    var pre=$("#coresPresets");
+    Object.keys(PRESETS).forEach(function(k){var p=PRESETS[k],b=document.createElement("button");b.type="button";b.setAttribute("data-p",k);
+      b.innerHTML='<i style="background:linear-gradient(135deg,'+p.bg1+','+p.bg2+' 60%,'+p.acc+')"></i>'+p.nome;
+      b.addEventListener("click",function(){var c={};CAMPOS.forEach(function(f){c[f[0]]=p[f[0]]});apply(c)});pre.appendChild(b)});
+    var grid=$("#coresInputs");
+    CAMPOS.forEach(function(f){var l=document.createElement("label");l.innerHTML='<input type="color" id="cp-'+f[0]+'">'+f[1];grid.appendChild(l);
+      l.querySelector("input").addEventListener("input",function(e){var c=Object.assign({},cur);c[f[0]]=e.target.value;apply(c)})});
+    var saved=null;try{saved=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+    var base={};CAMPOS.forEach(function(f){base[f[0]]=PRESETS[DEF][f[0]]});
+    apply(saved&&saved.bg1?Object.assign(base,saved):base);
+    function toggle(open){panel.hidden=!open;btn.setAttribute("aria-expanded",open);if(open)$$("[data-hero]").forEach(function(h){if(h.getAttribute("data-hero")==="2"&&h.hidden){var b=$('#heroSwitch button[data-v="2"]');if(b)b.click()}})}
+    btn.addEventListener("click",function(){toggle(panel.hidden)});
+    $("#coresFechar").addEventListener("click",function(){toggle(false)});
+    $("#coresRepor").addEventListener("click",function(){var c={};CAMPOS.forEach(function(f){c[f[0]]=PRESETS[DEF][f[0]]});apply(c)});
+    $("#coresCopiar").addEventListener("click",function(e){var t=CAMPOS.map(function(f){return f[1]+": "+cur[f[0]]}).join("\n");var b=e.target;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copiado ✓"},function(){window.prompt("Copia estas cores:",t)}).then(function(){setTimeout(function(){b.textContent="Copiar cores"},1800)})});
   })();
 
   /* ---- reveal ---- */
