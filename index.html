@@ -479,6 +479,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 .marquee .track span{padding-right:36px}
 .pv-switch[hidden]{display:none!important}
 .when-live.when-aberta{color:#10d48e}
+#investimento[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -675,7 +676,7 @@ var CONFIG = {
   mostrarEmenta: false,
   // INVESTIMENTO DO DIA: troca a imagem todos os dias (põe o ficheiro em vfinal/img/ e muda aqui). ativo:false esconde a secção.
   investimento: {
-    ativo: true,
+    ativo: false,
     imagem: "vfinal/img/investimento-do-dia.jpg",
     texto: "Investimento do dia: 5 stakes no Barcelona – Atlético de Madrid"
   },
@@ -744,7 +745,7 @@ var CONFIG = {
     $$('a[href="#ementa"]').forEach(function(a){var li=a.closest("header li");if(li)li.hidden=true;else a.setAttribute("href","#parceiros")});}
 
   /* ---- Investimento do Dia ---- */
-  (function(){var I=CONFIG.investimento||{},sec=$("#investimento");if(!sec)return;if(I.ativo===false){sec.hidden=true;return}
+  (function(){var I=CONFIG.investimento||{},sec=$("#investimento");if(!sec)return;if(I.ativo===false){sec.hidden=true;$$('a[href="#investimento"]').forEach(function(a){var li=a.closest("header li");if(li)li.hidden=true});return}
     var img=$("#investImg");if(I.imagem)img.src=I.imagem;if(I.texto)img.alt=I.texto;})();
 
   /* ---- Ementa VIP ---- */
