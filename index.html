@@ -469,6 +469,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 @media (max-width:600px){.invest{padding-block:40px 44px}.invest-card{border-radius:14px}}
 
 #ementa[hidden],header li[hidden]{display:none!important}
+.when-live{color:#10d48e;font-weight:800;letter-spacing:.18em}
 </style>
 </head>
 <body>
@@ -671,8 +672,8 @@ var CONFIG = {
   },
   promo: {
     ativo: true,
-    inicio: "2026-12-02T16:00:00+00:00",   // começo: 2/12 às 16:00 (Lisboa/GMT+0)
-    horas: 48,                             // duração: fecha a 4/12 às 16:00
+    inicio: "2026-12-02T20:00:00+00:00",   // começo: 2/12 às 20:00 (Lisboa/GMT+0)
+    horas: 44,                             // duração: fecha a 4/12 às 16:00
     link: "https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20mesa%20privada.",        // link da Mesa Privada (conversa com @donotasca)
     titulo: "Mesa Privada 48H",
     etiqueta: "Especial da época"
@@ -792,12 +793,12 @@ var CONFIG = {
     if(Date.now()>=end) return;
     var box=$("#promo"), pill=$("#promoPill"), KEY="tdg-promo-fechado-"+start;
     $("#promoTitle").textContent=P.titulo||"Mesa Privada 48H"; $("#promoPillTxt").textContent=P.titulo||"Mesa Privada 48H";
-    if(P.etiqueta)$("#promoTag").textContent=P.etiqueta+" · só "+(+P.horas||48)+" horas";
+    if(P.etiqueta)$("#promoTag").textContent=P.etiqueta+" · só 48 horas";
     $("#promoCta").href=P.link||CONFIG.telegram;
     function pad(n){return (n<10?"0":"")+n}
     function tick(){var now=Date.now(), before=now<start, t=Math.max(0,(before?start:end)-now);
       if(!before&&t<=0){box.hidden=true;pill.hidden=true;$("#topstrip").hidden=true;clearInterval(iv);return}
-      $$("[data-when]").forEach(function(e){e.textContent=before?"Abre em":"Fecha em"});
+      var W=before?"Abre em":'<span class="when-live">Mesa Live</span><br>Últimas vagas';$$("[data-when]").forEach(function(e){if(e.innerHTML!==W)e.innerHTML=W});
       $("#hpPill").textContent=before?"Abre em breve · só 48 horas":"Aberta agora · só 48 horas";
       var h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
       $$("[data-clock]").forEach(function(c){var b=$$("b",c);b[0].textContent=pad(h);b[1].textContent=pad(m);b[2].textContent=pad(s)});}
