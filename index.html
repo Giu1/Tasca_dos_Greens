@@ -469,7 +469,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 @media (max-width:600px){.invest{padding-block:40px 44px}.invest-card{border-radius:14px}}
 
 #ementa[hidden],header li[hidden]{display:none!important}
-.when-live{color:#10d48e;font-weight:800;letter-spacing:.18em}
+.when-live{display:inline-block;font-family:var(--display);color:#10d48e;font-weight:900;font-size:2.4em;letter-spacing:.06em;line-height:1.1}
 .mesa-final img.mesa-tbl{width:min(560px,88vw);transform:none;margin-bottom:8px}
 </style>
 </head>
@@ -801,7 +801,7 @@ var CONFIG = {
     var vagas=Date.parse(P.vagasAte)||0;
     function tick(){var now=Date.now(), before=now<start, live=!before&&vagas&&now<vagas, t=Math.max(0,(before?start:live?vagas:end)-now);
       if(!before&&t<=0){box.hidden=true;pill.hidden=true;$("#topstrip").hidden=true;clearInterval(iv);return}
-      var W=before?"Abre em":live?'<span class="when-live">Mesa Live</span><br>Últimas vagas':"Fecha em";$$("[data-when]").forEach(function(e){if(e.innerHTML!==W)e.innerHTML=W});
+      var W=before?"Abre em":live?'<span class="when-live">Últimas vagas</span>':"Fecha em";$$("[data-when]").forEach(function(e){if(e.innerHTML!==W)e.innerHTML=W});
       $("#hpPill").textContent=before?"Abre em breve · só 48 horas":"Aberta agora · só 48 horas";
       var h=Math.floor(t/36e5),m=Math.floor(t%36e5/6e4),s=Math.floor(t%6e4/1e3);
       $$("[data-clock]").forEach(function(c){var b=$$("b",c);b[0].textContent=pad(h);b[1].textContent=pad(m);b[2].textContent=pad(s)});}
