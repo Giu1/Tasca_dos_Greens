@@ -480,6 +480,39 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 .pv-switch[hidden]{display:none!important}
 .when-live.when-aberta{color:#10d48e}
 #investimento[hidden]{display:none!important}
+
+/* ============ TOPO V3: header da /v9 (estilo natural, sem boletim). Escolhe o topo em CONFIG.topo ou com ?topo=1|2|3 no link ============ */
+.h9{--h:calc(100svh / 100);--W:min(100vw,1640px);--cx:max(0px,calc((100vw - 1640px) / 2));--fundo:#040a07;
+  position:relative;padding:0;height:calc(100svh - 68px);min-height:520px;display:flex;align-items:center;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line);
+  background:radial-gradient(60% 70% at 0% 50%,rgba(184,245,58,.12),transparent 60%),var(--fundo)}
+.h9[hidden]{display:none!important}
+.h9 .arte{position:absolute;z-index:0;right:0;top:0;bottom:0;width:min(66vw,calc(100vw - 30vh));
+  background:radial-gradient(40% 50% at 70% 60%,rgba(63,191,107,.2),transparent 70%),url("v9/img/estadio.webp") 30% 30% / cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.h9 .arte img{position:absolute;z-index:1;bottom:0;right:calc(var(--cx) + max(0px,var(--W) * .06 - 4vh));height:96%;width:auto;max-width:none;filter:drop-shadow(-20px 10px 40px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(150,255,190,.25))}
+.h9::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,10,7,.92) 0,rgba(4,10,7,.6) 34%,transparent 52%),linear-gradient(0deg,rgba(4,10,7,.55),transparent 18%)}
+.h9 .t9{position:relative;z-index:2;margin-left:calc(var(--cx) + max(16px,var(--W) * .105));width:min(var(--W) * .44,calc(var(--h) * 72))}
+.h9 .p9{display:inline-block;margin-bottom:calc(var(--h) * .6);font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:#f4e2b6;font-size:clamp(.72rem,calc(var(--h) * 1.95),1.1rem);padding:.55em 1.3em;border:1.5px solid #e9bf5a;border-radius:999px;background:rgba(233,191,90,.06)}
+.h9 h1{margin:calc(var(--h) * 1.6) 0 0;max-width:4.05em;font-family:var(--display);font-weight:900;text-transform:uppercase;color:#f6efe2;font-size:min(calc(var(--h) * 11.5),7vw);letter-spacing:.005em;line-height:.9;text-wrap:initial}
+.h9 h1 em{font-style:normal;color:#56c98d}
+.h9 h1 em span{color:#f6efe2}
+.h9 .s9{margin:calc(var(--h) * 2.8) 0 0;max-width:24em;color:#cfe0d6;font-size:clamp(.95rem,calc(var(--h) * 2.45),1.4rem);line-height:1.5}
+.h9 .c9{display:inline-flex;align-items:center;justify-content:center;margin-top:calc(var(--h) * 3.6);white-space:nowrap;text-decoration:none;font-weight:700;font-size:clamp(.95rem,calc(var(--h) * 2.4),1.4rem);height:max(46px,calc(var(--h) * 6.6));padding:0 1.7em;border-radius:10px;color:#fff;background:#38a85e;transition:transform .15s,background .15s}
+.h9 .c9:hover{background:#3fbf6b;transform:translateY(-2px)}
+@keyframes up9{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.h9 .t9>*{animation:up9 .8s cubic-bezier(.2,.7,.2,1) backwards}
+.h9 .t9>h1{animation-delay:.1s}.h9 .t9>.s9{animation-delay:.2s}.h9 .t9>.c9{animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){.h9 .t9>*{animation:none}}
+@media (max-width:760px){
+  .h9{height:auto;min-height:calc(100svh - 62px);flex-direction:column;align-items:stretch}
+  .h9 .arte{position:relative;width:100%;height:46svh;background-position:60% 40%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}
+  .h9 .arte img{height:100%;right:50%;transform:translateX(50%)}
+  .h9::after{display:none}
+  .h9 .t9{width:auto;margin:-12svh 18px 0;padding-bottom:36px}
+  .h9 h1{font-size:17vw}
+  .h9 .s9{margin-top:22px;font-size:1rem}
+  .h9 .c9{margin-top:22px;height:50px;font-size:1rem;width:100%}
+}
 </style>
 </head>
 <body>
@@ -499,6 +532,17 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 </header>
 
 <main id="top">
+
+  <!-- 1 · TOPO V3: header da /v9 (foto do tipster). Textos aqui; imagens em v9/img -->
+  <section class="h9" data-hero="3" hidden>
+    <div class="arte"><img src="v9/img/tipster-cadeira.webp" alt="Tipster da Tasca dos Greens sentado numa cadeira" fetchpriority="high"></div>
+    <div class="t9">
+      <span class="p9">Tipster profissional</span>
+      <h1>Aqui, só se serve <em>green<span>.</span></em></h1>
+      <p class="s9">Apostas analisadas, publicadas a horas e com o resultado marcado no fim. Senta-te no canal grátis ou passa para a mesa VIP.</p>
+      <a class="c9" data-tg href="https://t.me/" target="_blank" rel="noopener">Entrar no grupo</a>
+    </div>
+  </section>
 
   <!-- 1 · TOPO V2: Mesa Privada 24H em destaque (só aparece com a promoção ativa) -->
   <section class="hero hpromo" data-hero="2" hidden>
@@ -670,6 +714,9 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
    ============================================================ */
 var CONFIG = {
   telegram: "https://t.me/+MjXFiWypkxFiY2Vk",   // link do canal grátis
+  // TOPO da página: "3" = header da /v9 (foto do tipster); "1" = topo antigo (com o topo da Mesa Privada durante a promoção).
+  // Para testar sem mudar aqui: ?topo=1, ?topo=2 ou ?topo=3 no fim do link.
+  topo: "3",
   grupoVip: "https://t.me/",          // link para pedir a entrada no VIP (bot ou conta de suporte)
   // PROMOÇÃO ESPECIAL (pop-up). ativo:false desliga tudo. Também dá para testar com ?promo=on / ?promo=off no link.
   // EMENTA VIP: false esconde a secção (e o link no menu). Põe true para voltar a mostrar.
@@ -821,6 +868,8 @@ var CONFIG = {
   })();
 
   /* ---- Promoção especial 48h ---- */
+  var TOPO=(location.search.match(/[?&]topo=([123])/)||[])[1]||String(CONFIG.topo||"1");
+  if(TOPO!=="1")$$("[data-hero]").forEach(function(h){h.hidden=h.getAttribute("data-hero")!==TOPO});
   (function(){
     var P=CONFIG.promo||{}, q=(location.search.match(/[?&]promo=(on|off)/)||[])[1];
     var on = q ? q==="on" : !!P.ativo; if(!on) return;
@@ -855,8 +904,8 @@ var CONFIG = {
     try{cur=localStorage.getItem(HK)||"2"}catch(e){}
     function showHero(v){$$("[data-hero]").forEach(function(h){h.hidden=h.getAttribute("data-hero")!==v});$$("button",sw).forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});try{localStorage.setItem(HK,v)}catch(e){}}
     $$("button",sw).forEach(function(b){b.addEventListener("click",function(){showHero(b.getAttribute("data-v"))})});
-    sw.remove(); cur="2"; showHero("2");  // só o topo da Mesa Privada (sem seletor V1/V2)
-    var _end=end; setTimeout(function(){showHero("1");sw.hidden=true},Math.max(0,_end-Date.now()));
+    sw.remove(); cur=TOPO==="1"?"2":TOPO; showHero(cur);  // só o topo da Mesa Privada (sem seletor V1/V2)
+    var _end=end; setTimeout(function(){showHero(TOPO==="1"?"1":TOPO);sw.hidden=true},Math.max(0,_end-Date.now()));
     var seen=false;try{seen=sessionStorage.getItem(KEY)==="1"}catch(e){}
     if(seen||cur!=="1") pill.hidden=false; else setTimeout(open,1200);
   })();
