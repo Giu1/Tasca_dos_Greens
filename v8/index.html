@@ -71,6 +71,99 @@ h1 em{font-style:normal;color:var(--green)}
 .prova{margin:16px 0 0;font-size:.9rem;color:var(--chalk-dim)}
 .prova b{color:var(--chalk)}
 
+/* ===== variações (seletor no canto: V1–V6) ===== */
+.mk{display:none;max-width:100%;height:auto}
+.foto .selo{display:none}
+/* V2 · texto por baixo da foto */
+.land[data-v="2"] .foto{order:1;margin-top:0}
+.land[data-v="2"] .txt{order:2;margin-top:44px}
+.land[data-v="2"] .acao{order:3}
+/* V3 · texto por cima da parte de baixo da foto */
+.land[data-v="3"] .foto{margin-top:0;width:min(460px,92vw)}
+.land[data-v="3"] .foto figcaption{display:none}
+.foto .txt.ov{position:absolute;left:6px;right:6px;bottom:6px;z-index:2;border-radius:0 0 22px 22px;padding:90px 22px 26px;background:linear-gradient(to top,rgba(11,8,5,.96) 0%,rgba(11,8,5,.82) 55%,transparent)}
+.foto .txt.ov h1{font-size:clamp(2.5rem,9vw,4.2rem);margin-top:8px}
+.foto .txt.ov .sub{margin-top:10px;font-size:1rem;color:#d8ccb6}
+.land[data-v="3"] .foto .ph{justify-content:flex-start;padding-top:18%;font-size:0}
+.land[data-v="3"] .cta{margin-top:34px}
+/* V4 · brasão por cima do texto */
+.land[data-v="4"] .mk-brasao{display:block;width:clamp(120px,22vw,168px);border-radius:30px;margin-bottom:22px;box-shadow:0 0 0 3px var(--gold),0 0 0 10px rgba(240,178,58,.12),0 24px 60px -20px #000}
+/* V5 · caneca + texto à esquerda, foto à direita */
+.land[data-v="5"] .mk-caneca{display:block;width:clamp(120px,18vw,170px);margin-bottom:8px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+@media (min-width:900px){
+  .land[data-v="5"]{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"mk foto" "txt foto" "acao foto";column-gap:56px;align-content:center;text-align:left;justify-items:start}
+  .land[data-v="5"] .mk-caneca{grid-area:mk;align-self:end}
+  .land[data-v="5"] .txt{grid-area:txt}
+  .land[data-v="5"] .acao{grid-area:acao;align-items:flex-start;align-self:start}
+  .land[data-v="5"] .foto{grid-area:foto;margin:0;width:min(400px,100%);justify-self:end;align-self:center}
+  .land[data-v="5"] .sub{margin-left:0}
+  .land[data-v="5"] h1{font-size:clamp(3.2rem,7vw,6.4rem)}
+  .land[data-v="5"] .cta{margin-top:32px}
+}
+/* V6 · logótipo horizontal + selo na foto */
+.land[data-v="6"] .mk-horiz{display:block;width:min(400px,82vw);margin-bottom:6px}
+.land[data-v="6"] .eyebrow{display:none}
+.land[data-v="6"] .foto .selo{display:block;position:absolute;z-index:3;width:clamp(92px,26%,120px);height:auto;right:-30px;top:-26px;transform:rotate(12deg);filter:drop-shadow(0 12px 22px rgba(0,0,0,.6));border-radius:50%}
+@media (max-width:520px){.land[data-v="6"] .foto .selo{right:-12px}}
+.acao{display:flex;flex-direction:column;align-items:center}
+.land[data-v="4"] .txt,.land[data-v="6"] .txt{order:0}
+
+/* seletor de versões */
+.vsw{position:fixed;z-index:41;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:3px;padding:6px;border-radius:999px;background:rgba(20,15,10,.95);border:1px solid var(--gold);box-shadow:0 10px 30px -10px rgba(0,0,0,.8);font-family:var(--mono);font-size:.75rem}
+.vsw span{padding:0 8px;color:var(--chalk-dim);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
+.vsw[hidden]{display:none}
+.vsw button{font:600 .8rem var(--mono);color:var(--chalk);background:none;border:0;border-radius:999px;padding:6px 11px;cursor:pointer}
+.vsw button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+@media (max-width:600px){.vsw{left:50%;right:auto;transform:translateX(-50%)}.vsw span{display:none}.vsw button{padding:6px 10px}footer{padding-bottom:80px}}
+
+/* ===== animações (painel ✨ no seletor; combinam-se livremente) ===== */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes aUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes aWord{from{opacity:0;transform:translateY(.55em) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes aShine{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes aFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes aSpin{to{--ang:360deg}}
+@keyframes aPulse{0%{box-shadow:0 4px 0 var(--green2),0 0 0 0 rgba(86,201,141,.6)}70%{box-shadow:0 4px 0 var(--green2),0 0 0 20px rgba(86,201,141,0)}100%{box-shadow:0 4px 0 var(--green2),0 0 0 0 rgba(86,201,141,0)}}
+@keyframes aGlow{0%{transform:translate(-6%,-3%) scale(1)}50%{transform:translate(5%,4%) scale(1.15)}100%{transform:translate(-2%,6%) scale(1.05)}}
+@keyframes aRise{from{transform:translateY(0) rotate(0)}to{transform:translateY(-115vh) rotate(var(--r,240deg))}}
+.a-entrada .land>.mk,.a-entrada .land>.txt,.a-entrada .land>.foto,.a-entrada .land>.acao,.a-entrada .foto>.txt{animation:aUp .85s cubic-bezier(.2,.7,.2,1) backwards}
+.a-entrada .land>.txt,.a-entrada .foto>.txt{animation-delay:.12s}
+.a-entrada .land>.foto{animation-delay:.28s}
+.a-entrada .land>.acao{animation-delay:.45s}
+h1 .w{display:inline-block}
+.a-palavras h1 .w{animation:aWord .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*110ms + .25s)}
+.a-brilho h1 em{background:linear-gradient(100deg,var(--green) 38%,#e6fff1 50%,var(--green) 62%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aShine 3.4s linear infinite}
+.a-flutuar .land>.foto,.a-flutuar .mk{animation:aFloat 5s ease-in-out infinite}
+.a-entrada.a-flutuar .land>.foto{animation:aUp .85s .28s cubic-bezier(.2,.7,.2,1) backwards,aFloat 5s 1.2s ease-in-out infinite}
+.a-entrada.a-flutuar .land>.mk{animation:aUp .85s cubic-bezier(.2,.7,.2,1) backwards,aFloat 5s .9s ease-in-out infinite}
+.a-moldura .foto{background:conic-gradient(from var(--ang),var(--gold),rgba(240,178,58,.12) 30%,var(--green) 55%,rgba(86,201,141,.12) 80%,var(--gold));animation:aSpin 6s linear infinite}
+.a-entrada.a-moldura .land>.foto{animation:aUp .85s .28s cubic-bezier(.2,.7,.2,1) backwards,aSpin 6s linear infinite}
+.a-entrada.a-flutuar.a-moldura .land>.foto{animation:aUp .85s .28s cubic-bezier(.2,.7,.2,1) backwards,aFloat 5s 1.2s ease-in-out infinite,aSpin 6s linear infinite}
+.a-flutuar.a-moldura:not(.a-entrada) .land>.foto{animation:aFloat 5s ease-in-out infinite,aSpin 6s linear infinite}
+.a-pulsar .cta{animation:aPulse 2.2s ease-out infinite}
+main::before{inset:-15%}
+.a-luz main::before{animation:aGlow 12s ease-in-out infinite alternate}
+.trevos{display:none;position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.a-trevos .trevos{display:block}
+.trevos img{position:absolute;bottom:-60px;opacity:.16;animation:aRise linear infinite}
+.a-inclinar .land>.foto{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+.contar{font-variant-numeric:tabular-nums}
+
+/* painel das animações */
+.vsw .abtn{margin-left:4px;border:1px solid rgba(240,178,58,.5)}
+.vsw .abtn[aria-expanded="true"]{background:var(--gold);color:var(--ink)}
+.apanel{position:fixed;z-index:42;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(70px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 110px);overflow:auto;background:rgba(20,15,10,.97);border:1px solid var(--gold);border-radius:18px;padding:14px 14px 12px;box-shadow:0 20px 50px -15px #000;font-size:.88rem}
+.apanel[hidden]{display:none}
+.apanel h2{margin:0 0 8px;font:700 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.apanel label{display:flex;gap:10px;align-items:flex-start;padding:7px 6px;border-radius:10px;cursor:pointer;line-height:1.3}
+.apanel label:hover{background:rgba(255,236,200,.05)}
+.apanel input{accent-color:var(--green);width:17px;height:17px;margin:1px 0 0;flex:none}
+.apanel small{display:block;color:var(--chalk-dim);font-size:.76rem}
+.apanel .row{display:flex;gap:6px;margin-top:10px}
+.apanel .row button{flex:1;font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--chalk);background:rgba(255,236,200,.06);border:1px solid var(--line);border-radius:999px;padding:8px 6px;cursor:pointer}
+.apanel .row button:hover{border-color:var(--gold)}
+@media (max-width:600px){.apanel{left:16px;right:16px;width:auto;bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
 </style>
@@ -87,10 +180,16 @@ footer a{color:var(--chalk-dim)}
 </header>
 
 <main id="top">
-  <section class="wrap land">
-    <p class="eyebrow" id="eyebrow">Tips de futebol · todos os dias</p>
-    <h1 id="titulo">Aqui, só se serve <em>green.</em></h1>
-    <p class="sub" id="subtitulo">Análise a sério, em português. Entra no grupo e recebe os boletins de graça.</p>
+  <div class="trevos" id="trevos" aria-hidden="true"></div>
+  <section class="wrap land" id="land" data-v="1">
+    <img class="mk mk-brasao" src="img/logo-brasao.webp" alt="Tasca dos Greens" width="400" height="400" loading="lazy">
+    <img class="mk mk-caneca" src="img/logo-caneca.webp" alt="Tasca dos Greens" width="380" height="380" loading="lazy">
+    <img class="mk mk-horiz" src="img/logo-horizontal.webp" alt="Tasca dos Greens" width="760" height="313" loading="lazy">
+    <div class="txt" id="txt">
+      <p class="eyebrow" id="eyebrow">Tips de futebol · todos os dias</p>
+      <h1 id="titulo">Aqui, só se serve <em>green.</em></h1>
+      <p class="sub" id="subtitulo">Análise a sério, em português. Entra no grupo e recebe os boletins de graça.</p>
+    </div>
 
     <figure class="foto" id="foto">
       <img id="fotoImg" alt="O tipster da Tasca dos Greens" width="680" height="850">
@@ -98,13 +197,19 @@ footer a{color:var(--chalk-dim)}
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-9 2.2-9 5.5V22h18v-2.5C21 16.2 16.4 14 12 14Z"/></svg>
         Foto do tipster em breve
       </div>
+      <img class="selo" src="img/logo-selo.webp" alt="" width="320" height="320" loading="lazy">
       <figcaption id="fotoLegenda"></figcaption>
     </figure>
 
-    <a class="btn tg cta" data-tg href="https://t.me/" target="_blank" rel="noopener"><span id="ctaTxt">Entrar no grupo grátis</span></a>
-    <p class="prova" id="prova"><b>2.800+</b> membros · grátis · +18</p>
+    <div class="acao">
+      <a class="btn tg cta" data-tg href="https://t.me/" target="_blank" rel="noopener"><span id="ctaTxt">Entrar no grupo grátis</span></a>
+      <p class="prova" id="prova"><b>2.800+</b> membros · grátis · +18</p>
+    </div>
   </section>
 </main>
+
+<div class="vsw" id="vsw" role="group" aria-label="Versões da página"><span id="vNome">V1 · texto em cima</span><button type="button" data-v="1">V1</button><button type="button" data-v="2">V2</button><button type="button" data-v="3">V3</button><button type="button" data-v="4">V4</button><button type="button" data-v="5">V5</button><button type="button" data-v="6">V6</button><button type="button" class="abtn" id="aBtn" aria-expanded="false" aria-controls="aPanel" title="Animações">✨</button></div>
+<div class="apanel" id="aPanel" hidden><h2>Animações · combina à vontade</h2><div id="aLista"></div><div class="row"><button type="button" id="aTodas">Todas</button><button type="button" id="aNenhuma">Nenhuma</button><button type="button" id="aRepetir">↻ Repetir</button></div></div>
 
 <footer>
   <div class="wrap">+18 · Joga com responsabilidade · <a href="https://www.jogoresponsavel.pt/" target="_blank" rel="noopener">jogoresponsavel.pt</a></div>
@@ -123,6 +228,12 @@ var CONFIG = {
   // Enquanto o ficheiro não existir aparece o espaço reservado "Foto do tipster em breve".
   foto: "img/tipster.jpg",
   legenda: "",                                   // ex.: "O teu tipster" (vazio = sem etiqueta)
+  // Versão por defeito (1–6). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
+  versao: 1,
+  mostrarSeletor: true,                          // false esconde o seletor de versões
+  // Animações ligadas por defeito (escolhe no painel ✨). Nomes: entrada, palavras, brilho, flutuar,
+  // moldura, pulsar, luz, trevos, inclinar, contador. ?anim=entrada,brilho no link força uma combinação.
+  animacoes: ["entrada", "palavras", "brilho", "pulsar"],
   // Faixa da Mesa Privada no topo (aparece só entre inicio e fim; ativo:false esconde)
   promo: {
     ativo: true,
@@ -147,6 +258,53 @@ var CONFIG = {
   var img=$("#fotoImg"), fig=$("#foto");
   img.addEventListener("load",function(){fig.setAttribute("data-ok","")});
   if(CONFIG.foto) img.src=CONFIG.foto;
+  var NOMES={1:"V1 · texto em cima",2:"V2 · texto em baixo",3:"V3 · texto na foto",4:"V4 · brasão",5:"V5 · caneca + lado a lado",6:"V6 · logótipo + selo"};
+  var land=$("#land"), txt=$("#txt"), VK="tdg-v8-versao", sw=$("#vsw");
+  function setV(v){v=NOMES[v]?String(v):"1";land.setAttribute("data-v",v);
+    if(v==="3"){fig.insertBefore(txt,$("#fotoLegenda"));txt.classList.add("ov")}
+    else if(txt.parentNode!==land){land.insertBefore(txt,fig);txt.classList.remove("ov")}
+    $("#vNome").textContent=NOMES[v];
+    $$("#vsw button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});
+    try{localStorage.setItem(VK,v)}catch(e){}}
+  var qv=(location.search.match(/[?&]v=([1-6])/)||[])[1], sv=null;
+  try{sv=localStorage.getItem(VK)}catch(e){}
+  setV(qv||sv||CONFIG.versao||1);
+  if(CONFIG.mostrarSeletor===false)sw.hidden=true;
+  $$("#vsw button").forEach(function(b){b.addEventListener("click",function(){setV(b.getAttribute("data-v"))})});
+
+  /* ---- animações ---- */
+  var ANIMS=[["entrada","Entrada em cascata","os blocos sobem um a um ao abrir"],["palavras","Título palavra a palavra","cada palavra do título entra à vez"],["brilho","Brilho no “green.”","reflexo a passar pela palavra verde"],["flutuar","Foto a flutuar","foto e logo sobem e descem devagar"],["moldura","Moldura a rodar","a borda dourada/verde da foto gira"],["pulsar","Botão a pulsar","onda verde à volta do botão"],["luz","Luz de fundo a mexer","o brilho do fundo desloca-se"],["trevos","Trevos a subir","trevos discretos a flutuar no fundo"],["inclinar","Foto em 3D","a foto inclina com o rato"],["contador","Contador de membros","o número de membros conta até ao valor"]];
+  var AK="tdg-v8-anim2", root=document.documentElement, aOn={};
+  (function(){var h=$("#titulo"),i=0,nodes=[].slice.call(h.childNodes);h.innerHTML="";
+    nodes.forEach(function(n){if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){h.appendChild(document.createTextNode(t));return}var w=document.createElement("span");w.className="w";w.style.setProperty("--i",i++);w.textContent=t;h.appendChild(w)})}
+      else{var w=document.createElement("span");w.className="w";w.style.setProperty("--i",i++);w.appendChild(n);h.appendChild(w)}})})();
+  (function(){var t=$("#trevos");for(var k=0;k<14;k++){var im=document.createElement("img");im.src="../img/trevo/trevo-96.png";im.alt="";var z=14+Math.random()*26;
+    im.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;animation-duration:"+(14+Math.random()*16)+"s;animation-delay:-"+(Math.random()*28)+"s;--r:"+(Math.random()>.5?"":"-")+(120+Math.random()*240|0)+"deg";t.appendChild(im)}})();
+  var contarId=0;
+  function contar(){var b=$("#prova b");if(!b)return;var raw=b.getAttribute("data-final")||b.textContent;b.setAttribute("data-final",raw);
+    var m=raw.match(/[\d.]+/);if(!m)return;var alvo=parseInt(m[0].replace(/\./g,""),10),t0=performance.now();b.classList.add("contar");
+    var id=++contarId;(function f(t){if(id!==contarId)return;var k=Math.max(0,Math.min(1,(t-t0)/1600)),e=1-Math.pow(1-k,3);b.textContent=raw.replace(m[0],String(Math.round(alvo*e)).replace(/\B(?=(\d{3})+(?!\d))/g,"."));if(k<1&&aOn.contador)requestAnimationFrame(f);else b.textContent=raw})(t0)}
+  var fotoEl=fig;
+  document.addEventListener("mousemove",function(e){if(!aOn.inclinar)return;var r=fotoEl.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/window.innerWidth,y=(e.clientY-(r.top+r.height/2))/window.innerHeight;
+    fotoEl.style.setProperty("--ry",(x*22).toFixed(2)+"deg");fotoEl.style.setProperty("--rx",(-y*18).toFixed(2)+"deg")});
+  function aplicar(guardar){ANIMS.forEach(function(a){root.classList.toggle("a-"+a[0],!!aOn[a[0]])});
+    $$("#aLista input").forEach(function(c){c.checked=!!aOn[c.value]});
+    if(!aOn.inclinar){fotoEl.style.removeProperty("--rx");fotoEl.style.removeProperty("--ry")}
+    if(guardar)try{localStorage.setItem(AK,Object.keys(aOn).filter(function(k){return aOn[k]}).join(","))}catch(e){}}
+  function repetir(){var ks=["a-entrada","a-palavras"].filter(function(c){return root.classList.contains(c)});ks.forEach(function(c){root.classList.remove(c)});void root.offsetWidth;ks.forEach(function(c){root.classList.add(c)});if(aOn.contador)contar()}
+  $("#aLista").innerHTML=ANIMS.map(function(a){return '<label><input type="checkbox" value="'+a[0]+'"><span>'+a[1]+'<small>'+a[2]+'</small></span></label>'}).join("");
+  $$("#aLista input").forEach(function(c){c.addEventListener("change",function(){aOn[c.value]=c.checked;aplicar(true);if(c.checked&&(c.value==="entrada"||c.value==="palavras"||c.value==="contador"))repetir()})});
+  $("#aTodas").addEventListener("click",function(){ANIMS.forEach(function(a){aOn[a[0]]=true});aplicar(true);repetir()});
+  $("#aNenhuma").addEventListener("click",function(){aOn={};aplicar(true)});
+  $("#aRepetir").addEventListener("click",repetir);
+  var aBtn=$("#aBtn"),aPan=$("#aPanel");
+  aBtn.addEventListener("click",function(){var o=aPan.hidden;aPan.hidden=!o;aBtn.setAttribute("aria-expanded",o)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!aPan.hidden){aPan.hidden=true;aBtn.setAttribute("aria-expanded","false")}});
+  var qa=(location.search.match(/[?&]anim=([^&]*)/)||[])[1], sa=null;
+  try{sa=localStorage.getItem(AK)}catch(e){}
+  var lista=qa!=null?decodeURIComponent(qa).split(","):sa!=null?sa.split(","):(CONFIG.animacoes||[]);
+  lista.forEach(function(k){k=k.trim();if(k)aOn[k]=true});
+  aplicar(false); if(aOn.contador)contar();
   var P=CONFIG.promo||{}, q=(location.search.match(/[?&]promo=(on|off)/)||[])[1];
   var now=Date.now(), on=q?q==="on":(P.ativo&&now>=Date.parse(P.inicio)&&now<Date.parse(P.fim));
   if(on){var s=$("#strip");s.href=P.link||CONFIG.telegram;$("#stripTxt").textContent=P.titulo||"Mesa Privada";s.hidden=false;
