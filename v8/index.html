@@ -444,6 +444,12 @@ html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
   .land.land[data-v="18"] .acao .sub{font-size:.8rem;margin-bottom:10px}
 }
 
+/* V19 = V18 com "AQUI, SÓ SE SERVE" logo por cima da espuma e "GREEN." a meio das cervejas
+   (Boletim do dia e Tips de futebol ficam à mesma altura da V18) */
+.land.land.v19 h1{margin-top:calc(var(--sw) * var(--t19a,.052))}
+.land.land.v19 h1 em{margin-top:calc(var(--sw) * var(--t19b,.08))}
+@media (max-width:899px){.land.land.v19{--t19a:.119;--t19b:.071}}
+
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
 </style>
@@ -511,7 +517,7 @@ var CONFIG = {
   foto: "img/tipster.webp",
   fotoCara: "img/tipster-cara.webp",              // recorte centrado na cara, usado na V17 (PNG original: img/tipster-cara.png)
   legenda: "",                                   // ex.: "O teu tipster" (vazio = sem etiqueta)
-  // Versão por defeito (1–18). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
+  // Versão por defeito (1–19). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
   versao: 1,
   mostrarSeletor: true,                          // false esconde o seletor de versões
   // Animações ligadas por defeito (escolhe no painel ✨). Nomes: entrada, palavras, brilho, flutuar,
@@ -537,15 +543,15 @@ var CONFIG = {
   img.addEventListener("load",function(){fig.setAttribute("data-ok","")});
   if(CONFIG.foto) img.src=CONFIG.foto;
   var NOMES={1:"V1 · texto em cima",2:"V2 · texto em baixo",3:"V3 · texto na foto",4:"V4 · brasão",5:"V5 · caneca + lado a lado",6:"V6 · logótipo + selo",
-    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque",18:"V18 · néon + boletim + caneca"};
-  var NV=18;
+    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque",18:"V18 · néon + boletim + caneca",19:"V19 · título na espuma, GREEN entre as cervejas"};
+  var NV=19;
   /* moldura interior da foto (para o zoom não sair da borda) */
   (function(){var f=$("#foto"),fi=document.createElement("div");fi.className="fi";f.insertBefore(fi,f.firstChild);fi.appendChild($("#fotoImg"));fi.appendChild(f.querySelector(".ph"))})();
   var land=$("#land"), txt=$("#txt"), VK="tdg-v8-versao", sw=$("#vsw");
-  function setV(v){v=NOMES[v]?String(v):"1";land.setAttribute("data-v",v);
-    var want=(v==="17"||v==="18")&&CONFIG.fotoCara?CONFIG.fotoCara:CONFIG.foto;if(want&&img.getAttribute("src")!==want)img.src=want;
+  function setV(v){v=NOMES[v]?String(v):"1";land.setAttribute("data-v",v==="19"?"18":v);land.classList.toggle("v19",v==="19");
+    var want=(v==="17"||v==="18"||v==="19")&&CONFIG.fotoCara?CONFIG.fotoCara:CONFIG.foto;if(want&&img.getAttribute("src")!==want)img.src=want;
     var sub=$("#subtitulo"),acao=$(".acao");
-    if(v==="18"){if(sub.parentNode!==acao)acao.insertBefore(sub,acao.firstChild)}else if(sub.parentNode!==txt)txt.appendChild(sub);
+    if(v==="18"||v==="19"){if(sub.parentNode!==acao)acao.insertBefore(sub,acao.firstChild)}else if(sub.parentNode!==txt)txt.appendChild(sub);
     if(v==="3"){fig.insertBefore(txt,$("#fotoLegenda"));txt.classList.add("ov")}
     else if(txt.parentNode!==land){land.insertBefore(txt,fig);txt.classList.remove("ov")}
     $("#vSel").value=v;aplicarFundo(v);
