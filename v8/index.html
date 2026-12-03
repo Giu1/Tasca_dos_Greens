@@ -320,6 +320,17 @@ main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
 .land[data-v="14"] .foto .fi{background:radial-gradient(75% 55% at 50% 38%,rgba(240,178,58,.45),transparent 70%),linear-gradient(180deg,#e9dcc0,#d8c7a4)}
 .land[data-v="10"] .foto .fi{background:linear-gradient(180deg,#2a4a37,#12241a)}
 
+/* V17 cara em destaque: recorte sem moldura, centrado na cara, com aro dourado atrás */
+.land[data-v="17"] .foto{order:0;margin:0 0 8px;width:min(440px,88vw);aspect-ratio:1;padding:0;background:none;box-shadow:none;border-radius:50%}
+.land[data-v="17"] .foto .fi{overflow:visible;border-radius:50%;background:none}
+.land[data-v="17"] .foto .fi::before{content:"";position:absolute;inset:7% 7% 3%;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(240,178,58,.45),rgba(47,168,107,.35) 45%,rgba(11,8,5,0) 70%);box-shadow:0 0 0 3px rgba(240,178,58,.75),0 0 0 12px rgba(240,178,58,.08),0 0 80px rgba(86,201,141,.35)}
+.land[data-v="17"] .foto[data-ok] .fi>img{object-fit:contain;object-position:50% 100%;border-radius:0;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
+.land[data-v="17"] .foto .ph{border-radius:50%;font-size:0}
+.land[data-v="17"] .foto figcaption{bottom:2%}
+.land[data-v="17"] .txt{order:1}
+.land[data-v="17"] .acao{order:2}
+.land[data-v="17"] h1{font-size:clamp(3rem,9vw,6.4rem)}
+
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
 </style>
@@ -383,8 +394,9 @@ var CONFIG = {
   // FOTO DO TIPSTER: põe o ficheiro em v8/img/ (ex.: tipster.webp, ao alto, 4:5, de preferência sem fundo) e escreve o nome aqui.
   // Enquanto o ficheiro não existir aparece o espaço reservado "Foto do tipster em breve".
   foto: "img/tipster.webp",
+  fotoCara: "img/tipster-cara.webp",              // recorte centrado na cara, usado na V17 (PNG original: img/tipster-cara.png)
   legenda: "",                                   // ex.: "O teu tipster" (vazio = sem etiqueta)
-  // Versão por defeito (1–16). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
+  // Versão por defeito (1–17). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
   versao: 1,
   mostrarSeletor: true,                          // false esconde o seletor de versões
   // Animações ligadas por defeito (escolhe no painel ✨). Nomes: entrada, palavras, brilho, flutuar,
@@ -408,12 +420,13 @@ var CONFIG = {
   img.addEventListener("load",function(){fig.setAttribute("data-ok","")});
   if(CONFIG.foto) img.src=CONFIG.foto;
   var NOMES={1:"V1 · texto em cima",2:"V2 · texto em baixo",3:"V3 · texto na foto",4:"V4 · brasão",5:"V5 · caneca + lado a lado",6:"V6 · logótipo + selo",
-    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal"};
-  var NV=16;
+    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque"};
+  var NV=17;
   /* moldura interior da foto (para o zoom não sair da borda) */
   (function(){var f=$("#foto"),fi=document.createElement("div");fi.className="fi";f.insertBefore(fi,f.firstChild);fi.appendChild($("#fotoImg"));fi.appendChild(f.querySelector(".ph"))})();
   var land=$("#land"), txt=$("#txt"), VK="tdg-v8-versao", sw=$("#vsw");
   function setV(v){v=NOMES[v]?String(v):"1";land.setAttribute("data-v",v);
+    var want=v==="17"&&CONFIG.fotoCara?CONFIG.fotoCara:CONFIG.foto;if(want&&img.getAttribute("src")!==want)img.src=want;
     if(v==="3"){fig.insertBefore(txt,$("#fotoLegenda"));txt.classList.add("ov")}
     else if(txt.parentNode!==land){land.insertBefore(txt,fig);txt.classList.remove("ov")}
     $("#vSel").value=v;
