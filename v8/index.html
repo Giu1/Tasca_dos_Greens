@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <!-- v8 = landing page extra simples: só o topo, título grande, texto curto, foto do tipster ao centro e botão para o grupo.
-     Para mudar textos, foto ou links: edita o bloco CONFIG no fim desta página. A foto vai para v8/img/tipster.jpg -->
+     Para mudar textos, foto ou links: edita o bloco CONFIG no fim desta página. A foto (sem fundo, PNG/WebP transparente) está em v8/img/tipster.webp -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tasca dos Greens</title>
@@ -309,6 +309,17 @@ main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
 #aLista{display:grid;grid-template-columns:1fr 1fr;column-gap:4px}
 @media (max-width:600px){#aLista{grid-template-columns:1fr}}
 
+/* foto do tipster recortada (sem fundo) em cima de um fundo da marca */
+.foto .fi{background:radial-gradient(75% 55% at 50% 38%,rgba(240,178,58,.38),transparent 70%),radial-gradient(90% 60% at 50% 100%,rgba(86,201,141,.35),transparent 70%),linear-gradient(180deg,#183527,#0b1610)}
+.foto[data-ok] .fi>img{background:transparent;object-position:50% 0%}
+.foto .fi>img{position:absolute;inset:0}
+.land[data-v="7"] .foto[data-ok] .fi>img{object-fit:contain;object-position:85% 100%}
+@media (max-width:700px){.land[data-v="7"] .foto[data-ok] .fi>img{object-fit:cover;object-position:50% 0%}}
+.land[data-v="15"] .foto[data-ok] .fi>img{object-fit:contain;object-position:50% 100%}
+.land[data-v="8"] .foto[data-ok] .fi>img,.land[data-v="9"] .foto[data-ok] .fi>img{object-fit:cover;object-position:50% 0%;transform:scale(1.35);transform-origin:50% 10%}
+.land[data-v="14"] .foto .fi{background:radial-gradient(75% 55% at 50% 38%,rgba(240,178,58,.45),transparent 70%),linear-gradient(180deg,#e9dcc0,#d8c7a4)}
+.land[data-v="10"] .foto .fi{background:linear-gradient(180deg,#2a4a37,#12241a)}
+
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
 </style>
@@ -369,9 +380,9 @@ var CONFIG = {
   subtitulo: "Análise a sério, em português. Entra no grupo e recebe os boletins de graça.",
   botao: "Entrar no grupo grátis",
   prova: "<b>2.800+</b> membros · grátis · +18",
-  // FOTO DO TIPSTER: põe o ficheiro em v8/img/ (ex.: tipster.jpg, ao alto, 4:5) e escreve o nome aqui.
+  // FOTO DO TIPSTER: põe o ficheiro em v8/img/ (ex.: tipster.webp, ao alto, 4:5, de preferência sem fundo) e escreve o nome aqui.
   // Enquanto o ficheiro não existir aparece o espaço reservado "Foto do tipster em breve".
-  foto: "img/tipster.jpg",
+  foto: "img/tipster.webp",
   legenda: "",                                   // ex.: "O teu tipster" (vazio = sem etiqueta)
   // Versão por defeito (1–16). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
   versao: 1,
