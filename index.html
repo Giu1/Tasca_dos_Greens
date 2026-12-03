@@ -76,7 +76,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(11,8,5,.86);backdrop-fil
 .nav ul a{text-decoration:none;color:var(--chalk-dim);font-weight:500;font-size:.95rem}
 .nav ul a:hover{color:var(--chalk)}
 @media (max-width:820px){.logo{font-size:1.15rem}.logo img{width:36px;height:36px}.nav{gap:12px}.nav ul{display:none}.nav .btn{margin-left:auto;padding:.6em 1em;font-size:.85rem}}
-@media (max-width:380px){.logo span{display:none}}
+@media (max-width:330px){.logo span{display:none}}
 
 /* hero (image 2) */
 .hero{position:relative;overflow:hidden;isolation:isolate;padding-block:64px 80px;border-bottom:1px solid var(--line)}
@@ -446,6 +446,11 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 .logo img.logo-trevo{width:23px!important;height:23px!important;object-fit:contain;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:0!important;transform:translateY(-1px);filter:drop-shadow(0 0 10px rgba(86,201,141,.35))}
 @media (max-width:820px){.logo img.logo-trevo{width:17px!important;height:17px!important}}
 .logo:has(.logo-trevo){gap:9px}
+@media (max-width:820px){.logo img.logo-trevo{width:30px!important;height:30px!important}}
+/* botão do menu: "Entrar" com o ícone do Telegram, azul Telegram */
+.nav .btn.tgbtn{gap:.5em;background:#2aabee;border-color:#2aabee;color:#fff;box-shadow:0 8px 22px -10px rgba(42,171,238,.8)}
+.nav .btn.tgbtn:hover{background:#229ed9;border-color:#229ed9}
+.nav .btn.tgbtn svg{width:1.15em;height:1.15em;flex:none}
 
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}footer .foot{order:2;margin:0!important;padding:0!important;border:0!important}footer .rg{order:1;margin:0!important;padding:0!important;border:0!important;flex:1 1 420px;max-width:640px}
 
@@ -527,7 +532,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
       <li><a href="#parceiros">Parceiros</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn solid" data-tg href="https://t.me/" target="_blank" rel="noopener">Entrar no Telegram</a>
+    <a class="btn solid tgbtn" data-tg href="https://t.me/" target="_blank" rel="noopener" aria-label="Entrar no Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4z"/></svg>Entrar</a>
   </div>
 </header>
 
