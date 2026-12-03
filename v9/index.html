@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://tascadosgreens.com/v5/img/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{
   --acento:#b8f53a; --acento2:#3fbf6b; --ouro:#e9bf5a; --fundo:#040a07; --texto:#ffffff;
@@ -106,13 +106,15 @@ footer a{color:#9fb0a6}
    texto na voz do tipster, boletim verdadeiro como prova e botões simples ============ */
 .intro,.slip,.prova{display:none}
 .pg.natural::before{display:none}
-.natural .pill,.natural .feat{display:none!important}
-.natural .intro{display:block;margin:0 0 calc(var(--h) * 1.6);font-size:clamp(.95rem,calc(var(--h) * 2.3),1.3rem);color:#cfdad3;font-weight:500}
+.natural .feat,.natural .intro,.natural .prova{display:none!important}
+.natural .pill{margin-bottom:calc(var(--h) * .6)}
+.natural .intro{display:none;margin:0 0 calc(var(--h) * 1.6);font-size:clamp(.95rem,calc(var(--h) * 2.3),1.3rem);color:#cfdad3;font-weight:500}
 .natural .intro::before{content:"";display:inline-block;width:1.6em;height:2px;background:color-mix(in srgb,var(--acento2) 80%,#fff);vertical-align:middle;margin-right:.6em;transform:translateY(-.1em)}
-.natural h1{font-size:calc(min(calc(var(--h) * 7),4.2vw) * var(--tit));letter-spacing:-.03em;line-height:1.02}
-.natural h1 em{font-style:normal;color:color-mix(in srgb,var(--acento2) 75%,#fff);background:none;-webkit-background-clip:border-box;background-clip:border-box;padding-right:0}
+.natural h1{max-width:4.05em;font-family:var(--display);font-weight:900;text-transform:uppercase;color:#f6efe2;font-size:calc(min(calc(var(--h) * 11.5),7vw) * var(--tit));letter-spacing:.005em;line-height:.9}
+.natural h1 em{font-weight:900;font-style:normal;color:#56c98d;background:none;-webkit-background-clip:border-box;background-clip:border-box;padding-right:0}
 .natural h1 em svg{display:none}
-.natural .sub{margin-top:calc(var(--h) * 2.6);color:#d3ddd7;max-width:29em}
+.natural h1 em .pt{color:#f6efe2}
+.natural .sub{margin-top:calc(var(--h) * 2.8);color:#cfe0d6;max-width:24em}
 .natural .bts{align-items:center;gap:clamp(14px,1.6vw,28px);margin-top:calc(var(--h) * 3.6)}
 .natural .b1{color:#fff;background:color-mix(in srgb,var(--acento2) 88%,#000);box-shadow:none;border-radius:10px;height:calc(max(46px,var(--h) * 6.6))}
 .natural .b1:hover{background:var(--acento2)}
@@ -121,18 +123,22 @@ footer a{color:#9fb0a6}
 .natural .b2 svg{display:none}
 .natural .navbtn{background:none;color:#f3e4bd;border:1.5px solid color-mix(in srgb,var(--ouro) 70%,transparent);box-shadow:none}
 /* boletim verdadeiro */
-.natural .slip{display:flex;align-items:flex-end;gap:clamp(14px,1.6vw,26px);margin-top:calc(var(--h) * 4.6)}
-.tal{position:relative;flex:none;width:clamp(230px,calc(var(--h) * 40),360px);background:#f5f0e6;color:#2a2219;font:500 clamp(.68rem,calc(var(--h) * 1.6),.9rem)/1.45 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:1em 1.1em 1.1em;border-radius:3px;transform:rotate(-1.5deg);box-shadow:0 14px 30px -12px rgba(0,0,0,.8)}
-.tal .tt{display:flex;justify-content:space-between;gap:8px;font-weight:700;border-bottom:1px dashed #b9ad97;padding-bottom:.5em;margin-bottom:.4em;text-transform:uppercase;letter-spacing:.04em}
-.tal .tt span:last-child{font-weight:500;color:#7b6f5d;text-transform:none;letter-spacing:0}
-.tal .jl{display:flex;justify-content:space-between;gap:10px;padding:.3em 0}
-.tal .jl i{display:block;font-style:normal;color:#7b6f5d}
-.tal .jl b{font-weight:700}
-.tal .tot{display:flex;justify-content:space-between;border-top:1px dashed #b9ad97;margin-top:.35em;padding-top:.5em;font-weight:700}
-.tal .ok{position:absolute;right:4.2em;bottom:.85em;transform:rotate(-9deg);border:2px solid #2f9a62;color:#2f9a62;border-radius:4px;padding:.1em .45em;font-weight:800;letter-spacing:.06em;opacity:.85;mix-blend-mode:multiply}
+.natural .slip{display:block;position:absolute;z-index:3;left:calc(100% + 1vw);bottom:calc(var(--h) * -2)}
+.tal{position:relative;flex:none;width:clamp(230px,calc(var(--h) * 40),340px);background:#f4efe2;color:#1b2620;border-radius:6px;padding:1.2em 1.2em 2.2em;font:400 clamp(.66rem,calc(var(--h) * 1.55),.82rem)/1.45 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;transform:rotate(-2.5deg);
+  box-shadow:0 26px 50px -20px rgba(0,0,0,.7),0 2px 0 rgba(0,0,0,.2);
+  -webkit-mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 0/16px 100% repeat-x;mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 0/16px 100% repeat-x}
+.tal .tt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1.5px dashed #9aa79c;padding-bottom:.65em;margin-bottom:.4em}
+.tal .tt span:first-child{font-family:var(--display);font-weight:900;font-size:1.55em;text-transform:uppercase;letter-spacing:.02em}
+.tal .tt span:last-child{color:#5d6b62}
+.tal .jl{display:grid;grid-template-columns:1fr auto;gap:1px 10px;padding:.5em 0;border-bottom:1px dotted #c3c9bf}
+.tal .jl>span{font-weight:600}
+.tal .jl i{display:block;font-style:normal;font-weight:400;color:#516158}
+.tal .jl b{align-self:center;font-weight:600;font-variant-numeric:tabular-nums}
+.tal .tot{display:flex;justify-content:flex-start;gap:.5em;margin-top:.65em;font-weight:600;font-size:1.15em;font-variant-numeric:tabular-nums}
+.tal .ok{position:absolute;right:-6px;bottom:1.4em;transform:rotate(-14deg);border:2.5px solid #56c98d;color:#1f8a4c;background:rgba(244,239,226,.8);font-family:var(--display);font-weight:900;font-size:1.6em;letter-spacing:.06em;padding:0 .5em;border-radius:5px}
 .natural .prova{display:block;margin:0 0 .3em;font-size:clamp(.82rem,calc(var(--h) * 1.9),1.05rem);color:#aebbb3;line-height:1.5;max-width:15em}
 .natural .prova b{color:#fff}
-@media (max-width:760px){.natural h1{font-size:calc(9.6vw * var(--tit))}.natural .slip{flex-direction:column;align-items:flex-start}.natural .b2{flex:0 0 auto}}
+@media (max-width:760px){.natural h1{font-size:calc(17vw * var(--tit))}.natural .slip{position:static;margin-top:30px}.natural .b2{flex:0 0 auto}}
 
 /* ============ painel de edição ============ */
 .edbtn{position:fixed;z-index:60;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;border:1px solid rgba(240,200,110,.6);background:rgba(10,14,11,.9);color:#f3e4bd;font:600 .9rem var(--body);padding:10px 16px;border-radius:999px;cursor:pointer;box-shadow:0 10px 30px -10px #000;backdrop-filter:blur(8px)}
@@ -192,8 +198,8 @@ body.editando [data-e]:focus{outline-style:solid}
         <div class="tal" aria-label="Último boletim"><div class="tt"><span data-e="slipTitulo"></span><span data-e="slipData"></span></div>
           <div class="jl"><span><span data-e="jogo1"></span><i data-e="aposta1"></i></span><b data-e="odd1"></b></div>
           <div class="jl"><span><span data-e="jogo2"></span><i data-e="aposta2"></i></span><b data-e="odd2"></b></div>
-          <div class="tot"><span>Odd total</span><span data-e="oddTotal"></span></div>
-          <span class="ok">GREEN ✓</span></div>
+          <div class="tot"><span>Odd</span><span data-e="oddTotal"></span></div>
+          <span class="ok">✓ GREEN</span></div>
         <p class="prova" data-e="prova"></p>
       </div>
       <ul class="feat" id="feat">
@@ -230,8 +236,7 @@ body.editando [data-e]:focus{outline-style:solid}
     </details>
 
     <details open><summary>Textos</summary>
-      <label for="f-intro">Frase de cima (estilo natural)</label><input type="text" id="f-intro" data-k="intro">
-      <label for="f-pilula">Etiqueta de cima (estilo original)</label><input type="text" id="f-pilula" data-k="pilula">
+            <label for="f-pilula">Etiqueta de cima</label><input type="text" id="f-pilula" data-k="pilula">
       <label class="chk"><input type="checkbox" data-k="mostrarPilula"> Mostrar etiqueta</label>
       <label for="f-sub">Subtítulo</label><div class="pre" id="preSub"></div><textarea id="f-sub" data-k="subtitulo"></textarea>
       <div class="linha"><div><label for="f-b1">Botão verde</label><input type="text" id="f-b1" data-k="botao1"></div><div><label for="f-b2">Botão contorno</label><input type="text" id="f-b2" data-k="botao2"></div></div>
@@ -244,14 +249,13 @@ body.editando [data-e]:focus{outline-style:solid}
     </details>
 
     <details><summary>Boletim (estilo natural)</summary>
-      <p class="nota">Põe aqui um boletim verdadeiro que deu green. Os valores de origem são só exemplo. No texto ao lado, &lt;b&gt;…&lt;/b&gt; põe a negrito.</p>
-      <div class="linha"><div><label>Título</label><input type="text" data-k="slipTitulo"></div><div><label>Data</label><input type="text" data-k="slipData"></div></div>
+      <p class="nota">Põe aqui um boletim verdadeiro que deu green. Os valores de origem são só exemplo.</p>
+      <div class="linha"><div><label>Tipo (ex.: Múltipla)</label><input type="text" data-k="slipTitulo"></div><div><label>Nº ou data</label><input type="text" data-k="slipData"></div></div>
       <div class="linha"><div><label>Jogo 1</label><input type="text" data-k="jogo1"></div><div style="flex:.45"><label>Odd</label><input type="text" data-k="odd1"></div></div>
       <label>Aposta 1</label><input type="text" data-k="aposta1">
       <div class="linha"><div><label>Jogo 2</label><input type="text" data-k="jogo2"></div><div style="flex:.45"><label>Odd</label><input type="text" data-k="odd2"></div></div>
       <label>Aposta 2</label><input type="text" data-k="aposta2">
       <label>Odd total</label><input type="text" data-k="oddTotal">
-      <label>Texto ao lado do boletim</label><textarea data-k="prova"></textarea>
     </details>
 
     <details><summary>Menu e links</summary>
@@ -297,10 +301,10 @@ var CONFIG = {
   estilo: "natural",           // "natural" (simples, com boletim) ou "original" (igual à maquete). Também ?estilo=original no link.
   intro: "Sou eu que faço as análises, todos os dias.",
   // boletim mostrado no estilo natural (exemplo: troca por um green verdadeiro)
-  slipTitulo: "Último green", slipData: "ontem",
-  jogo1: "Benfica - Braga", aposta1: "Benfica vence", odd1: "1.62",
-  jogo2: "Newcastle - Brighton", aposta2: "Mais de 2.5 golos", odd2: "1.62",
-  oddTotal: "2.62",
+  slipTitulo: "Múltipla", slipData: "#0413",
+  jogo1: "Frankfurt – Leipzig", aposta1: "+2.5 golos", odd1: "1.58",
+  jogo2: "Arsenal – Chelsea", aposta2: "Ambas marcam", odd2: "1.67",
+  oddTotal: "2.64",
   prova: "Mando isto no grupo antes do jogo, com a odd e quanto meter. <b>2.800+</b> já lá estão. Grátis, +18.",
   marca: "Tasca dos Greens",
   botaoMenu: "Entrar no Telegram",
@@ -313,11 +317,11 @@ var CONFIG = {
   italico: true,
   risco: true,
   tamTitulo: 100,
-  subtitulo: "Mando o jogo, a odd e quanto meter da banca, com a explicação. Se não houver valor, não há tip.",
+  subtitulo: "Apostas analisadas, publicadas a horas e com o resultado marcado no fim. Senta-te no canal grátis ou passa para a mesa VIP.",
   botao1: "Entrar no grupo grátis",
   botao2: "Como funciona",
   botao2Link: "../#ementa",
-  mostrarBotao2: true,
+  mostrarBotao2: false,
   vantagem1: "Análises\nProfissionais",
   vantagem2: "Gestão\nde Banca",
   vantagem3: "Resultados\nComprovados",
@@ -337,7 +341,7 @@ var CONFIG = {
   function guardar(){try{localStorage.setItem(KEY,JSON.stringify(diff()))}catch(e){}}
   function diff(){var d={};Object.keys(C).forEach(function(k){if(JSON.stringify(C[k])!==JSON.stringify(BASE[k]))d[k]=C[k]});return d}
   var PRE_TIT=[["Aqui, só se serve","green."],["Apostas com Estratégia, Disciplina e","Resultados."],["Tips de futebol com cabeça,","todos os dias."],["Análise a sério, apostas com","valor."],["Menos palpites, mais","greens."],["A tua banca agradece a","disciplina."]];
-  var PRE_SUB=["Mando o jogo, a odd e quanto meter da banca, com a explicação. Se não houver valor, não há tip.","Análises diárias, apostas de valor e gestão de banca para quem leva o betting a sério.","Análise a sério, em português. Entra no grupo e recebe os boletins de graça.","Tips de futebol todos os dias, com odds, stake e explicação. Grátis no Telegram."];
+  var PRE_SUB=["Apostas analisadas, publicadas a horas e com o resultado marcado no fim. Senta-te no canal grátis ou passa para a mesa VIP.","Mando o jogo, a odd e quanto meter da banca, com a explicação. Se não houver valor, não há tip.","Análises diárias, apostas de valor e gestão de banca para quem leva o betting a sério.","Análise a sério, em português. Entra no grupo e recebe os boletins de graça.","Tips de futebol todos os dias, com odds, stake e explicação. Grátis no Telegram."];
   var PRE_COR=[["Lima (original)",{acento:"#b8f53a",acento2:"#3fbf6b",ouro:"#e9bf5a",fundo:"#040a07"}],["Verde Tasca",{acento:"#56c98d",acento2:"#2fa86b",ouro:"#f0b23a",fundo:"#0b0805"}],["Esmeralda",{acento:"#7dffb8",acento2:"#1f8f5a",ouro:"#d9b45a",fundo:"#03110b"}],["Dourado",{acento:"#ffd166",acento2:"#e0952a",ouro:"#f0b23a",fundo:"#0b0805"}]];
   var tgSvg=null;
   function txt(el,v){el.textContent=v}
@@ -347,7 +351,7 @@ var CONFIG = {
     r.setProperty("--acento",C.acento);r.setProperty("--acento2",C.acento2);r.setProperty("--ouro",C.ouro);r.setProperty("--fundo",C.fundo);
     r.setProperty("--tit",(C.tamTitulo||100)/100);r.setProperty("--foto",(C.tamFoto||100)/100);
     $("#sw1").setAttribute("stop-color",C.acento);$("#sw2").setAttribute("stop-color",C.acento2);
-    $$("[data-e]").forEach(function(el){if(el===document.activeElement)return;var k=el.getAttribute("data-e");if(k==="prova")el.innerHTML=soNegrito(C[k]);else txt(el,C[k]||"")});
+    $$("[data-e]").forEach(function(el){if(el===document.activeElement)return;var k=el.getAttribute("data-e");if(k==="prova")el.innerHTML=soNegrito(C[k]);else if(k==="destaque"){var v=String(C[k]||""),m=v.match(/^(.*?)([.!?…]+)$/);if(m){el.textContent=m[1];var sp=document.createElement("span");sp.className="pt";sp.textContent=m[2];el.appendChild(sp)}else txt(el,v)}else txt(el,C[k]||"")});
     $$("[data-tg]").forEach(function(a){a.href=C.telegram});
     var b2=$("#b2");if(C.botao2Link)b2.href=C.botao2Link;else b2.removeAttribute("href");b2.hidden=!C.mostrarBotao2;
     $(".pill").hidden=!C.mostrarPilula;$("#feat").hidden=!C.mostrarVantagens;
@@ -384,7 +388,7 @@ var CONFIG = {
       if(f.type==="checkbox")C[k]=f.checked;else if(f.type==="range")C[k]=+f.value;else C[k]=f.value},true)})});
   $$("#ed input[type=checkbox][data-k]").forEach(function(f){f.addEventListener("change",function(){mudar(function(){C[f.getAttribute("data-k")]=f.checked},true)})});
 
-  var NAT={titulo:BASE.titulo,destaque:BASE.destaque,intro:BASE.intro,subtitulo:BASE.subtitulo,botao1:BASE.botao1,botao2:BASE.botao2,botao2Link:BASE.botao2Link,estilo:"natural"};
+  var NAT={titulo:BASE.titulo,destaque:BASE.destaque,pilula:BASE.pilula,mostrarPilula:true,subtitulo:BASE.subtitulo,botao1:BASE.botao1,mostrarBotao2:false,estilo:"natural"};
   $("#textosNaturais").addEventListener("click",function(){QE="";mudar(function(){Object.assign(C,NAT)})});
   $("#f-estilo").addEventListener("change",function(){QE=""});
   PRE_TIT.forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[0]+" "+p[1];b.addEventListener("click",function(){mudar(function(){C.titulo=p[0];C.destaque=p[1]})});$("#preTitulos").appendChild(b)});
