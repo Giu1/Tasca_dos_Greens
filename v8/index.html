@@ -446,15 +446,22 @@ html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
 
 /* V19 = V18 com "AQUI, SÓ SE SERVE" logo por cima da espuma e "GREEN." a meio das cervejas
    (Boletim do dia e Tips de futebol ficam à mesma altura da V18) */
-/* V19: título em 3 linhas no espaço entre as cervejas, a acabar logo acima das taças */
+/* V19: mesa original (cervejas altas) e título em 3 linhas todo dentro do espaço entre as cervejas */
+.land.land.v19{--img:.503;--fe:.71;--sw:min(50vw,calc(var(--h) * 106))}
+.land.land.v19::before{background:url("img/mesa-alta.webp") 0 calc(var(--sw) * var(--tb)) / 100% calc(var(--sw) * var(--img)) no-repeat,radial-gradient(70% 40% at 50% 12%,rgba(86,201,141,.16),transparent 70%),linear-gradient(180deg,#0f1d16,#0a140f)}
 .land.land.v19 .txt{position:relative}
-.land.land.v19 h1{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--sw) * var(--t19,.155));width:calc(var(--sw) * .3);white-space:normal;font-size:calc(var(--sw) * .075);line-height:.9;margin:0}
+.land.land.v19 h1{position:absolute;left:50%;transform:translate(-50%,-50%);top:calc(var(--sw) * (var(--tb) + var(--img) * .25));width:calc(var(--sw) * .26);white-space:normal;font-size:calc(var(--sw) * var(--f19,.07));line-height:.92;margin:0}
 .land.land.v19 h1 em{font-size:1em;margin-top:0}
-/* texto amarelo maior e mais largo (V18 e V19) */
+/* texto amarelo maior */
 .land.land[data-v="18"] .txt::before{font-size:max(.72rem,calc(var(--sw) * .02));letter-spacing:.32em;margin-bottom:calc(var(--sw) * .014)}
 .land.land[data-v="18"] .eyebrow{font-size:max(.66rem,calc(var(--sw) * .0165));letter-spacing:.28em}
-@media (max-width:899px){.land.land.v19{--t19:.27}.land.land.v19 h1{width:calc(var(--sw) * .36);font-size:calc(var(--sw) * .085)}
-  .land.land[data-v="18"] .txt::before{font-size:.72rem;letter-spacing:.22em}.land.land[data-v="18"] .eyebrow{font-size:.64rem;letter-spacing:.18em}}
+.land.land.v19 .txt::before{font-size:max(.8rem,calc(var(--sw) * .027));letter-spacing:.3em;margin-bottom:calc(var(--sw) * .016)}
+.land.land.v19 .eyebrow{font-size:max(.72rem,calc(var(--sw) * .022));letter-spacing:.26em}
+@media (max-width:899px){
+  .land.land.v19{--sw:92vw;--tb:.3}
+  .land.land[data-v="18"] .txt::before{font-size:.72rem;letter-spacing:.22em}.land.land[data-v="18"] .eyebrow{font-size:.64rem;letter-spacing:.18em}
+  .land.land.v19 .txt::before{font-size:.82rem;letter-spacing:.2em}.land.land.v19 .eyebrow{font-size:.72rem;letter-spacing:.16em}
+}
 
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
