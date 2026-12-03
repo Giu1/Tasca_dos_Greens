@@ -392,6 +392,7 @@ main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
 /* fundo campo de futebol (parado), escolhido por versão no seletor */
 html{background:var(--board)}
 html[data-fundo] body{background:transparent}
+html[data-fundo] main::before{opacity:.35}
 #campo{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%;display:block}
 #campo[hidden]{display:none}
 html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
@@ -404,6 +405,17 @@ html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
 }
 .vsw .fsel{max-width:250px}
 @media (max-width:600px){.vsw .fsel{max-width:96px}.vsw select#vSel{max-width:130px}}
+
+/* V18: sem caneca no topo; mesa com a caneca entre o texto e o botão */
+.land[data-v="18"] .mk-caneca{display:none!important}
+.land[data-v="18"] .txt{border-radius:22px 22px 0 0;padding-top:calc(var(--h) * 2.5)}
+.land[data-v="18"] .mk-mesa{display:block;background:#0d1a14;object-fit:contain;width:min(100%,clamp(340px,40vw,880px));height:calc(var(--h) * 20);padding:0 0 calc(var(--h) * 1.5);box-sizing:border-box}
+@media (min-width:900px){
+  .land[data-v="18"]{grid-template-areas:"foto txt" "foto mesa" "foto acao"}
+  .land[data-v="18"] .txt{align-self:end}
+  .land[data-v="18"] .mk-mesa{grid-area:mesa;width:min(46vw,calc(var(--h) * 95))}
+}
+@media (max-width:899px){.land[data-v="18"] .mk-mesa{order:1;height:auto;padding:4px 16px 14px}.land[data-v="18"] .txt{order:0}.land[data-v="18"] .acao{order:2}}
 
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
@@ -441,6 +453,7 @@ footer a{color:var(--chalk-dim)}
       <figcaption id="fotoLegenda"></figcaption>
     </figure>
 
+    <img class="mk mk-mesa" src="img/mesa-caneca.webp" alt="Mesa da Tasca dos Greens com cervejas e a caneca" width="1100" height="553" loading="lazy">
     <div class="acao">
       <a class="btn tg cta" data-tg href="https://t.me/" target="_blank" rel="noopener"><span id="ctaTxt">Entrar no grupo grátis</span></a>
       <p class="prova" id="prova"><b>2.800+</b> membros · grátis · +18</p>
@@ -450,7 +463,7 @@ footer a{color:var(--chalk-dim)}
 </main>
 <div class="grao" aria-hidden="true"></div>
 
-<div class="vsw" id="vsw" role="group" aria-label="Versões da página"><button type="button" id="vPrev" aria-label="Versão anterior">‹</button><select id="vSel" aria-label="Escolher versão"></select><button type="button" id="vNext" aria-label="Versão seguinte">›</button><select id="fSel" class="fsel" aria-label="Fundo desta versão" title="Fundo desta versão"><option value="">Fundo: normal</option><option value="h">Fundo: campo horizontal</option><option value="v">Fundo: campo vertical</option></select><button type="button" class="abtn" id="aBtn" aria-expanded="false" aria-controls="aPanel" title="Animações">✨</button></div>
+<div class="vsw" id="vsw" role="group" aria-label="Versões da página"><button type="button" id="vPrev" aria-label="Versão anterior">‹</button><select id="vSel" aria-label="Escolher versão"></select><button type="button" id="vNext" aria-label="Versão seguinte">›</button><select id="fSel" class="fsel" aria-label="Fundo desta versão" title="Fundo desta versão"><option value="">Fundo: normal</option><option value="h">Fundo: campo horizontal</option><option value="v">Fundo: campo vertical</option><option value="d">Fundo: campo diagonal</option></select><button type="button" class="abtn" id="aBtn" aria-expanded="false" aria-controls="aPanel" title="Animações">✨</button></div>
 <div class="apanel" id="aPanel" hidden><h2>Animações · combina à vontade</h2><div id="aLista"></div><div class="row"><button type="button" id="aTodas">Todas</button><button type="button" id="aNenhuma">Nenhuma</button><button type="button" id="aRepetir">↻ Repetir</button></div></div>
 
 <footer>
@@ -511,24 +524,27 @@ var CONFIG = {
   /* ---- fundo: campo de futebol parado (horizontal / vertical), guardado por versão ---- */
   var FK="tdg-v8-fundo-", cv=$("#campo"), cx=cv.getContext&&cv.getContext("2d"), fundoAtual="";
   function desenharCampo(modo){if(!cx)return;var DPR=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
-    var PL=105,PW=68,hor=modo==="h",c;
-    if(hor)c={x:0,h:15,z:-PW/2-38,F:Math.max(W*.55,H*.9),hy:H*.36};else c={x:0,h:15,z:-PL/2-34,F:Math.max(W,H*1.3)*.62,hy:H*.40};
-    function M(u,w){return hor?[u,w]:[w,u]}
+    var PL=105,PW=68,hor=modo==="h",dia=modo==="d",c,ang=dia?-.62:0,ca=Math.cos(ang),sa=Math.sin(ang);
+    /* câmara alta e horizonte perto do topo, para o relvado encher o ecrã todo */
+    if(hor)c={x:0,h:34,z:-PW/2-14,F:Math.max(W*.5,H*.95),hy:H*.06};
+    else if(dia)c={x:-4,h:36,z:-50,F:Math.max(W*.62,H*1.05),hy:H*.05};
+    else c={x:0,h:30,z:-PL/2-6,F:Math.max(W*.55,H*1.1),hy:H*.05};
+    function M(u,w){if(hor)return [u,w];if(dia)return [u*ca-w*sa,u*sa+w*ca];return [w,u]}
     function P(u,w){var q=M(u,w),d=q[1]-c.z;if(d<.5)d=.5;return [W/2+(q[0]-c.x)*c.F/d,c.hy+c.h*c.F/d]}
     function poly(pts,close){cx.beginPath();pts.forEach(function(p,i){var r=P(p[0],p[1]);i?cx.lineTo(r[0],r[1]):cx.moveTo(r[0],r[1])});if(close)cx.closePath()}
     function rect(u0,w0,u1,w1){poly([[u0,w0],[u1,w0],[u1,w1],[u0,w1]],true)}
     var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0d0a06");g.addColorStop(.45,"#120e08");g.addColorStop(1,"#0a0805");cx.fillStyle=g;cx.fillRect(0,0,W,H);
     var hg=cx.createRadialGradient(W/2,c.hy,10,W/2,c.hy,W*.7);hg.addColorStop(0,"rgba(240,178,58,.12)");hg.addColorStop(1,"rgba(0,0,0,0)");cx.fillStyle=hg;cx.fillRect(0,0,W,H);
-    var n=14,sw=PL/n;for(var i=0;i<n;i++){var u0=-PL/2+i*sw;rect(u0,-PW/2-6,u0+sw,PW/2+6);cx.fillStyle=i%2?"rgba(28,52,30,.95)":"rgba(22,42,25,.95)";cx.fill()}
+    var ext=PL*1.6,sw=PL/14,n=Math.round((PL+ext*2)/sw);for(var i=0;i<n;i++){var u0=-PL/2-ext+i*sw;rect(u0,-PW*3,u0+sw,PW*3);cx.fillStyle=i%2?"rgba(28,52,30,.95)":"rgba(22,42,25,.95)";cx.fill()}
     cx.lineWidth=1.2;cx.strokeStyle="rgba(214,170,74,.55)";cx.lineJoin="round";
     rect(-PL/2,-PW/2,PL/2,PW/2);cx.stroke();poly([[0,-PW/2],[0,PW/2]]);cx.stroke();
     var circ=[];for(var a=0;a<=Math.PI*2+1e-6;a+=Math.PI/36)circ.push([Math.cos(a)*9.15,Math.sin(a)*9.15]);poly(circ);cx.stroke();
     [-1,1].forEach(function(sg){var gu=sg*PL/2;rect(gu,-20.15,gu-sg*16.5,20.15);cx.stroke();rect(gu,-9.16,gu-sg*5.5,9.16);cx.stroke();rect(gu,-3.66,gu+sg*2,3.66);cx.stroke();
       var pts=[];for(var a=0;a<=Math.PI*2+1e-6;a+=Math.PI/48){var u=gu-sg*11+Math.cos(a)*9.15,w=Math.sin(a)*9.15;if(sg*(u-(gu-sg*16.5))<0)pts.push([u,w])}
       pts.sort(function(p,q){return p[1]-q[1]});if(pts.length>1){poly(pts);cx.stroke()}});
-    var fg=cx.createLinearGradient(0,c.hy-10,0,H);fg.addColorStop(0,"rgba(13,10,6,1)");fg.addColorStop(.2,"rgba(13,10,6,.2)");fg.addColorStop(.75,"rgba(13,10,6,.05)");fg.addColorStop(1,"rgba(10,8,5,.85)");cx.fillStyle=fg;cx.fillRect(0,c.hy-10,W,H-c.hy+10);
+    var fg=cx.createLinearGradient(0,c.hy-10,0,H);fg.addColorStop(0,"rgba(13,10,6,1)");fg.addColorStop(.06,"rgba(13,10,6,.25)");fg.addColorStop(.3,"rgba(13,10,6,0)");fg.addColorStop(.85,"rgba(13,10,6,0)");fg.addColorStop(1,"rgba(10,8,5,.7)");cx.fillStyle=fg;cx.fillRect(0,c.hy-10,W,H-c.hy+10);
     var vg=cx.createRadialGradient(W/2,H*.5,Math.min(W,H)*.3,W/2,H*.5,Math.max(W,H)*.8);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.6)");cx.fillStyle=vg;cx.fillRect(0,0,W,H)}
-  var qf=(location.search.match(/[?&]fundo=([hv]?)(?:&|$)/)||[])[1];
+  var qf=(location.search.match(/[?&]fundo=([hvd]?)(?:&|$)/)||[])[1];
   function aplicarFundo(v,novo){var f;if(novo!=null){f=novo;try{localStorage.setItem(FK+v,f)}catch(e){}}
     else if(qf!=null)f=qf;else{var sf=null;try{sf=localStorage.getItem(FK+v)}catch(e){}f=sf!=null?sf:((CONFIG.fundos||{})[v]||"")}
     fundoAtual=f;$("#fSel").value=f;cv.hidden=!f;if(f){document.documentElement.setAttribute("data-fundo",f);desenharCampo(f)}else document.documentElement.removeAttribute("data-fundo")}
