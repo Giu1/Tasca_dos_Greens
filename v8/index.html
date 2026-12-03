@@ -420,16 +420,16 @@ html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
 /* V18: a mesa original é o fundo do boletim, mais baixa: em cima fica uma faixa livre para o título
    ("AQUI, SÓ SE SERVE" numa linha) e o "GREEN." cai no espaço vazio entre as cervejas.
    --tb = faixa livre em cima, --img = altura da mesa (ambas em fração da largura do talão --sw) */
-.land.land[data-v="18"]{--sw:min(50vw,calc(var(--h) * 118));--tb:.21;--img:.503;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-template-areas:"foto txt" "foto acao";justify-content:center;align-content:center;column-gap:clamp(30px,4vw,110px);text-align:center}
-.land.land[data-v="18"]::before{content:"";grid-column:2;grid-row:1 / 3;z-index:-1;align-self:stretch;justify-self:stretch;border-radius:24px;background:url("../vfinal/img/mesa-final.webp") 0 calc(var(--sw) * var(--tb)) / 100% calc(var(--sw) * var(--img)) no-repeat,radial-gradient(70% 40% at 50% 12%,rgba(86,201,141,.16),transparent 70%),linear-gradient(180deg,#0f1d16,#0a140f);box-shadow:0 0 0 1px rgba(157,255,201,.18),0 40px 80px -30px #000}
+.land.land[data-v="18"]{--sw:min(50vw,calc(var(--h) * 118));--tb:.21;--img:.439;--fe:.668;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-template-areas:"foto txt" "foto acao";justify-content:center;align-content:center;column-gap:clamp(30px,4vw,110px);text-align:center}
+.land.land[data-v="18"]::before{content:"";grid-column:2;grid-row:1 / 3;z-index:-1;align-self:stretch;justify-self:stretch;border-radius:24px;background:url("img/mesa-baixa.webp") 0 calc(var(--sw) * var(--tb)) / 100% calc(var(--sw) * var(--img)) no-repeat,radial-gradient(70% 40% at 50% 12%,rgba(86,201,141,.16),transparent 70%),linear-gradient(180deg,#0f1d16,#0a140f);box-shadow:0 0 0 1px rgba(157,255,201,.18),0 40px 80px -30px #000}
 .land.land[data-v="18"] .mk-caneca,.land.land[data-v="18"] .mk-mesa{display:none!important}
 .land.land[data-v="18"] .foto{grid-area:foto;margin:0;align-self:center}
-.land.land[data-v="18"] .txt{grid-area:txt;width:var(--sw);height:calc(var(--sw) * (var(--tb) + var(--img) * .71));box-sizing:border-box;background:none;border-radius:24px 24px 0 0;padding:calc(var(--sw) * .024) calc(var(--sw) * .05) 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;align-self:end}
-.land.land[data-v="18"] .txt::before{border:0;padding:0;margin:0 0 calc(var(--sw) * .016);font-size:max(.6rem,calc(var(--sw) * .0115));letter-spacing:.18em;white-space:nowrap}
-.land.land[data-v="18"] .eyebrow{font-size:max(.58rem,calc(var(--sw) * .0105));letter-spacing:.14em;white-space:nowrap;margin:0 0 calc(var(--sw) * .022)}
+.land.land[data-v="18"] .txt{grid-area:txt;width:var(--sw);height:calc(var(--sw) * (var(--tb) + var(--img) * var(--fe)));box-sizing:border-box;background:none;border-radius:24px 24px 0 0;padding:calc(var(--sw) * .024) calc(var(--sw) * .05) 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;align-self:end}
+.land.land[data-v="18"] .txt::before{border:0;padding:0;margin:0 0 calc(var(--sw) * .016);font-size:max(.66rem,calc(var(--sw) * .0155));letter-spacing:.18em;white-space:nowrap}
+.land.land[data-v="18"] .eyebrow{font-size:max(.62rem,calc(var(--sw) * .0135));letter-spacing:.14em;white-space:nowrap;margin:0 0 calc(var(--sw) * .022)}
 .land.land[data-v="18"] h1{font-size:calc(var(--sw) * .066);line-height:.95;margin:0;white-space:nowrap}
 .land.land[data-v="18"] h1 em{font-size:1.45em;line-height:1;margin-top:calc(var(--sw) * .012)}
-.land.land[data-v="18"] .acao{grid-area:acao;width:var(--sw);min-height:calc(var(--sw) * var(--img) * .29);height:auto;box-sizing:border-box;background:none;box-shadow:none;border-radius:0 0 24px 24px;border-top:2px dashed rgba(240,178,58,.35);padding:calc(var(--sw) * .014) calc(var(--sw) * .17) calc(var(--sw) * .016);justify-content:center;align-self:start}
+.land.land[data-v="18"] .acao{grid-area:acao;width:var(--sw);min-height:calc(var(--sw) * var(--img) * (1 - var(--fe)));height:auto;box-sizing:border-box;background:none;box-shadow:none;border-radius:0 0 24px 24px;border-top:2px dashed rgba(240,178,58,.35);padding:calc(var(--sw) * .014) calc(var(--sw) * .17) calc(var(--sw) * .016);justify-content:center;align-self:start}
 .land.land[data-v="18"] .acao .sub{margin:0 0 calc(var(--sw) * .014);font-size:max(.82rem,calc(var(--sw) * .0165));line-height:1.45;color:#e2d9c6;max-width:none;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .land.land[data-v="18"] .cta{margin:0;font-size:max(.9rem,calc(var(--sw) * .018));padding:.85em 2em}
 .land.land[data-v="18"] .prova{margin-top:calc(var(--sw) * .01);font-size:max(.75rem,calc(var(--sw) * .012))}
@@ -447,8 +447,8 @@ html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
 /* V19 = V18 com "AQUI, SÓ SE SERVE" logo por cima da espuma e "GREEN." a meio das cervejas
    (Boletim do dia e Tips de futebol ficam à mesma altura da V18) */
 .land.land.v19 h1{margin-top:calc(var(--sw) * var(--t19a,.052))}
-.land.land.v19 h1 em{margin-top:calc(var(--sw) * var(--t19b,.08))}
-@media (max-width:899px){.land.land.v19{--t19a:.119;--t19b:.071}}
+.land.land.v19 h1 em{margin-top:calc(var(--sw) * var(--t19b,.04))}
+@media (max-width:899px){.land.land.v19{--t19a:.119;--t19b:.031}}
 
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
