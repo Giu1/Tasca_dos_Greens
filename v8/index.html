@@ -486,6 +486,57 @@ html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
 .land.land.v19 .fita19{display:block;position:absolute;z-index:3;left:-9%;width:118%;bottom:-13%;height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.7))}
 .land.land.v19 .foto figcaption{display:none}
 
+
+/* ================= V20 = V19 com boletins GREEN ao lado da foto (fora da imagem), título trabalhado e mais espaço até ao boletim ================= */
+.land.land.v20{--sw:min(46vw,calc(var(--h) * 100));--g20:clamp(56px,6vw,170px);--p20:min(calc(var(--h) * 50),calc((min(2200px,96vw) - var(--sw) - var(--g20)) / 1.82));max-width:min(2200px,96vw)}
+@media (min-width:900px){
+  .land.land.v20{column-gap:var(--g20)}
+  .land.land.v20 .foto{width:var(--p20);margin:0 calc(var(--p20) * .4)}
+}
+/* talões: papel creme, serrilha em cima e em baixo, cabeçalho verde, fita-cola e carimbo GREEN */
+.land.land.v20 .s19{top:auto;width:48%;z-index:2;padding:0 0 9%;border-radius:0;font-size:max(7px,2.35cqw);line-height:1.4;color:#2a2219;
+  background:linear-gradient(180deg,#fbf6ec,#efe6d3);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 26px 40px -18px rgba(0,0,0,.9),0 6px 14px -6px rgba(0,0,0,.6);
+  -webkit-mask:radial-gradient(circle at 50% 0,transparent 3.5px,#000 4px) top/11px 51% repeat-x,radial-gradient(circle at 50% 100%,transparent 3.5px,#000 4px) bottom/11px 51% repeat-x;
+  mask:radial-gradient(circle at 50% 0,transparent 3.5px,#000 4px) top/11px 51% repeat-x,radial-gradient(circle at 50% 100%,transparent 3.5px,#000 4px) bottom/11px 51% repeat-x}
+.land.land.v20 .s19a{left:auto;right:calc(100% - 8%);top:3%;transform:rotate(-5deg)}
+.land.land.v20 .s19b{right:auto;left:calc(100% - 8%);top:17%;transform:rotate(4deg)}
+.land.land.v20 .s19 .s19h{background:linear-gradient(180deg,#1f5a3c,#143d29);color:#f6efe2;border:0;margin:0 0 4%;padding:12% 7% 6%;align-items:center}
+.land.land.v20 .s19 .s19h b{font-size:1.6em;letter-spacing:.06em}
+.land.land.v20 .s19 .s19h span{color:#9dd9b6;font-size:.95em}
+.land.land.v20 .s19 .s19l{margin:0 7%;padding:5% 0}
+.land.land.v20 .s19 .s19l{border-bottom:1px dashed #cdbfa6}
+.land.land.v20 .s19 .s19l b{color:#1f5a3c;font-weight:700}
+.land.land.v20 .s19 .s19o{margin:6% 7% 0;display:flex;justify-content:space-between;font-family:var(--display);font-weight:900;font-size:1.55em;letter-spacing:.03em;text-transform:uppercase}
+.land.land.v20 .s19 .s19st{left:auto;right:5%;bottom:4%;transform:rotate(-10deg);padding:.28em .55em .22em;border-radius:5px;border:3px double #2f9a62;color:#23844f;background:rgba(63,174,116,.12);font-size:1.75em;line-height:1;letter-spacing:.06em;white-space:nowrap;opacity:.95;mix-blend-mode:multiply}
+/* fita-cola no topo de cada talão */
+.land.land.v20 .s19::before{content:"";position:absolute;left:50%;top:-1%;width:38%;height:6%;transform:translateX(-50%) rotate(-3deg);background:rgba(240,220,170,.55);box-shadow:0 1px 3px rgba(0,0,0,.25);z-index:1}
+.land.land.v20 .s19::after{content:"";position:absolute;left:7%;right:7%;bottom:4.5%;height:7%;background:repeating-linear-gradient(90deg,#2a2219 0 2px,transparent 2px 4px,#2a2219 4px 5px,transparent 5px 8px,#2a2219 8px 11px,transparent 11px 13px);opacity:.75;width:40%}
+
+/* título: três linhas desenhadas — "AQUI, SÓ SE" dourado, "SERVE" em relevo creme, "GREEN." gigante verde com sublinhado dourado */
+.land.land.v20 h1{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.2em;width:calc(var(--sw) * .3);font-size:calc(var(--sw) * .042);line-height:.86;color:#f6efe2;text-shadow:none;top:calc(var(--sw) * (var(--tb) + var(--img) * .27))}
+.land.land.v20 h1::before{content:"";position:absolute;inset:-18% -14%;z-index:-1;background:radial-gradient(closest-side,rgba(6,14,10,.78),rgba(6,14,10,.45) 60%,transparent);pointer-events:none}
+.land.land.v20 h1 .w{display:inline-block}
+.land.land.v20 h1 .w:nth-of-type(-n+3){color:#ffd27a;letter-spacing:.07em;text-shadow:0 .05em 0 #7a5212,0 0 .5em rgba(240,178,58,.55)}
+.land.land.v20 h1 .w:nth-of-type(4){flex-basis:100%;font-size:1.95em;letter-spacing:.02em;margin-top:.06em;color:#fbf4e4;
+  text-shadow:0 .02em 0 #d9c08a,0 .04em 0 #b8924a,0 .06em 0 #8c6a2c,0 .08em 0 #5c4418,0 .1em 0 #3a2a0e,0 .2em .25em rgba(0,0,0,.75)}
+.land.land.v20 h1 .w:nth-of-type(5){flex-basis:100%;position:relative;font-size:2.35em;margin-top:.02em;padding-bottom:.14em}
+.land.land.v20 h1 .w:nth-of-type(5)::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:.085em;border-radius:99px;background:linear-gradient(90deg,transparent,#f0b23a 14%,#ffe3a1 50%,#f0b23a 86%,transparent);box-shadow:0 0 .3em rgba(240,178,58,.7)}
+.land.land.v20 h1 em{display:inline-block;margin:0;font-size:1em;letter-spacing:.01em;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) 120% 0/250% 100% no-repeat,linear-gradient(180deg,#f2fff8 0%,#a8ffd0 38%,#56c98d 62%,#2a9a60 100%);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 .018em 0 #145234) drop-shadow(0 .018em 0 #0f4029) drop-shadow(0 .018em 0 #0b2f1e) drop-shadow(0 0 .22em rgba(86,201,141,.75))}
+.a-brilho .land.land.v20 h1 em{animation:aShine 3.4s linear infinite}
+.a-sublinhado .land.land.v20 h1 em::after{display:none}
+
+/* telemóvel: foto em cima, os dois talões lado a lado por baixo da fita, depois o boletim */
+@media (max-width:899px){
+  .land.land.v20{--sw:92vw;max-width:none}
+  .land.land.v20 .foto{margin-bottom:calc(min(280px,66vw) * .2 + 62vw)}
+  .land.land.v20 .s19{width:40vw;font-size:2.3vw}
+  .land.land.v20 .s19a{right:auto;left:calc(50% - 42vw);top:calc(100% + 16%)}
+  .land.land.v20 .s19b{left:auto;right:calc(50% - 42vw);top:calc(100% + 19%)}
+  .land.land.v20 h1{font-size:calc(var(--sw) * .046);width:calc(var(--sw) * .3)}
+}
+
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
 </style>
@@ -560,7 +611,7 @@ var CONFIG = {
   foto: "img/tipster.webp",
   fotoCara: "img/tipster-cara.webp",              // recorte centrado na cara, usado na V17 (PNG original: img/tipster-cara.png)
   legenda: "",                                   // ex.: "O teu tipster" (vazio = sem etiqueta)
-  // Versão por defeito (1–19). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
+  // Versão por defeito (1–20). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
   versao: 1,
   mostrarSeletor: true,                          // false esconde o seletor de versões
   // Animações ligadas por defeito (escolhe no painel ✨). Nomes: entrada, palavras, brilho, flutuar,
@@ -586,15 +637,15 @@ var CONFIG = {
   img.addEventListener("load",function(){fig.setAttribute("data-ok","")});
   if(CONFIG.foto) img.src=CONFIG.foto;
   var NOMES={1:"V1 · texto em cima",2:"V2 · texto em baixo",3:"V3 · texto na foto",4:"V4 · brasão",5:"V5 · caneca + lado a lado",6:"V6 · logótipo + selo",
-    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque",18:"V18 · néon + boletim + caneca",19:"V19 · título entre as cervejas"};
-  var NV=19;
+    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque",18:"V18 · néon + boletim + caneca",19:"V19 · título entre as cervejas",20:"V20 · talões ao lado + título forte"};
+  var NV=20;
   /* moldura interior da foto (para o zoom não sair da borda) */
   (function(){var f=$("#foto"),fi=document.createElement("div");fi.className="fi";f.insertBefore(fi,f.firstChild);fi.appendChild($("#fotoImg"));fi.appendChild(f.querySelector(".ph"))})();
   var land=$("#land"), txt=$("#txt"), VK="tdg-v8-versao", sw=$("#vsw");
-  function setV(v){v=NOMES[v]?String(v):"1";land.setAttribute("data-v",v==="19"?"18":v);land.classList.toggle("v19",v==="19");
-    var want=(v==="17"||v==="18"||v==="19")&&CONFIG.fotoCara?CONFIG.fotoCara:CONFIG.foto;if(want&&img.getAttribute("src")!==want)img.src=want;
+  function setV(v){v=NOMES[v]?String(v):"1";land.setAttribute("data-v",v==="19"||v==="20"?"18":v);land.classList.toggle("v19",v==="19"||v==="20");land.classList.toggle("v20",v==="20");
+    var want=(v==="17"||v==="18"||v==="19"||v==="20")&&CONFIG.fotoCara?CONFIG.fotoCara:CONFIG.foto;if(want&&img.getAttribute("src")!==want)img.src=want;
     var sub=$("#subtitulo"),acao=$(".acao");
-    if(v==="18"||v==="19"){if(sub.parentNode!==acao)acao.insertBefore(sub,acao.firstChild)}else if(sub.parentNode!==txt)txt.appendChild(sub);
+    if(v==="18"||v==="19"||v==="20"){if(sub.parentNode!==acao)acao.insertBefore(sub,acao.firstChild)}else if(sub.parentNode!==txt)txt.appendChild(sub);
     if(v==="3"){fig.insertBefore(txt,$("#fotoLegenda"));txt.classList.add("ov")}
     else if(txt.parentNode!==land){land.insertBefore(txt,fig);txt.classList.remove("ov")}
     $("#vSel").value=v;aplicarFundo(v);
@@ -652,7 +703,7 @@ var CONFIG = {
   setV(qv||sv||CONFIG.versao||1);
   if(CONFIG.mostrarSeletor===false)sw.hidden=true;
   $("#vSel").addEventListener("change",function(){setV(this.value)});
-  function passo(d){var v=+land.getAttribute("data-v")+d;if(v<1)v=NV;if(v>NV)v=1;setV(v)}
+  function passo(d){var v=+$("#vSel").value+d;if(v<1)v=NV;if(v>NV)v=1;setV(v)}
   $("#vPrev").addEventListener("click",function(){passo(-1)});
   $("#vNext").addEventListener("click",function(){passo(1)});
 
