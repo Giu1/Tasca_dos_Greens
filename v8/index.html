@@ -446,9 +446,15 @@ html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
 
 /* V19 = V18 com "AQUI, SÓ SE SERVE" logo por cima da espuma e "GREEN." a meio das cervejas
    (Boletim do dia e Tips de futebol ficam à mesma altura da V18) */
-.land.land.v19 h1{margin-top:calc(var(--sw) * var(--t19a,.052))}
-.land.land.v19 h1 em{margin-top:calc(var(--sw) * var(--t19b,.04))}
-@media (max-width:899px){.land.land.v19{--t19a:.119;--t19b:.031}}
+/* V19: título em 3 linhas no espaço entre as cervejas, a acabar logo acima das taças */
+.land.land.v19 .txt{position:relative}
+.land.land.v19 h1{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--sw) * var(--t19,.155));width:calc(var(--sw) * .3);white-space:normal;font-size:calc(var(--sw) * .075);line-height:.9;margin:0}
+.land.land.v19 h1 em{font-size:1em;margin-top:0}
+/* texto amarelo maior e mais largo (V18 e V19) */
+.land.land[data-v="18"] .txt::before{font-size:max(.72rem,calc(var(--sw) * .02));letter-spacing:.32em;margin-bottom:calc(var(--sw) * .014)}
+.land.land[data-v="18"] .eyebrow{font-size:max(.66rem,calc(var(--sw) * .0165));letter-spacing:.28em}
+@media (max-width:899px){.land.land.v19{--t19:.27}.land.land.v19 h1{width:calc(var(--sw) * .36);font-size:calc(var(--sw) * .085)}
+  .land.land[data-v="18"] .txt::before{font-size:.72rem;letter-spacing:.22em}.land.land[data-v="18"] .eyebrow{font-size:.64rem;letter-spacing:.18em}}
 
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
@@ -543,7 +549,7 @@ var CONFIG = {
   img.addEventListener("load",function(){fig.setAttribute("data-ok","")});
   if(CONFIG.foto) img.src=CONFIG.foto;
   var NOMES={1:"V1 · texto em cima",2:"V2 · texto em baixo",3:"V3 · texto na foto",4:"V4 · brasão",5:"V5 · caneca + lado a lado",6:"V6 · logótipo + selo",
-    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque",18:"V18 · néon + boletim + caneca",19:"V19 · título na espuma, GREEN entre as cervejas"};
+    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque",18:"V18 · néon + boletim + caneca",19:"V19 · título entre as cervejas"};
   var NV=19;
   /* moldura interior da foto (para o zoom não sair da borda) */
   (function(){var f=$("#foto"),fi=document.createElement("div");fi.className="fi";f.insertBefore(fi,f.firstChild);fi.appendChild($("#fotoImg"));fi.appendChild(f.querySelector(".ph"))})();
