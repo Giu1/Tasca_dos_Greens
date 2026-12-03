@@ -28,6 +28,7 @@
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
   --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   --h:calc(100svh / 100);
+  --W:min(100vw,1640px); --cx:max(0px,calc((100vw - 1640px) / 2));   /* ecrãs largos: conteúdo numa caixa centrada de 1640px */
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -41,7 +42,7 @@ a{color:inherit}
 .pg.semluz::before{display:none}
 
 /* menu */
-.nav{position:relative;z-index:5;flex:none;display:flex;align-items:center;gap:clamp(14px,2vw,40px);height:clamp(64px,calc(var(--h) * 9.4),100px);padding:0 max(16px,8.5vw);background:color-mix(in srgb,var(--fundo) 92%,transparent);border-bottom:1px solid rgba(140,255,170,.08)}
+.nav{position:relative;z-index:5;flex:none;display:flex;align-items:center;gap:clamp(14px,2vw,40px);height:clamp(64px,calc(var(--h) * 9.4),100px);padding:0 calc(var(--cx) + max(16px,var(--W) * .085));background:color-mix(in srgb,var(--fundo) 92%,transparent);border-bottom:1px solid rgba(140,255,170,.08)}
 .logo{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:var(--display);font-weight:900;font-size:clamp(1.3rem,calc(var(--h) * 4.4),2.5rem);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
 .logo img{width:1.05em;height:1.05em;filter:drop-shadow(0 0 10px rgba(86,201,141,.45))}
 .links{display:flex;gap:clamp(6px,1.4vw,30px);margin:0 auto}
@@ -57,9 +58,9 @@ a{color:inherit}
 .arte{position:absolute;z-index:0;right:0;top:0;bottom:0;width:min(66vw,calc(100vw - 30vh));
   background:radial-gradient(40% 50% at 70% 60%,color-mix(in srgb,var(--acento2) 20%,transparent),transparent 70%),url("img/estadio.webp") 30% 30% / cover no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
-.arte img{position:absolute;z-index:1;bottom:0;right:max(0px,6vw - 4vh);height:calc(96% * var(--foto));width:auto;max-width:none;filter:drop-shadow(-20px 10px 40px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(150,255,190,.25))}
+.arte img{position:absolute;z-index:1;bottom:0;right:calc(var(--cx) + max(0px,var(--W) * .06 - 4vh));height:calc(96% * var(--foto));width:auto;max-width:none;filter:drop-shadow(-20px 10px 40px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(150,255,190,.25))}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--fundo) 92%,transparent) 0,color-mix(in srgb,var(--fundo) 60%,transparent) 34%,transparent 52%),linear-gradient(0deg,color-mix(in srgb,var(--fundo) 55%,transparent),transparent 18%)}
-.txt{position:relative;z-index:2;margin-left:max(16px,10.5vw);width:min(44vw,calc(var(--h) * 72));color:var(--texto)}
+.txt{position:relative;z-index:2;margin-left:calc(var(--cx) + max(16px,var(--W) * .105));width:min(var(--W) * .44,calc(var(--h) * 72));color:var(--texto)}
 .pill{display:inline-block;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:color-mix(in srgb,var(--ouro) 55%,#fff);font-size:clamp(.72rem,calc(var(--h) * 1.95),1.1rem);padding:.55em 1.3em;border:1.5px solid var(--ouro);border-radius:999px;background:color-mix(in srgb,var(--ouro) 6%,transparent)}
 h1{margin:calc(var(--h) * 1.6) 0 0;font-weight:800;font-size:calc(min(calc(var(--h) * 7.6),4.6vw) * var(--tit));line-height:1.04;letter-spacing:-.025em}
 h1 em{position:relative;display:inline-block;font-style:italic;font-weight:800;padding-right:.08em;color:transparent;background:linear-gradient(90deg,var(--acento),color-mix(in srgb,var(--acento) 50%,var(--acento2)) 55%,var(--acento2));-webkit-background-clip:text;background-clip:text}
@@ -138,7 +139,7 @@ footer a{color:#9fb0a6}
 .tal .ok{position:absolute;right:-6px;bottom:1.4em;transform:rotate(-14deg);border:2.5px solid #56c98d;color:#1f8a4c;background:rgba(244,239,226,.8);font-family:var(--display);font-weight:900;font-size:1.6em;letter-spacing:.06em;padding:0 .5em;border-radius:5px}
 .natural .prova{display:block;margin:0 0 .3em;font-size:clamp(.82rem,calc(var(--h) * 1.9),1.05rem);color:#aebbb3;line-height:1.5;max-width:15em}
 .natural .prova b{color:#fff}
-@media (max-width:760px){.natural h1{font-size:calc(17vw * var(--tit))}.natural .slip{position:static;margin-top:30px}.natural .b2{flex:0 0 auto}}
+@media (max-width:760px){.natural h1{font-size:calc(17vw * var(--tit))}.natural .slip{display:none}.natural .b2{flex:0 0 auto}}
 
 /* ============ painel de edição ============ */
 .edbtn{position:fixed;z-index:60;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;border:1px solid rgba(240,200,110,.6);background:rgba(10,14,11,.9);color:#f3e4bd;font:600 .9rem var(--body);padding:10px 16px;border-radius:999px;cursor:pointer;box-shadow:0 10px 30px -10px #000;backdrop-filter:blur(8px)}
@@ -172,7 +173,11 @@ footer a{color:#9fb0a6}
 .ed .estado{grid-column:1 / -1;font-size:.75rem;color:#8fa596;text-align:center;min-height:1em}
 body.editando [data-e]{outline:1.5px dashed color-mix(in srgb,var(--acento) 70%,transparent);outline-offset:4px;cursor:text}
 body.editando [data-e]:focus{outline-style:solid}
-@media (max-width:760px){.ed{width:100vw}}
+@media (max-width:760px){.ed{width:100vw}
+  .edbtn{padding:0;width:44px;height:44px;justify-content:center;opacity:.85}.edbtn span{display:none}
+  .edbtn::before{content:"✏️";font-size:18px}
+  footer{padding-bottom:70px}}
+@media (max-width:440px){.navbtn{display:none}}
 </style>
 </head>
 <body>
@@ -214,7 +219,7 @@ body.editando [data-e]:focus{outline-style:solid}
 
 <footer>+18 · Joga com responsabilidade · <a href="https://www.jogoresponsavel.pt/" target="_blank" rel="noopener">jogoresponsavel.pt</a></footer>
 
-<button class="edbtn" id="edbtn" type="button" aria-controls="ed" aria-expanded="false">✏️ Editar página</button>
+<button class="edbtn" id="edbtn" type="button" aria-controls="ed" aria-expanded="false" aria-label="Editar página"><span>✏️ Editar página</span></button>
 <aside class="ed" id="ed" aria-label="Editar página">
   <header><h2>✏️ Editar esta página</h2><button type="button" id="edfechar" aria-label="Fechar">×</button></header>
   <div class="corpo">
