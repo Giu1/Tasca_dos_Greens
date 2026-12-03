@@ -611,13 +611,14 @@ html.v23on header{display:none}
 .n23links a{color:#e9f2ec;text-decoration:none;font-weight:500;font-size:clamp(.85rem,calc(var(--h) * 2),1.15rem);padding:.55em 1.1em;border-radius:999px;white-space:nowrap}
 .n23links a:hover{color:#b8f53a}
 .n23links a.on{color:#b8f53a;background:radial-gradient(closest-side,rgba(86,201,141,.35),rgba(86,201,141,.08) 70%,transparent)}
-.n23tg{display:grid;place-items:center;width:clamp(40px,calc(var(--h) * 5.8),58px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.n23tg{flex:none;display:grid;place-items:center;width:clamp(40px,calc(var(--h) * 5.8),58px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);color:#fff}
 .n23tg svg{width:46%;height:46%}
-.n23btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:700;color:#1a1305;font-size:clamp(.88rem,calc(var(--h) * 2.1),1.2rem);padding:.75em 1.6em;border-radius:12px;background:linear-gradient(180deg,#f7dc8a,#e9bf5a);box-shadow:0 6px 20px -8px rgba(240,190,80,.6)}
+.n23btn{flex:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:700;color:#1a1305;font-size:clamp(.88rem,calc(var(--h) * 2.1),1.2rem);padding:.75em 1.6em;border-radius:12px;background:linear-gradient(180deg,#f7dc8a,#e9bf5a);box-shadow:0 6px 20px -8px rgba(240,190,80,.6)}
 /* herói */
 .h23{position:relative;flex:1;min-height:0;display:flex;align-items:center}
-.img23{position:absolute;z-index:0;right:0;top:0;bottom:0;width:min(66vw,calc(100vw - 30vh));background:url("img/v23-tipster.webp") 62% 22% / cover no-repeat;
+.img23{position:absolute;z-index:0;right:0;top:0;bottom:0;width:min(66vw,calc(100vw - 30vh));background:radial-gradient(40% 50% at 70% 60%,rgba(86,201,141,.18),transparent 70%),url("img/v23-estadio.webp") 30% 30% / cover no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.p23{position:absolute;z-index:1;bottom:0;right:max(0px,6vw - 4vh);height:96%;width:auto;max-width:none;filter:drop-shadow(-20px 10px 40px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(150,255,190,.25))}
 .h23::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,10,7,.92) 0,rgba(4,10,7,.6) 34%,transparent 52%),linear-gradient(0deg,rgba(4,10,7,.55),transparent 18%)}
 .t23{position:relative;z-index:2;margin-left:max(16px,10.5vw);width:min(44vw,calc(var(--h) * 72));color:#fff}
 .pill23{display:inline-block;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:#f3dc9b;font-size:clamp(.72rem,calc(var(--h) * 1.95),1.1rem);padding:.55em 1.3em;border:1.5px solid #c9a24c;border-radius:999px;background:rgba(201,162,76,.06)}
@@ -643,7 +644,8 @@ html.v23on header{display:none}
   .land[data-v="23"]::before{display:none}
   .n23{height:64px;gap:10px;padding:0 14px}.n23logo{font-size:1.15rem}.n23tg{width:38px}.n23btn{font-size:.8rem;padding:.65em 1em;border-radius:10px}
   .h23{flex-direction:column;align-items:stretch}
-  .img23{order:-1;position:relative;width:100%;height:46svh;background-position:46% 18%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}
+  .p23{height:100%;right:50%;transform:translateX(50%)}
+  .img23{order:-1;position:relative;width:100%;height:46svh;background-position:60% 40%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}
   .h23::after{display:none}
   .t23{width:auto;margin:-12svh 18px 0;padding-bottom:36px}
   .tit23{font-size:10.4vw}
@@ -689,7 +691,7 @@ footer a{color:var(--chalk-dim)}
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 21h8M9 17h6v4H9z"/></svg><span>Resultados<br>Comprovados</span></li>
           </ul>
         </div>
-        <div class="img23" role="img" aria-label="O tipster da Tasca dos Greens num estádio à noite"></div>
+        <div class="img23"><img class="p23" src="img/v23-tipster-cadeira.webp" alt="O tipster da Tasca dos Greens" width="1412" height="1114"></div>
       </div>
     </div>
     <div class="nome21" aria-hidden="true"><span class="n1">Tasca dos</span><span class="n2">Greens</span></div>
