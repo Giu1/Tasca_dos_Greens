@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<!-- v9 = layout "Apostas com Estratégia" (era a V23 da /v8) com painel de edição (botão ✏️ no canto).
+     As alterações feitas no painel ficam guardadas só no navegador de quem as faz.
+     Para as tornar definitivas para todos: no painel carrega em "Copiar configuração" e cola o texto no bloco CONFIG no fim desta página
+     (ou envia-o ao Claude). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasca dos Greens · Apostas com estratégia</title>
+<meta name="description" content="Análises diárias, apostas de valor e gestão de banca. Entra no grupo grátis no Telegram.">
+<meta name="theme-color" content="#040a07">
+<link rel="icon" href="../img/trevo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/trevo/trevo-32.png">
+<link rel="apple-touch-icon" href="../img/trevo/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Tasca dos Greens · Apostas com estratégia">
+<meta property="og:description" content="Análises diárias, apostas de valor e gestão de banca. Entra no grupo grátis no Telegram.">
+<meta property="og:image" content="https://tascadosgreens.com/v5/img/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --acento:#b8f53a; --acento2:#3fbf6b; --ouro:#e9bf5a; --fundo:#040a07; --texto:#ffffff;
+  --tit:1; --foto:1;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --h:calc(100svh / 100);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fundo);color:var(--texto);font-family:var(--body);overflow-x:hidden}
+a{color:inherit}
+
+.pg{position:relative;width:100%;height:100svh;min-height:560px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 70% at 0% 50%,color-mix(in srgb,var(--acento) 12%,transparent),transparent 60%),var(--fundo)}
+.pg::before{content:"";position:absolute;left:-6vw;top:10%;width:14vw;height:90%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--acento) 60%,transparent) 48%,color-mix(in srgb,var(--acento2) 18%,transparent) 56%,transparent 70%);filter:blur(10px);transform:skewX(-16deg);opacity:.75}
+.pg.semluz::before{display:none}
+
+/* menu */
+.nav{position:relative;z-index:5;flex:none;display:flex;align-items:center;gap:clamp(14px,2vw,40px);height:clamp(64px,calc(var(--h) * 9.4),100px);padding:0 max(16px,8.5vw);background:color-mix(in srgb,var(--fundo) 92%,transparent);border-bottom:1px solid rgba(140,255,170,.08)}
+.logo{flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:var(--display);font-weight:900;font-size:clamp(1.3rem,calc(var(--h) * 4.4),2.5rem);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.logo img{width:1.05em;height:1.05em;filter:drop-shadow(0 0 10px rgba(86,201,141,.45))}
+.links{display:flex;gap:clamp(6px,1.4vw,30px);margin:0 auto}
+.links a{color:#e9f2ec;text-decoration:none;font-weight:500;font-size:clamp(.85rem,calc(var(--h) * 2),1.15rem);padding:.55em 1.1em;border-radius:999px;white-space:nowrap}
+.links a:hover{color:var(--acento)}
+.links a.on{color:var(--acento);background:radial-gradient(closest-side,color-mix(in srgb,var(--acento2) 40%,transparent),color-mix(in srgb,var(--acento2) 8%,transparent) 70%,transparent)}
+.tgi{flex:none;display:grid;place-items:center;width:clamp(40px,calc(var(--h) * 5.8),58px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.tgi svg{width:46%;height:46%}
+.navbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:700;color:#1a1305;font-size:clamp(.88rem,calc(var(--h) * 2.1),1.2rem);padding:.75em 1.6em;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--ouro) 60%,#fff),var(--ouro));box-shadow:0 6px 20px -8px color-mix(in srgb,var(--ouro) 70%,transparent)}
+
+/* herói */
+.hero{position:relative;flex:1;min-height:0;display:flex;align-items:center}
+.arte{position:absolute;z-index:0;right:0;top:0;bottom:0;width:min(66vw,calc(100vw - 30vh));
+  background:radial-gradient(40% 50% at 70% 60%,color-mix(in srgb,var(--acento2) 20%,transparent),transparent 70%),url("img/estadio.webp") 30% 30% / cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.arte img{position:absolute;z-index:1;bottom:0;right:max(0px,6vw - 4vh);height:calc(96% * var(--foto));width:auto;max-width:none;filter:drop-shadow(-20px 10px 40px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(150,255,190,.25))}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--fundo) 92%,transparent) 0,color-mix(in srgb,var(--fundo) 60%,transparent) 34%,transparent 52%),linear-gradient(0deg,color-mix(in srgb,var(--fundo) 55%,transparent),transparent 18%)}
+.txt{position:relative;z-index:2;margin-left:max(16px,10.5vw);width:min(44vw,calc(var(--h) * 72));color:var(--texto)}
+.pill{display:inline-block;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:color-mix(in srgb,var(--ouro) 55%,#fff);font-size:clamp(.72rem,calc(var(--h) * 1.95),1.1rem);padding:.55em 1.3em;border:1.5px solid var(--ouro);border-radius:999px;background:color-mix(in srgb,var(--ouro) 6%,transparent)}
+h1{margin:calc(var(--h) * 1.6) 0 0;font-weight:800;font-size:calc(min(calc(var(--h) * 7.6),4.6vw) * var(--tit));line-height:1.04;letter-spacing:-.025em}
+h1 em{position:relative;display:inline-block;font-style:italic;font-weight:800;padding-right:.08em;color:transparent;background:linear-gradient(90deg,var(--acento),color-mix(in srgb,var(--acento) 50%,var(--acento2)) 55%,var(--acento2));-webkit-background-clip:text;background-clip:text}
+h1.reto em{font-style:normal}
+h1 em svg{position:absolute;left:.1em;width:calc(100% - .05em);bottom:-.2em;height:.22em;overflow:visible}
+h1.semrisco em svg{display:none}
+.sub{margin:calc(var(--h) * 3.8) 0 0;max-width:27em;color:#c9d4cd;font-size:clamp(.95rem,calc(var(--h) * 2.45),1.4rem);line-height:1.5}
+.bts{display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,22px);margin-top:calc(var(--h) * 4.4)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:.6em;white-space:nowrap;text-decoration:none;font-weight:700;font-size:clamp(.95rem,calc(var(--h) * 2.4),1.4rem);height:calc(max(46px,var(--h) * 7));padding:0 1.7em;border-radius:14px;transition:transform .15s}
+.b svg{width:1.15em;height:1.15em;flex:none}
+.b1{color:#08200f;background:linear-gradient(90deg,var(--acento),color-mix(in srgb,var(--acento) 40%,var(--acento2)));box-shadow:0 10px 30px -10px color-mix(in srgb,var(--acento) 70%,transparent)}
+.b2{color:#fff;border:1.5px solid color-mix(in srgb,var(--ouro) 60%,#fff);background:rgba(0,0,0,.2)}
+.b:hover{transform:translateY(-2px)}
+.feat{list-style:none;display:flex;gap:clamp(18px,3.2vw,60px);margin:calc(var(--h) * 7) 0 0;padding:0}
+.feat li{display:flex;align-items:center;gap:.7em;font-weight:500;font-size:clamp(.78rem,calc(var(--h) * 2),1.15rem);line-height:1.3;color:#eef4ef;white-space:pre-line}
+.feat svg{width:2.1em;height:2.1em;color:color-mix(in srgb,var(--acento) 80%,var(--acento2));flex:none}
+.feat[hidden],.b[hidden],.pill[hidden]{display:none}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.txt>*{animation:up .8s cubic-bezier(.2,.7,.2,1) backwards}
+.txt>h1{animation-delay:.1s}.txt>.sub{animation-delay:.2s}.txt>.bts{animation-delay:.3s}.txt>.feat{animation-delay:.4s}
+@media (prefers-reduced-motion:reduce){.txt>*{animation:none}}
+
+footer{border-top:1px solid rgba(255,255,255,.08);padding:18px 16px;font-size:.8rem;color:#9fb0a6;text-align:center}
+footer a{color:#9fb0a6}
+
+@media (max-width:1100px){.links{display:none}.tgi{margin-left:auto}}
+@media (max-width:760px){
+  .pg{height:auto;min-height:100svh}
+  .pg::before{display:none}
+  .nav{height:64px;gap:10px;padding:0 14px}.logo{font-size:1.15rem}.tgi{width:38px}.navbtn{font-size:.8rem;padding:.65em 1em;border-radius:10px}
+  .hero{flex-direction:column;align-items:stretch}
+  .arte{order:-1;position:relative;width:100%;height:46svh;background-position:60% 40%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}
+  .arte img{height:calc(100% * var(--foto));right:50%;transform:translateX(50%)}
+  .hero::after{display:none}
+  .txt{width:auto;margin:-12svh 18px 0;padding-bottom:36px}
+  h1{font-size:calc(10.4vw * var(--tit))}
+  .sub{margin-top:22px;font-size:1rem}
+  .bts{margin-top:22px}.b{height:50px;font-size:1rem;flex:1 1 auto}
+  .feat{margin-top:28px;gap:14px;justify-content:space-between}.feat li{font-size:.78rem;flex-direction:column;align-items:flex-start;gap:.4em}
+}
+
+/* ============ painel de edição ============ */
+.edbtn{position:fixed;z-index:60;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;border:1px solid rgba(240,200,110,.6);background:rgba(10,14,11,.9);color:#f3e4bd;font:600 .9rem var(--body);padding:10px 16px;border-radius:999px;cursor:pointer;box-shadow:0 10px 30px -10px #000;backdrop-filter:blur(8px)}
+.edbtn:hover{border-color:#f3dc9b}
+.ed{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(400px,100vw);background:#0b120e;border-left:1px solid rgba(160,255,190,.14);box-shadow:-30px 0 60px -20px #000;color:#e8efe9;font:14px/1.45 var(--body);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease}
+.ed.on{transform:none}
+.ed header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ed header h2{margin:0;font-size:1rem;flex:1}
+.ed header button{background:none;border:0;color:#c9d4cd;font-size:1.4rem;cursor:pointer;line-height:1}
+.ed .corpo{flex:1;overflow:auto;padding:6px 16px 20px}
+.ed details{border-bottom:1px solid rgba(255,255,255,.07);padding:8px 0}
+.ed summary{cursor:pointer;font-weight:700;color:#f3dc9b;padding:6px 0;list-style:none}
+.ed summary::before{content:"▸ ";color:#8fa596}
+.ed details[open] summary::before{content:"▾ "}
+.ed label{display:block;margin:10px 0 0;font-size:.78rem;color:#9fb0a6;font-weight:600}
+.ed input[type=text],.ed input[type=url],.ed textarea,.ed select{width:100%;margin-top:4px;background:#121c16;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#fff;font:14px var(--body);padding:8px 10px}
+.ed textarea{min-height:58px;resize:vertical}
+.ed input:focus,.ed textarea:focus,.ed select:focus{outline:2px solid color-mix(in srgb,var(--acento) 70%,transparent);border-color:transparent}
+.ed .linha{display:flex;gap:8px}.ed .linha>*{flex:1}
+.ed .cores{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.ed input[type=color]{width:100%;height:36px;margin-top:4px;border:1px solid rgba(255,255,255,.15);border-radius:8px;background:#121c16;padding:2px;cursor:pointer}
+.ed input[type=range]{width:100%;margin-top:6px;accent-color:var(--acento)}
+.ed .chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.86rem;color:#dfe8e2;font-weight:500}
+.ed .chk input{accent-color:var(--acento);width:16px;height:16px}
+.ed .nota{font-size:.78rem;color:#8fa596;margin:8px 0 0}
+.ed .pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ed .pre button,.ed .acoes button{background:#16241b;color:#e8efe9;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:7px 10px;font:600 .8rem var(--body);cursor:pointer;text-align:left}
+.ed .pre button:hover,.ed .acoes button:hover{border-color:var(--acento)}
+.ed .acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.ed .acoes .principal{background:var(--acento);color:#0a1f0f;border-color:transparent;grid-column:1 / -1;text-align:center}
+.ed .estado{grid-column:1 / -1;font-size:.75rem;color:#8fa596;text-align:center;min-height:1em}
+body.editando [data-e]{outline:1.5px dashed color-mix(in srgb,var(--acento) 70%,transparent);outline-offset:4px;cursor:text}
+body.editando [data-e]:focus{outline-style:solid}
+@media (max-width:760px){.ed{width:100vw}}
+</style>
+</head>
+<body>
+
+<section class="pg" id="top">
+  <nav class="nav">
+    <a class="logo" href="#top" aria-label="Tasca dos Greens"><img src="../img/trevo/trevo-96.png" alt="" width="34" height="34"><span data-e="marca"></span></a>
+    <div class="links" id="links"></div>
+    <a class="tgi" data-tg href="#" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4z"/></svg></a>
+    <a class="navbtn" data-tg href="#" target="_blank" rel="noopener"><span data-e="botaoMenu"></span></a>
+  </nav>
+  <div class="hero">
+    <div class="txt">
+      <span class="pill" data-e="pilula"></span>
+      <h1 id="titulo"><span data-e="titulo"></span> <em><span data-e="destaque"></span><svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sw"><stop offset="0" stop-color="var(--acento)" id="sw1"/><stop offset="1" stop-color="var(--acento2)" id="sw2"/></linearGradient></defs><path d="M6 24 C 120 8, 260 4, 394 10" fill="none" stroke="url(#sw)" stroke-width="7" stroke-linecap="round"/></svg></em></h1>
+      <p class="sub" data-e="subtitulo"></p>
+      <div class="bts">
+        <a class="b b1" data-tg href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4z"/></svg><span data-e="botao1"></span></a>
+        <a class="b b2" id="b2" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 16v-3M11 16V9M15 16v-5M19 16V6"/></svg><span data-e="botao2"></span></a>
+      </div>
+      <ul class="feat" id="feat">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V14M9 20V10M14 20V12M19 20V6M3 9l6-5 4 3 7-5M16 2h4v4"/></svg><span data-e="vantagem1"></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-e="vantagem2"></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 21h8M9 17h6v4H9z"/></svg><span data-e="vantagem3"></span></li>
+      </ul>
+    </div>
+    <div class="arte"><img id="foto" alt="O tipster da Tasca dos Greens" width="1412" height="1114"></div>
+  </div>
+</section>
+
+<footer>+18 · Joga com responsabilidade · <a href="https://www.jogoresponsavel.pt/" target="_blank" rel="noopener">jogoresponsavel.pt</a></footer>
+
+<button class="edbtn" id="edbtn" type="button" aria-controls="ed" aria-expanded="false">✏️ Editar página</button>
+<aside class="ed" id="ed" aria-label="Editar página">
+  <header><h2>✏️ Editar esta página</h2><button type="button" id="edfechar" aria-label="Fechar">×</button></header>
+  <div class="corpo">
+    <label class="chk"><input type="checkbox" id="direto"> Escrever diretamente na página (clica nos textos)</label>
+    <p class="nota">Tudo fica guardado automaticamente neste navegador. Para ficar igual para todos os visitantes, carrega em "Copiar configuração" e envia-a ao Claude.</p>
+
+    <details open><summary>Título</summary>
+      <label>Textos prontos (clica para usar)</label>
+      <div class="pre" id="preTitulos"></div>
+      <label for="f-titulo">Título (parte branca)</label><textarea id="f-titulo" data-k="titulo"></textarea>
+      <label for="f-destaque">Palavra em destaque (verde)</label><input type="text" id="f-destaque" data-k="destaque">
+      <label for="f-tamTitulo">Tamanho do título</label><input type="range" id="f-tamTitulo" data-k="tamTitulo" min="70" max="130" step="1">
+      <label class="chk"><input type="checkbox" data-k="italico"> Destaque em itálico</label>
+      <label class="chk"><input type="checkbox" data-k="risco"> Traço por baixo do destaque</label>
+    </details>
+
+    <details open><summary>Textos</summary>
+      <label for="f-pilula">Etiqueta de cima</label><input type="text" id="f-pilula" data-k="pilula">
+      <label class="chk"><input type="checkbox" data-k="mostrarPilula"> Mostrar etiqueta</label>
+      <label for="f-sub">Subtítulo</label><div class="pre" id="preSub"></div><textarea id="f-sub" data-k="subtitulo"></textarea>
+      <div class="linha"><div><label for="f-b1">Botão verde</label><input type="text" id="f-b1" data-k="botao1"></div><div><label for="f-b2">Botão contorno</label><input type="text" id="f-b2" data-k="botao2"></div></div>
+      <label class="chk"><input type="checkbox" data-k="mostrarBotao2"> Mostrar botão de contorno</label>
+      <label for="f-v1">Vantagens (Enter = nova linha)</label>
+      <textarea id="f-v1" data-k="vantagem1" style="min-height:44px"></textarea>
+      <textarea data-k="vantagem2" style="min-height:44px" aria-label="Vantagem 2"></textarea>
+      <textarea data-k="vantagem3" style="min-height:44px" aria-label="Vantagem 3"></textarea>
+      <label class="chk"><input type="checkbox" data-k="mostrarVantagens"> Mostrar vantagens</label>
+    </details>
+
+    <details><summary>Menu e links</summary>
+      <label for="f-marca">Nome no menu</label><input type="text" id="f-marca" data-k="marca">
+      <label for="f-bm">Botão dourado do menu</label><input type="text" id="f-bm" data-k="botaoMenu">
+      <label for="f-tg">Link do Telegram (todos os botões do Telegram)</label><input type="url" id="f-tg" data-k="telegram">
+      <label for="f-b2l">Link do botão de contorno</label><input type="url" id="f-b2l" data-k="botao2Link" placeholder="vazio = não faz nada">
+      <label>Links do menu (texto | link; vazio = não faz nada)</label>
+      <div id="edLinks"></div>
+      <label class="chk"><input type="checkbox" data-k="mostrarLinks"> Mostrar links do menu</label>
+    </details>
+
+    <details><summary>Cores e foto</summary>
+      <div class="pre" id="preCores"></div>
+      <div class="cores">
+        <div><label>Verde-lima</label><input type="color" data-k="acento"></div>
+        <div><label>Verde escuro</label><input type="color" data-k="acento2"></div>
+        <div><label>Dourado</label><input type="color" data-k="ouro"></div>
+        <div><label>Fundo</label><input type="color" data-k="fundo"></div>
+      </div>
+      <label for="f-foto">Tamanho da foto</label><input type="range" id="f-foto" data-k="tamFoto" min="70" max="115" step="1">
+      <label class="chk"><input type="checkbox" data-k="luz"> Raio de luz verde à esquerda</label>
+    </details>
+
+    <details><summary>Colar configuração</summary>
+      <p class="nota">Cola aqui uma configuração copiada (por exemplo, de outro computador) e carrega em Aplicar.</p>
+      <textarea id="importar" placeholder='{"titulo": "..."}'></textarea>
+      <div class="pre"><button type="button" id="aplicarImp">Aplicar</button></div>
+    </details>
+  </div>
+  <div class="acoes">
+    <button type="button" class="principal" id="copiar">📋 Copiar configuração</button>
+    <button type="button" id="repor">↺ Repor original</button>
+    <button type="button" id="desfazer">↶ Desfazer</button>
+    <div class="estado" id="estado" aria-live="polite"></div>
+  </div>
+</aside>
+
+<script>
+/* ===================== CONFIG (edita aqui ou cola a configuração copiada do painel) ===================== */
+var CONFIG = {
+  telegram: "https://t.me/+MjXFiWypkxFiY2Vk",
+  marca: "Tasca dos Greens",
+  botaoMenu: "Entrar no Telegram",
+  links: [["Início", "#top"], ["Resultados", ""], ["Como funciona", "../#ementa"], ["Depoimentos", ""], ["FAQ", "../#faq"]],
+  mostrarLinks: true,
+  pilula: "Tipster profissional",
+  mostrarPilula: true,
+  titulo: "Apostas com Estratégia, Disciplina e",
+  destaque: "Resultados.",
+  italico: true,
+  risco: true,
+  tamTitulo: 100,
+  subtitulo: "Análises diárias, apostas de valor e gestão de banca para quem leva o betting a sério.",
+  botao1: "Entrar no Telegram",
+  botao2: "Ver Resultados",
+  botao2Link: "",
+  mostrarBotao2: true,
+  vantagem1: "Análises\nProfissionais",
+  vantagem2: "Gestão\nde Banca",
+  vantagem3: "Resultados\nComprovados",
+  mostrarVantagens: true,
+  acento: "#b8f53a", acento2: "#3fbf6b", ouro: "#e9bf5a", fundo: "#040a07",
+  tamFoto: 100,
+  luz: true,
+  mostrarEditor: true          // false esconde o botão ✏️ (o editor continua a abrir com ?editar no link)
+};
+/* ======================================================================================================== */
+(function(){
+  function $(s){return document.querySelector(s)}
+  function $$(s){return [].slice.call(document.querySelectorAll(s))}
+  var KEY="tdg-v9-config", BASE=JSON.parse(JSON.stringify(CONFIG)), C, hist=[];
+  function carregar(){var g=null;try{g=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}C=Object.assign({},JSON.parse(JSON.stringify(BASE)),g||{})}
+  function guardar(){try{localStorage.setItem(KEY,JSON.stringify(diff()))}catch(e){}}
+  function diff(){var d={};Object.keys(C).forEach(function(k){if(JSON.stringify(C[k])!==JSON.stringify(BASE[k]))d[k]=C[k]});return d}
+  var PRE_TIT=[["Apostas com Estratégia, Disciplina e","Resultados."],["Aqui, só se serve","green."],["Tips de futebol com cabeça,","todos os dias."],["Análise a sério, apostas com","valor."],["Menos palpites, mais","greens."],["A tua banca agradece a","disciplina."]];
+  var PRE_SUB=["Análises diárias, apostas de valor e gestão de banca para quem leva o betting a sério.","Análise a sério, em português. Entra no grupo e recebe os boletins de graça.","Tips de futebol todos os dias, com odds, stake e explicação. Grátis no Telegram."];
+  var PRE_COR=[["Lima (original)",{acento:"#b8f53a",acento2:"#3fbf6b",ouro:"#e9bf5a",fundo:"#040a07"}],["Verde Tasca",{acento:"#56c98d",acento2:"#2fa86b",ouro:"#f0b23a",fundo:"#0b0805"}],["Esmeralda",{acento:"#7dffb8",acento2:"#1f8f5a",ouro:"#d9b45a",fundo:"#03110b"}],["Dourado",{acento:"#ffd166",acento2:"#e0952a",ouro:"#f0b23a",fundo:"#0b0805"}]];
+  var tgSvg=null;
+  function txt(el,v){el.textContent=v}
+  function aplicar(){
+    var r=document.documentElement.style;
+    r.setProperty("--acento",C.acento);r.setProperty("--acento2",C.acento2);r.setProperty("--ouro",C.ouro);r.setProperty("--fundo",C.fundo);
+    r.setProperty("--tit",(C.tamTitulo||100)/100);r.setProperty("--foto",(C.tamFoto||100)/100);
+    $("#sw1").setAttribute("stop-color",C.acento);$("#sw2").setAttribute("stop-color",C.acento2);
+    $$("[data-e]").forEach(function(el){if(el===document.activeElement)return;txt(el,C[el.getAttribute("data-e")]||"")});
+    $$("[data-tg]").forEach(function(a){a.href=C.telegram});
+    var b2=$("#b2");if(C.botao2Link)b2.href=C.botao2Link;else b2.removeAttribute("href");b2.hidden=!C.mostrarBotao2;
+    $(".pill").hidden=!C.mostrarPilula;$("#feat").hidden=!C.mostrarVantagens;
+    $("#titulo").classList.toggle("reto",!C.italico);$("#titulo").classList.toggle("semrisco",!C.risco);
+    $(".pg").classList.toggle("semluz",!C.luz);
+    var L=$("#links");L.innerHTML="";L.style.display=C.mostrarLinks?"":"none";
+    (C.links||[]).forEach(function(l,i){if(!l[0])return;var a=document.createElement("a");a.textContent=l[0];if(l[1])a.href=l[1];else a.style.cursor="default";if(i===0)a.className="on";L.appendChild(a)});
+    document.title=(C.marca||"Tasca dos Greens")+" · "+(C.titulo+" "+C.destaque).replace(/\s+/g," ").slice(0,60);
+    $("#foto").src="img/tipster-cadeira.webp";
+  }
+  function sincronizarCampos(){
+    $$("#ed [data-k]").forEach(function(f){var k=f.getAttribute("data-k");if(f===document.activeElement)return;if(f.type==="checkbox")f.checked=!!C[k];else f.value=C[k]==null?"":C[k]});
+    var E=$("#edLinks");E.innerHTML="";(C.links||[]).forEach(function(l,i){var d=document.createElement("div");d.className="linha";
+      d.innerHTML='<input type="text" aria-label="Texto do link '+(i+1)+'"><input type="text" aria-label="Endereço do link '+(i+1)+'" placeholder="link">';var a=d.children[0],b=d.children[1];a.value=l[0];b.value=l[1];
+      a.addEventListener("input",function(){mudar(function(){C.links[i][0]=a.value},true)});b.addEventListener("input",function(){mudar(function(){C.links[i][1]=b.value},true)});E.appendChild(d)})}
+  var estadoT;function estado(m){var e=$("#estado");e.textContent=m;clearTimeout(estadoT);estadoT=setTimeout(function(){e.textContent=""},2600)}
+  var ultimoSnap=0;
+  function mudar(fn,semCampos){var agora=Date.now();if(agora-ultimoSnap>900){hist.push(JSON.stringify(C));if(hist.length>60)hist.shift()}ultimoSnap=agora;
+    fn();aplicar();guardar();if(!semCampos)sincronizarCampos();estado("Guardado neste navegador ✓")}
+
+  carregar();aplicar();
+
+  /* painel */
+  var ed=$("#ed"),eb=$("#edbtn");
+  if(CONFIG.mostrarEditor===false&&!/[?&]editar/.test(location.search))eb.hidden=true;
+  function abrir(on){ed.classList.toggle("on",on);eb.setAttribute("aria-expanded",on);eb.hidden=on||(CONFIG.mostrarEditor===false&&!/[?&]editar/.test(location.search));if(on)sincronizarCampos();else{$("#direto").checked=false;modoDireto(false)}}
+  eb.addEventListener("click",function(){abrir(true)});$("#edfechar").addEventListener("click",function(){abrir(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ed.classList.contains("on"))abrir(false)});
+  if(/[?&]editar/.test(location.search))abrir(true);
+
+  $$("#ed [data-k]").forEach(function(f){var k=f.getAttribute("data-k");
+    f.addEventListener(f.type==="checkbox"||f.type==="color"?"input":"input",function(){mudar(function(){
+      if(f.type==="checkbox")C[k]=f.checked;else if(f.type==="range")C[k]=+f.value;else C[k]=f.value},true)})});
+  $$("#ed input[type=checkbox][data-k]").forEach(function(f){f.addEventListener("change",function(){mudar(function(){C[f.getAttribute("data-k")]=f.checked},true)})});
+
+  PRE_TIT.forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[0]+" "+p[1];b.addEventListener("click",function(){mudar(function(){C.titulo=p[0];C.destaque=p[1]})});$("#preTitulos").appendChild(b)});
+  PRE_SUB.forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p.length>48?p.slice(0,46)+"…":p;b.title=p;b.addEventListener("click",function(){mudar(function(){C.subtitulo=p})});$("#preSub").appendChild(b)});
+  PRE_COR.forEach(function(p){var b=document.createElement("button");b.type="button";b.innerHTML='<span style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:'+p[1].acento+'"></span>'+p[0];b.addEventListener("click",function(){mudar(function(){Object.assign(C,p[1])})});$("#preCores").appendChild(b)});
+
+  /* escrever diretamente na página */
+  function modoDireto(on){document.body.classList.toggle("editando",on);$$("[data-e]").forEach(function(el){if(on){el.setAttribute("contenteditable","plaintext-only");if(el.contentEditable!=="plaintext-only")el.setAttribute("contenteditable","true")}else el.removeAttribute("contenteditable")})}
+  $("#direto").addEventListener("change",function(){modoDireto(this.checked)});
+  $$("[data-e]").forEach(function(el){
+    el.addEventListener("input",function(){var k=el.getAttribute("data-e");mudar(function(){C[k]=el.textContent.replace(/\n$/,"")})});
+    el.addEventListener("click",function(e){if(document.body.classList.contains("editando"))e.preventDefault()});
+    el.addEventListener("keydown",function(e){if(e.key==="Enter"&&!/^vantagem/.test(el.getAttribute("data-e"))){e.preventDefault();el.blur()}})});
+  document.addEventListener("click",function(e){if(document.body.classList.contains("editando")&&e.target.closest("a")&&e.target.closest("a").querySelector("[data-e]"))e.preventDefault()},true);
+
+  $("#copiar").addEventListener("click",function(){var t=JSON.stringify(diff(),null,2);
+    function ok(){estado(Object.keys(diff()).length?"Configuração copiada ✓ (só o que mudaste)":"Ainda não mudaste nada")}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){$("#importar").value=t;$("#importar").closest("details").open=true;estado("Copia o texto da caixa \"Colar configuração\"")});
+    else{$("#importar").value=t;$("#importar").closest("details").open=true;estado("Copia o texto da caixa \"Colar configuração\"")}});
+  $("#repor").addEventListener("click",function(){if(!confirm("Repor todos os textos e cores originais?"))return;mudar(function(){C=JSON.parse(JSON.stringify(BASE))});estado("Reposto ✓")});
+  $("#desfazer").addEventListener("click",function(){if(!hist.length){estado("Nada para desfazer");return}C=JSON.parse(hist.pop());ultimoSnap=0;aplicar();guardar();sincronizarCampos();estado("Desfeito ✓")});
+  $("#aplicarImp").addEventListener("click",function(){var t=$("#importar").value.trim();if(!t)return;try{var o=JSON.parse(t);mudar(function(){Object.assign(C,o)});estado("Configuração aplicada ✓")}catch(e){estado("Esse texto não é uma configuração válida")}});
+})();
+</script>
+</body>
+</html>
