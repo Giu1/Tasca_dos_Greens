@@ -300,11 +300,11 @@ var CONFIG = {
   pilula: "Tipster profissional",
   mostrarPilula: true,
   titulo: "Aqui, só se serve",
-  destaque: "green.",
+  destaque: "green",
   italico: true,
   risco: true,
   tamTitulo: 100,
-  subtitulo: "Apostas analisadas, publicadas a horas e com o resultado marcado no fim. Senta-te no canal grátis ou passa para a mesa VIP.",
+  subtitulo: "Apostas analisadas, publicadas a horas e com o resultado marcado no fim. Junta-te ao grupo 100% grátis com mais green no Telegram em Portugal.",
   botao1: "Entrar no grupo",
   botao2: "Como funciona",
   botao2Link: "../#ementa",
@@ -327,8 +327,8 @@ var CONFIG = {
   function carregar(){var g=null;try{g=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}C=Object.assign({},JSON.parse(JSON.stringify(BASE)),g||{})}
   function guardar(){try{localStorage.setItem(KEY,JSON.stringify(diff()))}catch(e){}}
   function diff(){var d={};Object.keys(C).forEach(function(k){if(JSON.stringify(C[k])!==JSON.stringify(BASE[k]))d[k]=C[k]});return d}
-  var PRE_TIT=[["Aqui, só se serve","green."],["Apostas com Estratégia, Disciplina e","Resultados."],["Tips de futebol com cabeça,","todos os dias."],["Análise a sério, apostas com","valor."],["Menos palpites, mais","greens."],["A tua banca agradece a","disciplina."]];
-  var PRE_SUB=["Apostas analisadas, publicadas a horas e com o resultado marcado no fim. Senta-te no canal grátis ou passa para a mesa VIP.","Mando o jogo, a odd e quanto meter da banca, com a explicação. Se não houver valor, não há tip.","Análises diárias, apostas de valor e gestão de banca para quem leva o betting a sério.","Análise a sério, em português. Entra no grupo e recebe os boletins de graça.","Tips de futebol todos os dias, com odds, stake e explicação. Grátis no Telegram."];
+  var PRE_TIT=[["Aqui, só se serve","green"],["Aqui, só se serve","green."],["Apostas com Estratégia, Disciplina e","Resultados."],["Tips de futebol com cabeça,","todos os dias."],["Análise a sério, apostas com","valor."],["Menos palpites, mais","greens."],["A tua banca agradece a","disciplina."]];
+  var PRE_SUB=["Apostas analisadas, publicadas a horas e com o resultado marcado no fim. Junta-te ao grupo 100% grátis com mais green no Telegram em Portugal.","Apostas analisadas, publicadas a horas e com o resultado marcado no fim. Senta-te no canal grátis ou passa para a mesa VIP.","Mando o jogo, a odd e quanto meter da banca, com a explicação. Se não houver valor, não há tip.","Análises diárias, apostas de valor e gestão de banca para quem leva o betting a sério.","Análise a sério, em português. Entra no grupo e recebe os boletins de graça.","Tips de futebol todos os dias, com odds, stake e explicação. Grátis no Telegram."];
   var PRE_COR=[["Lima (original)",{acento:"#b8f53a",acento2:"#3fbf6b",ouro:"#e9bf5a",fundo:"#040a07"}],["Verde Tasca",{acento:"#56c98d",acento2:"#2fa86b",ouro:"#f0b23a",fundo:"#0b0805"}],["Esmeralda",{acento:"#7dffb8",acento2:"#1f8f5a",ouro:"#d9b45a",fundo:"#03110b"}],["Dourado",{acento:"#ffd166",acento2:"#e0952a",ouro:"#f0b23a",fundo:"#0b0805"}]];
   var tgSvg=null;
   function txt(el,v){el.textContent=v}
