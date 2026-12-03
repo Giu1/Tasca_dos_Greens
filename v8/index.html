@@ -594,6 +594,66 @@ html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
   .land[data-v="21"] .acao{bottom:calc(var(--h) * 2.5)}
 }
 
+
+/* ================= V23 · maquete "Apostas com Estratégia": menu próprio, texto à esquerda, tipster no estádio à direita ================= */
+.v23{display:none}
+html.v23on header{display:none}
+.land[data-v="23"]{--h:calc(100svh / 100);position:relative;max-width:none;width:100%;height:100svh;min-height:560px;padding:0;margin:0;display:block;overflow:hidden;text-align:left;isolation:isolate;
+  background:radial-gradient(60% 70% at 0% 50%,rgba(90,220,90,.12),transparent 60%),linear-gradient(180deg,#06120c,#040a07)}
+.land[data-v="23"]>*:not(.v23){display:none!important}
+.land[data-v="23"] .v23{display:flex;flex-direction:column;height:100%;font-family:var(--body)}
+.land[data-v="23"]::before{content:"";position:absolute;left:-6vw;top:10%;width:14vw;height:90%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(140,255,90,.55) 48%,rgba(60,200,90,.15) 56%,transparent 70%);filter:blur(10px);transform:skewX(-16deg);opacity:.75}
+/* menu */
+.n23{position:relative;z-index:5;flex:none;display:flex;align-items:center;gap:clamp(14px,2vw,40px);height:clamp(64px,calc(var(--h) * 9.4),100px);padding:0 max(16px,8.5vw);background:rgba(4,10,7,.92);border-bottom:1px solid rgba(140,255,170,.08)}
+.n23logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:var(--display);font-weight:900;font-size:clamp(1.3rem,calc(var(--h) * 4.4),2.5rem);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.n23logo img{width:1.05em;height:1.05em;filter:drop-shadow(0 0 10px rgba(86,201,141,.45))}
+.n23links{display:flex;gap:clamp(6px,1.4vw,30px);margin:0 auto}
+.n23links a{color:#e9f2ec;text-decoration:none;font-weight:500;font-size:clamp(.85rem,calc(var(--h) * 2),1.15rem);padding:.55em 1.1em;border-radius:999px;white-space:nowrap}
+.n23links a:hover{color:#b8f53a}
+.n23links a.on{color:#b8f53a;background:radial-gradient(closest-side,rgba(86,201,141,.35),rgba(86,201,141,.08) 70%,transparent)}
+.n23tg{flex:none;display:grid;place-items:center;width:clamp(40px,calc(var(--h) * 5.8),58px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.n23tg svg{width:46%;height:46%}
+.n23btn{flex:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;font-weight:700;color:#1a1305;font-size:clamp(.88rem,calc(var(--h) * 2.1),1.2rem);padding:.75em 1.6em;border-radius:12px;background:linear-gradient(180deg,#f7dc8a,#e9bf5a);box-shadow:0 6px 20px -8px rgba(240,190,80,.6)}
+/* herói */
+.h23{position:relative;flex:1;min-height:0;display:flex;align-items:center}
+.img23{position:absolute;z-index:0;right:0;top:0;bottom:0;width:min(66vw,calc(100vw - 30vh));background:radial-gradient(40% 50% at 70% 60%,rgba(86,201,141,.18),transparent 70%),url("img/v23-estadio.webp") 30% 30% / cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.p23{position:absolute;z-index:1;bottom:0;right:max(0px,6vw - 4vh);height:96%;width:auto;max-width:none;filter:drop-shadow(-20px 10px 40px rgba(0,0,0,.6)) drop-shadow(0 0 1px rgba(150,255,190,.25))}
+.h23::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,10,7,.92) 0,rgba(4,10,7,.6) 34%,transparent 52%),linear-gradient(0deg,rgba(4,10,7,.55),transparent 18%)}
+.t23{position:relative;z-index:2;margin-left:max(16px,10.5vw);width:min(44vw,calc(var(--h) * 72));color:#fff}
+.pill23{display:inline-block;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:#f3dc9b;font-size:clamp(.72rem,calc(var(--h) * 1.95),1.1rem);padding:.55em 1.3em;border:1.5px solid #c9a24c;border-radius:999px;background:rgba(201,162,76,.06)}
+.tit23{margin:calc(var(--h) * 1.6) 0 0;font-family:var(--body);font-weight:800;font-size:min(calc(var(--h) * 7.6),4.6vw);line-height:1.04;letter-spacing:-.025em;color:#fff;text-transform:none}
+.tit23 em{position:relative;display:inline-block;font-style:italic;font-weight:800;padding-right:.08em;color:transparent;background:linear-gradient(90deg,#b8f53a,#7fdc5a 55%,#3fbf6b);-webkit-background-clip:text;background-clip:text}
+.tit23 em svg{position:absolute;left:.1em;right:-.05em;width:calc(100% - .05em);bottom:-.2em;height:.22em;overflow:visible}
+.sub23{margin:calc(var(--h) * 3.8) 0 0;max-width:27em;color:#c9d4cd;font-size:clamp(.95rem,calc(var(--h) * 2.45),1.4rem);line-height:1.5}
+.bt23{display:flex;flex-wrap:wrap;gap:clamp(10px,1.2vw,22px);margin-top:calc(var(--h) * 4.4)}
+.b23{display:inline-flex;align-items:center;justify-content:center;gap:.6em;white-space:nowrap;text-decoration:none;font-weight:700;font-size:clamp(.95rem,calc(var(--h) * 2.4),1.4rem);height:calc(max(46px,var(--h) * 7));padding:0 1.7em;border-radius:14px}
+.b23 svg{width:1.15em;height:1.15em;flex:none}
+.b23g{color:#08200f;background:linear-gradient(90deg,#c8f53a,#6fdc5a);box-shadow:0 10px 30px -10px rgba(150,240,80,.65)}
+.b23o{color:#fff;border:1.5px solid rgba(240,220,170,.7);background:rgba(0,0,0,.2)}
+.b23:hover{transform:translateY(-2px)}
+.f23{list-style:none;display:flex;gap:clamp(18px,3.2vw,60px);margin:calc(var(--h) * 7) 0 0;padding:0}
+.f23 li{display:flex;align-items:center;gap:.7em;font-weight:500;font-size:clamp(.78rem,calc(var(--h) * 2),1.15rem);line-height:1.3;color:#eef4ef}
+.f23 svg{width:2.1em;height:2.1em;color:#a6ee3a;flex:none}
+@media (min-width:601px){html.v23on .vsw{top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:auto;right:calc(16px + env(safe-area-inset-right,0px))}html.v23on .apanel{top:auto;bottom:80px;left:auto;right:16px}}
+.a-entrada .land[data-v="23"] .t23>*{animation:aUp .8s cubic-bezier(.2,.7,.2,1) backwards}
+.a-entrada .land[data-v="23"] .tit23{animation-delay:.1s}.a-entrada .land[data-v="23"] .sub23{animation-delay:.2s}.a-entrada .land[data-v="23"] .bt23{animation-delay:.3s}.a-entrada .land[data-v="23"] .f23{animation-delay:.4s}
+@media (max-width:1100px){.n23links{display:none}.n23tg{margin-left:auto}}
+@media (max-width:760px){
+  .land[data-v="23"]{height:auto;min-height:100svh}
+  .land[data-v="23"]::before{display:none}
+  .n23{height:64px;gap:10px;padding:0 14px}.n23logo{font-size:1.15rem}.n23tg{width:38px}.n23btn{font-size:.8rem;padding:.65em 1em;border-radius:10px}
+  .h23{flex-direction:column;align-items:stretch}
+  .p23{height:100%;right:50%;transform:translateX(50%)}
+  .img23{order:-1;position:relative;width:100%;height:46svh;background-position:60% 40%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}
+  .h23::after{display:none}
+  .t23{width:auto;margin:-12svh 18px 0;padding-bottom:36px}
+  .tit23{font-size:10.4vw}
+  .sub23{margin-top:22px;font-size:1rem}
+  .bt23{margin-top:22px}.b23{height:50px;font-size:1rem;flex:1 1 auto}
+  .f23{margin-top:28px;gap:14px;justify-content:space-between}.f23 li{font-size:.78rem;flex-direction:column;align-items:flex-start;gap:.4em}
+}
+
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
 </style>
@@ -612,6 +672,28 @@ footer a{color:var(--chalk-dim)}
   <div class="trevos" id="trevos" aria-hidden="true"></div>
   <section class="wrap land" id="land" data-v="1">
     <canvas class="est21" id="est21" aria-hidden="true"></canvas>
+    <div class="v23" id="v23">
+      <nav class="n23">
+        <a class="n23logo" href="#top" aria-label="Tasca dos Greens"><img src="../img/trevo/trevo-96.png" alt="" width="34" height="34"><span>Tasca dos Greens</span></a>
+        <div class="n23links"><a class="on" href="#top">Início</a><a data-l23="resultados" href="#">Resultados</a><a data-l23="comoFunciona" href="#">Como funciona</a><a data-l23="depoimentos" href="#">Depoimentos</a><a data-l23="faq" href="#">FAQ</a></div>
+        <a class="n23tg" data-tg23 href="#" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4z"/></svg></a>
+        <a class="n23btn" data-tg23 href="#" target="_blank" rel="noopener">Entrar no Telegram</a>
+      </nav>
+      <div class="h23">
+        <div class="t23">
+          <span class="pill23">Tipster profissional</span>
+          <h2 class="tit23">Apostas com Estratégia, Disciplina e <em>Resultados.<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M6 24 C 120 8, 260 4, 394 10" fill="none" stroke="url(#sw23)" stroke-width="7" stroke-linecap="round"/><defs><linearGradient id="sw23"><stop offset="0" stop-color="#b8f53a"/><stop offset="1" stop-color="#3fbf6b"/></linearGradient></defs></svg></em></h2>
+          <p class="sub23">Análises diárias, apostas de valor e gestão de banca para quem leva o betting a sério.</p>
+          <div class="bt23"><a class="b23 b23g" data-tg23 href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4z"/></svg>Entrar no Telegram</a><a class="b23 b23o" data-l23="resultados" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 16v-3M11 16V9M15 16v-5M19 16V6"/></svg>Ver Resultados</a></div>
+          <ul class="f23">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M9 20V10M14 20V12M19 20V6M3 9l6-5 4 3 7-5M16 2h4v4"/></svg><span>Análises<br>Profissionais</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Gestão<br>de Banca</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 21h8M9 17h6v4H9z"/></svg><span>Resultados<br>Comprovados</span></li>
+          </ul>
+        </div>
+        <div class="img23"><img class="p23" src="img/v23-tipster-cadeira.webp" alt="O tipster da Tasca dos Greens" width="1412" height="1114"></div>
+      </div>
+    </div>
     <div class="nome21" aria-hidden="true"><span class="n1">Tasca dos</span><span class="n2">Greens</span></div>
     <img class="mk mk-brasao" src="img/logo-brasao.webp" alt="Tasca dos Greens" width="400" height="400" loading="lazy">
     <img class="mk mk-caneca" src="img/logo-caneca.webp" alt="Tasca dos Greens" width="380" height="380" loading="lazy">
@@ -670,7 +752,7 @@ var CONFIG = {
   foto: "img/tipster.webp",
   fotoCara: "img/tipster-cara.webp",              // recorte centrado na cara, usado na V17 (PNG original: img/tipster-cara.png)
   legenda: "",                                   // ex.: "O teu tipster" (vazio = sem etiqueta)
-  // Versão por defeito (1–22). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
+  // Versão por defeito (1–23). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
   versao: 1,
   mostrarSeletor: true,                          // false esconde o seletor de versões
   // Animações ligadas por defeito (escolhe no painel ✨). Nomes: entrada, palavras, brilho, flutuar,
@@ -678,7 +760,9 @@ var CONFIG = {
   // reflexo, balancar, grao, faixa, estrelas. ?anim=entrada,brilho no link força uma combinação.
   animacoes: ["entrada", "palavras", "brilho", "pulsar"],
   // Fundo por versão: "" normal, "h" campo horizontal, "v" campo vertical. Ex.: { 18: "h" }. Também ?fundo=h no link.
-  fundos: {}
+  fundos: {},
+  // Links do menu da V23 (vazio = não faz nada). Ex.: "../#faq" vai para as perguntas frequentes do site principal.
+  linksV23: { resultados: "", comoFunciona: "../#ementa", depoimentos: "", faq: "../#faq" }
 };
 /* =============================================================== */
 (function(){
@@ -686,6 +770,8 @@ var CONFIG = {
   function $$(s){return [].slice.call(document.querySelectorAll(s))}
   var tgIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4z"/></svg>';
   $$("[data-tg]").forEach(function(a){a.href=CONFIG.telegram;a.insertAdjacentHTML("afterbegin",tgIcon)});
+  $$("[data-tg23]").forEach(function(a){a.href=CONFIG.telegram});
+  $$("[data-l23]").forEach(function(a){var u=(CONFIG.linksV23||{})[a.getAttribute("data-l23")];if(u)a.href=u;else{a.removeAttribute("href");a.style.cursor="default"}});
   $("#eyebrow").textContent=CONFIG.eyebrow;
   $("#titulo").innerHTML=CONFIG.titulo;
   $("#subtitulo").textContent=CONFIG.subtitulo;
@@ -696,12 +782,12 @@ var CONFIG = {
   img.addEventListener("load",function(){fig.setAttribute("data-ok","")});
   if(CONFIG.foto) img.src=CONFIG.foto;
   var NOMES={1:"V1 · texto em cima",2:"V2 · texto em baixo",3:"V3 · texto na foto",4:"V4 · brasão",5:"V5 · caneca + lado a lado",6:"V6 · logótipo + selo",
-    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque",18:"V18 · néon + boletim + caneca",19:"V19 · título entre as cervejas",20:"V20 · talões ao lado + título forte",21:"V21 · estádio dourado",22:"V22 · estádio com relvado a sério"};
-  var NV=22;
+    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque",18:"V18 · néon + boletim + caneca",19:"V19 · título entre as cervejas",20:"V20 · talões ao lado + título forte",21:"V21 · estádio dourado",22:"V22 · estádio com relvado a sério",23:"V23 · maquete: estratégia e resultados"};
+  var NV=23;
   /* moldura interior da foto (para o zoom não sair da borda) */
   (function(){var f=$("#foto"),fi=document.createElement("div");fi.className="fi";f.insertBefore(fi,f.firstChild);fi.appendChild($("#fotoImg"));fi.appendChild(f.querySelector(".ph"))})();
   var land=$("#land"), txt=$("#txt"), VK="tdg-v8-versao", sw=$("#vsw");
-  function setV(v){v=NOMES[v]?String(v):"1";land.setAttribute("data-v",v==="19"||v==="20"?"18":v==="22"?"21":v);land.classList.toggle("v22",v==="22");land.classList.toggle("v19",v==="19"||v==="20");land.classList.toggle("v20",v==="20");
+  function setV(v){v=NOMES[v]?String(v):"1";land.setAttribute("data-v",v==="19"||v==="20"?"18":v==="22"?"21":v);land.classList.toggle("v22",v==="22");document.documentElement.classList.toggle("v23on",v==="23");land.classList.toggle("v19",v==="19"||v==="20");land.classList.toggle("v20",v==="20");
     var want=(v==="17"||v==="18"||v==="19"||v==="20")&&CONFIG.fotoCara?CONFIG.fotoCara:CONFIG.foto;if(want&&img.getAttribute("src")!==want)img.src=want;
     var sub=$("#subtitulo"),acao=$(".acao");
     if(v==="18"||v==="19"||v==="20"){if(sub.parentNode!==acao)acao.insertBefore(sub,acao.firstChild)}else if(sub.parentNode!==txt)txt.appendChild(sub);
