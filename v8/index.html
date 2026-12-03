@@ -321,15 +321,51 @@ main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
 .land[data-v="10"] .foto .fi{background:linear-gradient(180deg,#2a4a37,#12241a)}
 
 /* V17 cara em destaque: recorte sem moldura, centrado na cara, com aro dourado atrás */
-.land[data-v="17"] .foto{order:0;margin:0 0 8px;width:min(440px,88vw);aspect-ratio:1;padding:0;background:none;box-shadow:none;border-radius:50%}
-.land[data-v="17"] .foto .fi{overflow:visible;border-radius:50%;background:none}
-.land[data-v="17"] .foto .fi::before{content:"";position:absolute;inset:7% 7% 3%;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(240,178,58,.45),rgba(47,168,107,.35) 45%,rgba(11,8,5,0) 70%);box-shadow:0 0 0 3px rgba(240,178,58,.75),0 0 0 12px rgba(240,178,58,.08),0 0 80px rgba(86,201,141,.35)}
-.land[data-v="17"] .foto[data-ok] .fi>img{object-fit:contain;object-position:50% 100%;border-radius:0;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
-.land[data-v="17"] .foto .ph{border-radius:50%;font-size:0}
-.land[data-v="17"] .foto figcaption{bottom:2%}
+.land:is([data-v="17"],[data-v="18"]) .foto{order:0;margin:0 0 8px;width:min(440px,88vw);aspect-ratio:1;padding:0;background:none;box-shadow:none;border-radius:50%}
+.land:is([data-v="17"],[data-v="18"]) .foto .fi{overflow:visible;border-radius:50%;background:none}
+.land:is([data-v="17"],[data-v="18"]) .foto .fi::before{content:"";position:absolute;inset:7% 7% 3%;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(240,178,58,.45),rgba(47,168,107,.35) 45%,rgba(11,8,5,0) 70%);box-shadow:0 0 0 3px rgba(240,178,58,.75),0 0 0 12px rgba(240,178,58,.08),0 0 80px rgba(86,201,141,.35)}
+.land:is([data-v="17"],[data-v="18"]) .foto[data-ok] .fi>img{object-fit:contain;object-position:50% 100%;border-radius:0;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);mask-image:linear-gradient(to bottom,#000 80%,transparent 99%)}
+.land:is([data-v="17"],[data-v="18"]) .foto .ph{border-radius:50%;font-size:0}
+.land:is([data-v="17"],[data-v="18"]) .foto figcaption{bottom:2%}
 .land[data-v="17"] .txt{order:1}
 .land[data-v="17"] .acao{order:2}
-.land[data-v="17"] h1{font-size:clamp(3rem,9vw,6.4rem)}
+/* V17 fluida: cresce com o ecrã (ultrawide incluído) */
+.land[data-v="17"]{max-width:min(1900px,96vw);padding-block:clamp(40px,5vh,90px)}
+.land[data-v="17"] .foto{width:clamp(280px,min(46vh,34vw),820px)}
+.land[data-v="17"] h1{font-size:clamp(3rem,min(9vw,11vh),11rem)}
+.land[data-v="17"] .eyebrow{font-size:clamp(.78rem,.55vw,1.1rem)}
+.land[data-v="17"] .sub{font-size:clamp(1.05rem,min(1.25vw,2.2vh),1.9rem)}
+.land[data-v="17"] .cta{font-size:clamp(1.05rem,min(1.1vw,2vh),1.7rem);margin-top:clamp(28px,4vh,60px)}
+.land[data-v="17"] .prova{font-size:clamp(.9rem,.7vw,1.25rem)}
+/* GREEN numa linha própria (V17 e V18) */
+.land:is([data-v="17"],[data-v="18"]) h1 .w:has(em){display:block}
+.land:is([data-v="17"],[data-v="18"]) h1 em{display:inline-block}
+
+/* V18 mistura: cara recortada + boletim escuro com título néon, GREEN em baixo e caneca no topo do talão */
+.land[data-v="18"]{max-width:min(1900px,96vw);padding-block:clamp(36px,5vh,90px)}
+.land[data-v="18"] .foto{width:clamp(280px,min(52vh,36vw),860px)}
+.land[data-v="18"] .mk-caneca,.land[data-v="18"] .txt,.land[data-v="18"] .acao{width:min(100%,clamp(340px,40vw,880px));background:#0d1a14;position:relative}
+.land[data-v="18"] .mk-caneca{display:block;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:22px 22px 0 0;padding:clamp(16px,2vh,28px) 0 0;max-height:none;box-sizing:border-box;width:min(100%,clamp(340px,40vw,880px));filter:none}
+.land[data-v="18"] .mk-caneca{object-fit:contain;height:clamp(120px,18vh,260px)}
+.land[data-v="18"] .txt{padding:6px clamp(18px,3vw,56px) clamp(20px,3vh,40px)}
+.land[data-v="18"] .txt::before{content:"BOLETIM DO DIA · Nº 001";display:block;font:700 clamp(.68rem,.6vw,1rem) var(--mono);letter-spacing:.18em;color:#ffcf6b;text-shadow:0 0 10px rgba(240,178,58,.7);border-block:1px solid rgba(157,255,201,.18);padding:10px 0;margin-bottom:clamp(12px,2vh,24px)}
+.land[data-v="18"] .eyebrow{color:#ffcf6b;text-shadow:0 0 10px rgba(240,178,58,.8);font-size:clamp(.74rem,.6vw,1.05rem)}
+.land[data-v="18"] h1{font-size:clamp(2.8rem,min(6.2vw,10vh),9.5rem);color:#effff6;text-shadow:0 0 6px rgba(86,201,141,.9),0 0 22px rgba(86,201,141,.7),0 0 60px rgba(86,201,141,.45)}
+.land[data-v="18"] h1 em{color:#9dffc9}
+.land[data-v="18"] .sub{color:#c9d8cf;font-size:clamp(1rem,min(1.1vw,2vh),1.7rem)}
+.land[data-v="18"] .acao{border-radius:0 0 22px 22px;border-top:2px dashed rgba(157,255,201,.3);padding:clamp(20px,3vh,40px) 20px clamp(22px,3vh,40px);box-shadow:0 40px 80px -30px #000}
+.land[data-v="18"] .acao::before,.land[data-v="18"] .acao::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--board)}
+.land[data-v="18"] .acao::before{left:-14px}.land[data-v="18"] .acao::after{right:-14px}
+.land[data-v="18"] .cta{margin-top:0;font-size:clamp(1.05rem,min(1.1vw,2vh),1.7rem);box-shadow:0 0 0 2px #9dffc9,0 0 24px rgba(86,201,141,.8),0 0 60px rgba(86,201,141,.4)}
+.land[data-v="18"] .prova{font-size:clamp(.9rem,.7vw,1.2rem)}
+@media (min-width:900px){
+  .land[data-v="18"]{display:grid;grid-template-columns:auto auto;grid-template-areas:"foto mk" "foto txt" "foto acao";justify-content:center;column-gap:clamp(40px,5vw,120px);align-content:center}
+  .land[data-v="18"] .foto{grid-area:foto;margin:0;align-self:center}
+  .land[data-v="18"] .mk-caneca{grid-area:mk;align-self:end}
+  .land[data-v="18"] .txt{grid-area:txt}
+  .land[data-v="18"] .acao{grid-area:acao;align-self:start}
+}
+@media (max-width:899px){.land[data-v="18"] .foto{order:-1;margin:0 0 20px;width:min(360px,82vw)}.land[data-v="18"] .mk-caneca{height:110px}}
 
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
@@ -396,7 +432,7 @@ var CONFIG = {
   foto: "img/tipster.webp",
   fotoCara: "img/tipster-cara.webp",              // recorte centrado na cara, usado na V17 (PNG original: img/tipster-cara.png)
   legenda: "",                                   // ex.: "O teu tipster" (vazio = sem etiqueta)
-  // Versão por defeito (1–17). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
+  // Versão por defeito (1–18). Muda no seletor do canto; ?v=3 no link abre direto essa versão.
   versao: 1,
   mostrarSeletor: true,                          // false esconde o seletor de versões
   // Animações ligadas por defeito (escolhe no painel ✨). Nomes: entrada, palavras, brilho, flutuar,
@@ -420,13 +456,13 @@ var CONFIG = {
   img.addEventListener("load",function(){fig.setAttribute("data-ok","")});
   if(CONFIG.foto) img.src=CONFIG.foto;
   var NOMES={1:"V1 · texto em cima",2:"V2 · texto em baixo",3:"V3 · texto na foto",4:"V4 · brasão",5:"V5 · caneca + lado a lado",6:"V6 · logótipo + selo",
-    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque"};
-  var NV=17;
+    7:"V7 · cartaz (foto de fundo)",8:"V8 · quadro de ardósia",9:"V9 · perfil redondo",10:"V10 · polaroid",11:"V11 · boletim",12:"V12 · GREEN gigante",13:"V13 · néon",14:"V14 · versão clara",15:"V15 · foto larga + brasão",16:"V16 · corte diagonal",17:"V17 · cara em destaque",18:"V18 · néon + boletim + caneca"};
+  var NV=18;
   /* moldura interior da foto (para o zoom não sair da borda) */
   (function(){var f=$("#foto"),fi=document.createElement("div");fi.className="fi";f.insertBefore(fi,f.firstChild);fi.appendChild($("#fotoImg"));fi.appendChild(f.querySelector(".ph"))})();
   var land=$("#land"), txt=$("#txt"), VK="tdg-v8-versao", sw=$("#vsw");
   function setV(v){v=NOMES[v]?String(v):"1";land.setAttribute("data-v",v);
-    var want=v==="17"&&CONFIG.fotoCara?CONFIG.fotoCara:CONFIG.foto;if(want&&img.getAttribute("src")!==want)img.src=want;
+    var want=(v==="17"||v==="18")&&CONFIG.fotoCara?CONFIG.fotoCara:CONFIG.foto;if(want&&img.getAttribute("src")!==want)img.src=want;
     if(v==="3"){fig.insertBefore(txt,$("#fotoLegenda"));txt.classList.add("ov")}
     else if(txt.parentNode!==land){land.insertBefore(txt,fig);txt.classList.remove("ov")}
     $("#vSel").value=v;
