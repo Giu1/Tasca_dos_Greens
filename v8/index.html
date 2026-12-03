@@ -389,12 +389,29 @@ main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   .land[data-v="18"] .prova{font-size:clamp(.8rem,calc(var(--h) * 1.5),1.2rem);margin-top:calc(var(--h) * 1.2)}
 }
 
+/* fundo campo de futebol (parado), escolhido por versão no seletor */
+html{background:var(--board)}
+html[data-fundo] body{background:transparent}
+#campo{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%;display:block}
+#campo[hidden]{display:none}
+html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
+/* seletor maior e mais acima */
+@media (min-width:601px){
+  .vsw{top:calc(84px + env(safe-area-inset-top,0px));bottom:auto;right:calc(20px + env(safe-area-inset-right,0px));padding:8px;gap:6px;font-size:.9rem}
+  .vsw select{font-size:.95rem;padding:9px 14px;max-width:330px}
+  .vsw button{font-size:1.05rem;padding:8px 14px}
+  .apanel{top:calc(146px + env(safe-area-inset-top,0px));bottom:auto;max-height:calc(100vh - 170px)}
+}
+.vsw .fsel{max-width:250px}
+@media (max-width:600px){.vsw .fsel{max-width:96px}.vsw select#vSel{max-width:130px}}
+
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
 </style>
 </head>
 <body>
 
+<canvas id="campo" aria-hidden="true" hidden></canvas>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Tasca dos Greens"><img src="../img/trevo/trevo-96.png" alt="" width="23" height="23"><span>Tasca dos Greens</span></a>
@@ -433,7 +450,7 @@ footer a{color:var(--chalk-dim)}
 </main>
 <div class="grao" aria-hidden="true"></div>
 
-<div class="vsw" id="vsw" role="group" aria-label="Versões da página"><button type="button" id="vPrev" aria-label="Versão anterior">‹</button><select id="vSel" aria-label="Escolher versão"></select><button type="button" id="vNext" aria-label="Versão seguinte">›</button><button type="button" class="abtn" id="aBtn" aria-expanded="false" aria-controls="aPanel" title="Animações">✨</button></div>
+<div class="vsw" id="vsw" role="group" aria-label="Versões da página"><button type="button" id="vPrev" aria-label="Versão anterior">‹</button><select id="vSel" aria-label="Escolher versão"></select><button type="button" id="vNext" aria-label="Versão seguinte">›</button><select id="fSel" class="fsel" aria-label="Fundo desta versão" title="Fundo desta versão"><option value="">Fundo: normal</option><option value="h">Fundo: campo horizontal</option><option value="v">Fundo: campo vertical</option></select><button type="button" class="abtn" id="aBtn" aria-expanded="false" aria-controls="aPanel" title="Animações">✨</button></div>
 <div class="apanel" id="aPanel" hidden><h2>Animações · combina à vontade</h2><div id="aLista"></div><div class="row"><button type="button" id="aTodas">Todas</button><button type="button" id="aNenhuma">Nenhuma</button><button type="button" id="aRepetir">↻ Repetir</button></div></div>
 
 <footer>
@@ -460,7 +477,9 @@ var CONFIG = {
   // Animações ligadas por defeito (escolhe no painel ✨). Nomes: entrada, palavras, brilho, flutuar,
   // moldura, pulsar, luz, trevos, inclinar, contador, maquina, confetes, holofote, zoom, sublinhado,
   // reflexo, balancar, grao, faixa, estrelas. ?anim=entrada,brilho no link força uma combinação.
-  animacoes: ["entrada", "palavras", "brilho", "pulsar"]
+  animacoes: ["entrada", "palavras", "brilho", "pulsar"],
+  // Fundo por versão: "" normal, "h" campo horizontal, "v" campo vertical. Ex.: { 18: "h" }. Também ?fundo=h no link.
+  fundos: {}
 };
 /* =============================================================== */
 (function(){
@@ -487,8 +506,34 @@ var CONFIG = {
     var want=(v==="17"||v==="18")&&CONFIG.fotoCara?CONFIG.fotoCara:CONFIG.foto;if(want&&img.getAttribute("src")!==want)img.src=want;
     if(v==="3"){fig.insertBefore(txt,$("#fotoLegenda"));txt.classList.add("ov")}
     else if(txt.parentNode!==land){land.insertBefore(txt,fig);txt.classList.remove("ov")}
-    $("#vSel").value=v;
+    $("#vSel").value=v;aplicarFundo(v);
     try{localStorage.setItem(VK,v)}catch(e){}}
+  /* ---- fundo: campo de futebol parado (horizontal / vertical), guardado por versão ---- */
+  var FK="tdg-v8-fundo-", cv=$("#campo"), cx=cv.getContext&&cv.getContext("2d"), fundoAtual="";
+  function desenharCampo(modo){if(!cx)return;var DPR=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+    var PL=105,PW=68,hor=modo==="h",c;
+    if(hor)c={x:0,h:15,z:-PW/2-38,F:Math.max(W*.55,H*.9),hy:H*.36};else c={x:0,h:15,z:-PL/2-34,F:Math.max(W,H*1.3)*.62,hy:H*.40};
+    function M(u,w){return hor?[u,w]:[w,u]}
+    function P(u,w){var q=M(u,w),d=q[1]-c.z;if(d<.5)d=.5;return [W/2+(q[0]-c.x)*c.F/d,c.hy+c.h*c.F/d]}
+    function poly(pts,close){cx.beginPath();pts.forEach(function(p,i){var r=P(p[0],p[1]);i?cx.lineTo(r[0],r[1]):cx.moveTo(r[0],r[1])});if(close)cx.closePath()}
+    function rect(u0,w0,u1,w1){poly([[u0,w0],[u1,w0],[u1,w1],[u0,w1]],true)}
+    var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0d0a06");g.addColorStop(.45,"#120e08");g.addColorStop(1,"#0a0805");cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    var hg=cx.createRadialGradient(W/2,c.hy,10,W/2,c.hy,W*.7);hg.addColorStop(0,"rgba(240,178,58,.12)");hg.addColorStop(1,"rgba(0,0,0,0)");cx.fillStyle=hg;cx.fillRect(0,0,W,H);
+    var n=14,sw=PL/n;for(var i=0;i<n;i++){var u0=-PL/2+i*sw;rect(u0,-PW/2-6,u0+sw,PW/2+6);cx.fillStyle=i%2?"rgba(28,52,30,.95)":"rgba(22,42,25,.95)";cx.fill()}
+    cx.lineWidth=1.2;cx.strokeStyle="rgba(214,170,74,.55)";cx.lineJoin="round";
+    rect(-PL/2,-PW/2,PL/2,PW/2);cx.stroke();poly([[0,-PW/2],[0,PW/2]]);cx.stroke();
+    var circ=[];for(var a=0;a<=Math.PI*2+1e-6;a+=Math.PI/36)circ.push([Math.cos(a)*9.15,Math.sin(a)*9.15]);poly(circ);cx.stroke();
+    [-1,1].forEach(function(sg){var gu=sg*PL/2;rect(gu,-20.15,gu-sg*16.5,20.15);cx.stroke();rect(gu,-9.16,gu-sg*5.5,9.16);cx.stroke();rect(gu,-3.66,gu+sg*2,3.66);cx.stroke();
+      var pts=[];for(var a=0;a<=Math.PI*2+1e-6;a+=Math.PI/48){var u=gu-sg*11+Math.cos(a)*9.15,w=Math.sin(a)*9.15;if(sg*(u-(gu-sg*16.5))<0)pts.push([u,w])}
+      pts.sort(function(p,q){return p[1]-q[1]});if(pts.length>1){poly(pts);cx.stroke()}});
+    var fg=cx.createLinearGradient(0,c.hy-10,0,H);fg.addColorStop(0,"rgba(13,10,6,1)");fg.addColorStop(.2,"rgba(13,10,6,.2)");fg.addColorStop(.75,"rgba(13,10,6,.05)");fg.addColorStop(1,"rgba(10,8,5,.85)");cx.fillStyle=fg;cx.fillRect(0,c.hy-10,W,H-c.hy+10);
+    var vg=cx.createRadialGradient(W/2,H*.5,Math.min(W,H)*.3,W/2,H*.5,Math.max(W,H)*.8);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.6)");cx.fillStyle=vg;cx.fillRect(0,0,W,H)}
+  var qf=(location.search.match(/[?&]fundo=([hv]?)(?:&|$)/)||[])[1];
+  function aplicarFundo(v,novo){var f;if(novo!=null){f=novo;try{localStorage.setItem(FK+v,f)}catch(e){}}
+    else if(qf!=null)f=qf;else{var sf=null;try{sf=localStorage.getItem(FK+v)}catch(e){}f=sf!=null?sf:((CONFIG.fundos||{})[v]||"")}
+    fundoAtual=f;$("#fSel").value=f;cv.hidden=!f;if(f){document.documentElement.setAttribute("data-fundo",f);desenharCampo(f)}else document.documentElement.removeAttribute("data-fundo")}
+  var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(fundoAtual)desenharCampo(fundoAtual)},120)});
+  $("#fSel").addEventListener("change",function(){qf=null;aplicarFundo(land.getAttribute("data-v"),this.value)});
   $("#vSel").innerHTML=Object.keys(NOMES).map(function(k){return '<option value="'+k+'">'+NOMES[k]+'</option>'}).join("");
   var qv=(location.search.match(/[?&]v=(\d+)/)||[])[1], sv=null;
   try{sv=localStorage.getItem(VK)}catch(e){}
