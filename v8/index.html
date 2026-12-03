@@ -417,6 +417,34 @@ html[data-fundo] main:has(.land[data-v="13"]){background:transparent}
 }
 @media (max-width:899px){.land[data-v="18"] .mk-mesa{order:1;height:auto;padding:4px 16px 14px}.land[data-v="18"] .txt{order:0}.land[data-v="18"] .acao{order:2}}
 
+/* V18 (nova): a mesa original é o fundo do boletim. Os cantos do talão = os cantos da mesa;
+   o título fica no espaço vazio entre as cervejas; subtítulo e botão entre as pernas da mesa. */
+.land.land[data-v="18"]{--sw:min(50vw,calc(var(--h) * 125));display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-template-areas:"foto txt" "foto acao";justify-content:center;align-content:center;column-gap:clamp(30px,4vw,110px);text-align:center}
+.land.land[data-v="18"]::before{content:"";grid-column:2;grid-row:1 / 3;z-index:-1;align-self:stretch;justify-self:stretch;border-radius:24px;background:url("../vfinal/img/mesa-final.webp") 0 0 / 100% 100% no-repeat,radial-gradient(60% 50% at 50% 30%,rgba(240,178,58,.14),transparent 70%),linear-gradient(180deg,#0f1d16,#0a140f);box-shadow:0 0 0 1px rgba(157,255,201,.18),0 40px 80px -30px #000}
+.land.land[data-v="18"] .mk-caneca,.land.land[data-v="18"] .mk-mesa{display:none!important}
+.land.land[data-v="18"] .foto{grid-area:foto;margin:0;align-self:center}
+.land.land[data-v="18"] .txt{grid-area:txt;width:var(--sw);height:calc(var(--sw) * .62 * .71);box-sizing:border-box;background:none;border-radius:24px 24px 0 0;padding:calc(var(--sw) * .022) calc(var(--sw) * .365) 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;align-self:end}
+.land.land[data-v="18"] .txt::before{border:0;padding:0;margin:0 0 calc(var(--sw) * .028);font-size:max(.58rem,calc(var(--sw) * .0105));letter-spacing:.16em;white-space:nowrap}
+.land.land[data-v="18"] .eyebrow{font-size:max(.56rem,calc(var(--sw) * .0098));letter-spacing:.12em;white-space:nowrap;margin-bottom:calc(var(--sw) * .034)}
+.land.land[data-v="18"] h1{font-size:calc(var(--sw) * .064);line-height:.9;margin:0}
+.land.land[data-v="18"] .acao{grid-area:acao;width:var(--sw);height:calc(var(--sw) * .62 * .29);box-sizing:border-box;background:none;box-shadow:none;border-radius:0 0 24px 24px;border-top:2px dashed rgba(240,178,58,.35);padding:calc(var(--sw) * .014) calc(var(--sw) * .17) calc(var(--sw) * .012);justify-content:center;align-self:start}
+.land.land[data-v="18"] .acao .sub{margin:0 0 calc(var(--sw) * .016);font-size:max(.82rem,calc(var(--sw) * .0165));line-height:1.45;color:#e2d9c6;max-width:none;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.land.land[data-v="18"] .cta{margin:0;font-size:max(.9rem,calc(var(--sw) * .018));padding:.85em 2em}
+.land.land[data-v="18"] .prova{margin-top:calc(var(--sw) * .01);font-size:max(.75rem,calc(var(--sw) * .012))}
+@media (max-width:899px){
+  .land.land[data-v="18"]{--sw:92vw;grid-template-columns:auto;grid-template-rows:auto auto auto;grid-template-areas:"foto" "txt" "acao";row-gap:0}
+  .land.land[data-v="18"]::before{grid-column:1;grid-row:2 / 4}
+  .land.land[data-v="18"] .foto{margin-bottom:22px;width:min(300px,70vw);justify-self:center}
+  .land.land[data-v="18"] .txt{height:calc(var(--sw) * .78 * .7);padding:calc(var(--sw) * .03) calc(var(--sw) * .27) 0}
+  .land.land[data-v="18"] h1{font-size:calc(var(--sw) * .095)}
+  .land.land[data-v="18"] .acao{height:auto;min-height:calc(var(--sw) * .78 * .3);padding:12px 18% 14px}
+  .land.land[data-v="18"]::before{background-position:0 100%,0 0,0 0;background-size:100% 84%,auto,auto}
+  .land.land[data-v="18"] .txt{height:calc(var(--sw) * .74);padding-top:14px}
+  .land.land[data-v="18"] .txt::before{margin-bottom:8px}
+  .land.land[data-v="18"] .eyebrow{margin-bottom:calc(var(--sw) * .1)}
+  .land.land[data-v="18"] .acao .sub{font-size:.8rem;margin-bottom:10px}
+}
+
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:.8rem;color:var(--chalk-dim);text-align:center}
 footer a{color:var(--chalk-dim)}
 </style>
@@ -463,7 +491,7 @@ footer a{color:var(--chalk-dim)}
 </main>
 <div class="grao" aria-hidden="true"></div>
 
-<div class="vsw" id="vsw" role="group" aria-label="Versões da página"><button type="button" id="vPrev" aria-label="Versão anterior">‹</button><select id="vSel" aria-label="Escolher versão"></select><button type="button" id="vNext" aria-label="Versão seguinte">›</button><select id="fSel" class="fsel" aria-label="Fundo desta versão" title="Fundo desta versão"><option value="">Fundo: normal</option><option value="h">Fundo: campo horizontal</option><option value="v">Fundo: campo vertical</option><option value="d">Fundo: campo diagonal</option></select><button type="button" class="abtn" id="aBtn" aria-expanded="false" aria-controls="aPanel" title="Animações">✨</button></div>
+<div class="vsw" id="vsw" role="group" aria-label="Versões da página"><button type="button" id="vPrev" aria-label="Versão anterior">‹</button><select id="vSel" aria-label="Escolher versão"></select><button type="button" id="vNext" aria-label="Versão seguinte">›</button><select id="fSel" class="fsel" aria-label="Fundo desta versão" title="Fundo desta versão"><option value="">Fundo: normal</option><option value="h">Fundo: campo de cima (2D)</option><option value="v">Fundo: campo vertical</option><option value="d">Fundo: campo diagonal</option></select><button type="button" class="abtn" id="aBtn" aria-expanded="false" aria-controls="aPanel" title="Animações">✨</button></div>
 <div class="apanel" id="aPanel" hidden><h2>Animações · combina à vontade</h2><div id="aLista"></div><div class="row"><button type="button" id="aTodas">Todas</button><button type="button" id="aNenhuma">Nenhuma</button><button type="button" id="aRepetir">↻ Repetir</button></div></div>
 
 <footer>
@@ -517,13 +545,33 @@ var CONFIG = {
   var land=$("#land"), txt=$("#txt"), VK="tdg-v8-versao", sw=$("#vsw");
   function setV(v){v=NOMES[v]?String(v):"1";land.setAttribute("data-v",v);
     var want=(v==="17"||v==="18")&&CONFIG.fotoCara?CONFIG.fotoCara:CONFIG.foto;if(want&&img.getAttribute("src")!==want)img.src=want;
+    var sub=$("#subtitulo"),acao=$(".acao");
+    if(v==="18"){if(sub.parentNode!==acao)acao.insertBefore(sub,acao.firstChild)}else if(sub.parentNode!==txt)txt.appendChild(sub);
     if(v==="3"){fig.insertBefore(txt,$("#fotoLegenda"));txt.classList.add("ov")}
     else if(txt.parentNode!==land){land.insertBefore(txt,fig);txt.classList.remove("ov")}
     $("#vSel").value=v;aplicarFundo(v);
     try{localStorage.setItem(VK,v)}catch(e){}}
   /* ---- fundo: campo de futebol parado (horizontal / vertical), guardado por versão ---- */
   var FK="tdg-v8-fundo-", cv=$("#campo"), cx=cv.getContext&&cv.getContext("2d"), fundoAtual="";
+  /* campo visto de cima (2D): as linhas do campo delimitam o ecrã */
+  function campo2D(W,H){var PL=105,PW=68,rot=H>W,LW=rot?H:W,LH=rot?W:H,m=Math.max(14,Math.min(LW,LH)*.035),sx=(LW-2*m)/PL,sy=(LH-2*m)/PW;
+    cx.save();if(rot){cx.translate(W,0);cx.rotate(Math.PI/2)}
+    var g=cx.createLinearGradient(0,0,0,LH);g.addColorStop(0,"#13261a");g.addColorStop(1,"#0f1f15");cx.fillStyle=g;cx.fillRect(0,0,LW,LH);
+    var n=16,sw=LW/n;for(var i=0;i<n;i++){cx.fillStyle=i%2?"rgba(28,52,30,.9)":"rgba(22,42,25,.9)";cx.fillRect(i*sw,0,sw+1,LH)}
+    function X(u){return m+(u+PL/2)*sx}function Y(w){return m+(w+PW/2)*sy}
+    cx.lineWidth=Math.max(1.2,Math.min(LW,LH)*.0022);cx.strokeStyle="rgba(214,170,74,.55)";
+    function R(u0,w0,u1,w1){cx.strokeRect(Math.min(X(u0),X(u1)),Math.min(Y(w0),Y(w1)),Math.abs(X(u1)-X(u0)),Math.abs(Y(w1)-Y(w0)))}
+    R(-PL/2,-PW/2,PL/2,PW/2);cx.beginPath();cx.moveTo(X(0),Y(-PW/2));cx.lineTo(X(0),Y(PW/2));cx.stroke();
+    cx.beginPath();cx.ellipse(X(0),Y(0),9.15*sx,9.15*sy,0,0,Math.PI*2);cx.stroke();
+    cx.beginPath();cx.arc(X(0),Y(0),Math.max(2,cx.lineWidth*1.6),0,7);cx.fillStyle="rgba(214,170,74,.6)";cx.fill();
+    [-1,1].forEach(function(sg){var gu=sg*PL/2;R(gu,-20.15,gu-sg*16.5,20.15);R(gu,-9.16,gu-sg*5.5,9.16);
+      cx.beginPath();cx.arc(X(gu-sg*11),Y(0),Math.max(2,cx.lineWidth*1.4),0,7);cx.fill();
+      var a=Math.acos(5.5/9.15);cx.beginPath();if(sg<0)cx.ellipse(X(gu-sg*11),Y(0),9.15*sx,9.15*sy,0,-a,a);else cx.ellipse(X(gu-sg*11),Y(0),9.15*sx,9.15*sy,0,Math.PI-a,Math.PI+a);cx.stroke();
+      [-1,1].forEach(function(sw2){cx.beginPath();cx.ellipse(X(gu),Y(sw2*PW/2),1*sx,1*sy,0,sg<0?(sw2<0?0:-Math.PI/2):(sw2<0?Math.PI/2:Math.PI),sg<0?(sw2<0?Math.PI/2:0):(sw2<0?Math.PI:Math.PI*1.5));cx.stroke()})});
+    cx.restore();
+    var vg=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.25,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,"rgba(8,6,4,.25)");vg.addColorStop(1,"rgba(8,6,4,.7)");cx.fillStyle=vg;cx.fillRect(0,0,W,H)}
   function desenharCampo(modo){if(!cx)return;var DPR=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+    if(modo==="h"){campo2D(W,H);return}
     var PL=105,PW=68,hor=modo==="h",dia=modo==="d",c,ang=dia?-.62:0,ca=Math.cos(ang),sa=Math.sin(ang);
     /* câmara alta e horizonte perto do topo, para o relvado encher o ecrã todo */
     if(hor)c={x:0,h:34,z:-PW/2-14,F:Math.max(W*.5,H*.95),hy:H*.06};
