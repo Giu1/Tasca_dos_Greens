@@ -69,3 +69,7 @@
 .ct-big{text-align:center;display:grid;gap:12px;justify-items:center;padding:8px 0}
 .ct-big .em{font-size:2.6rem;line-height:1}
 @media (max-width:420px){.ct-card{padding:22px 16px 18px}.ct-head h2{font-size:1.6rem}}
+.ct-perks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ct-perks li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.9rem;color:var(--chalk-dim,#b6a993)}
+.ct-perks li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--gold,#f0b23a);color:var(--gold,#f0b23a);font-size:.7rem}
+.ct-tg{display:grid;justify-items:center}
