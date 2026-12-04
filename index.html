@@ -450,7 +450,10 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 /* menu alinhado com o texto do topo (logo por cima de "Tipster profissional") */
 @media (min-width:761px){header .wrap.nav{max-width:none;padding-left:calc(var(--cx) + max(16px,var(--W) * .105));padding-right:calc(var(--cx) + max(16px,var(--W) * .06))}}
 /* Mesa Privada 24H diária */
-.mesa24{border-top:1px solid var(--line)}
+/* transições suaves entre secções: sem linhas, cada secção funde-se na cor de fundo da seguinte */
+.mesa24{border:0!important;background:linear-gradient(180deg,var(--board) 0,rgba(11,8,5,0) 180px,rgba(11,8,5,0) calc(100% - 180px),var(--board) 100%),radial-gradient(ellipse at 75% 35%,rgba(240,178,58,.24),transparent 55%),radial-gradient(ellipse at 0% 80%,rgba(86,201,141,.10),transparent 55%),var(--board)}
+.h9{border-bottom:0!important}
+.h9 .fim9{position:absolute;left:0;right:0;bottom:0;height:22%;z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--board),rgba(11,8,5,0))}
 .mesa24 .mesa-tit{margin-top:14px;font-size:clamp(3rem,8vw,6.4rem)}
 .mesa24 .mesa-tit em{color:var(--gold);font-style:italic}
 @media (max-width:820px){.logo img.logo-trevo{width:30px!important;height:30px!important}}
@@ -550,6 +553,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 
   <!-- 1 · TOPO V3: header da /v9 (foto do tipster). Textos aqui; imagens em v9/img -->
   <section class="h9" data-hero="3" hidden>
+    <div class="fim9" aria-hidden="true"></div>
     <div class="arte"><img src="v9/img/tipster-cadeira.webp" alt="Tipster da Tasca dos Greens sentado numa cadeira" fetchpriority="high"></div>
     <div class="t9">
       <span class="p9">Tipster profissional</span>
