@@ -31,6 +31,7 @@
 <style>
 /* v3: same tavern-at-night look as the main site, rebuilt around the new master crest. */
 :root{
+  --W:min(100vw,1640px); --cx:max(0px,calc((100vw - 1640px) / 2));
   --board:#0b0805; --board-deep:#14100b; --panel:#1a150f; --card2:#221b13; --line:rgba(255,236,200,.10); --line2:rgba(255,236,200,.18);
   --chalk:#f6efe2; --chalk-dim:#b6a993; --dim:#7d725f; --green2:#2fa86b; --gold:#f0b23a; --green:#56c98d; --red:#e5644e;
   --paper:#f4efe2; --ink:#1b2620; --wood:#5a3b22;
@@ -446,6 +447,12 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(48px + env(safe-
 .logo img.logo-trevo{width:23px!important;height:23px!important;object-fit:contain;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:0!important;transform:translateY(-1px);filter:drop-shadow(0 0 10px rgba(86,201,141,.35))}
 @media (max-width:820px){.logo img.logo-trevo{width:17px!important;height:17px!important}}
 .logo:has(.logo-trevo){gap:9px}
+/* menu alinhado com o texto do topo (logo por cima de "Tipster profissional") */
+@media (min-width:761px){header .wrap.nav{max-width:none;padding-left:calc(var(--cx) + max(16px,var(--W) * .105));padding-right:calc(var(--cx) + max(16px,var(--W) * .06))}}
+/* Mesa Privada 24H diária */
+.mesa24{border-top:1px solid var(--line)}
+.mesa24 .mesa-tit{margin-top:14px;font-size:clamp(3rem,8vw,6.4rem)}
+.mesa24 .mesa-tit em{color:var(--gold);font-style:italic}
 @media (max-width:820px){.logo img.logo-trevo{width:30px!important;height:30px!important}}
 /* botão do menu: "Entrar" com o ícone do Telegram, azul Telegram */
 .nav .btn.tgbtn{gap:.5em;background:#2aabee;border-color:#2aabee;color:#fff;box-shadow:0 8px 22px -10px rgba(42,171,238,.8)}
@@ -527,12 +534,15 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Tasca dos Greens, início"><img class="logo-trevo" src="img/trevo/trevo-96.png" alt="" width="42" height="42"><span>Tasca dos Greens</span></a>
     <ul>
+      <li><a href="#top">Início</a></li>
+      <li><a href="#mesa">Mesa Privada</a></li>
+      <li><a href="#feedbacks">Feedbacks</a></li>
       <li><a href="#ementa">Ementa VIP</a></li>
       <li><a href="#investimento">Jogo do Dia</a></li>
       <li><a href="#parceiros">Parceiros</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn solid tgbtn" data-tg href="https://t.me/" target="_blank" rel="noopener" aria-label="Entrar no Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4z"/></svg>Entrar</a>
+    <a class="btn solid tgbtn" data-tg href="https://t.me/" target="_blank" rel="noopener" aria-label="Entrar grátis no grupo do Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5l18.9-7.3c.9-.3 1.6.2 1.4 1.4z"/></svg>Grátis</a>
   </div>
 </header>
 
@@ -609,6 +619,39 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
       </div>
     </div>
     <div class="wrap"><div class="stats"><div><b data-members>2.800+</b><span>membros no canal grátis</span></div><div><b>4</b><span>casas parceiras</span></div><div><b>0 €</b><span>para entrar no VIP</span></div></div></div>
+  </section>
+
+  <!-- MESA PRIVADA 24H: todos os dias, entradas até à hora de fecho (CONFIG.mesa). O contador recomeça sozinho todos os dias. -->
+  <section class="hero hpromo mesa24" id="mesa">
+    <div class="wrap hp-grid">
+      <div>
+        <span class="pill" id="mesaPill">Todos os dias · entradas até às 16h</span>
+        <p class="eyebrow" style="margin-top:22px">Grupo exclusivo · dura 24 horas</p>
+        <h2 class="mesa-tit">Mesa <em>Privada</em> 24H</h2>
+        <p class="lede">Uma mesa privada nova todos os dias. Dura 24 horas e as entradas fecham às 16h. Mais boletins do que em qualquer outro grupo da Tasca, com feedback ao extremo em cada aposta.</p>
+        <ul class="hp-list">
+          <li><b>Mais boletins</b><span>do que o canal grátis e o VIP juntos</span></li>
+          <li><b>Feedback ao extremo</b><span>análise, acompanhamento e respostas em cada aposta</span></li>
+          <li><b>Todos os dias</b><span>entras até às 16h e a mesa dura 24 horas</span></li>
+        </ul>
+      </div>
+      <div class="hp-card">
+        <img src="vfinal/img/caneca-final.png" alt="Caneca da Tasca dos Greens" width="190" height="210" loading="lazy">
+        <p class="hp-when" id="mesaWhen">Entradas fecham em</p>
+        <div class="promo-clock hp-clock" id="mesaClock"><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
+        <p class="hp-dates" id="mesaDates">Hoje às 16:00</p>
+        <a class="btn gold hp-cta" id="mesaLink" href="https://t.me/" target="_blank" rel="noopener" style="width:100%;margin-top:18px">Entrar na mesa</a>
+        <p class="promo-rg">+18 · Joga com responsabilidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACKS (referências): escondido até haver mensagens verdadeiras. CONFIG.mostrarFeedbacks:true para mostrar. -->
+  <section id="feedbacks" hidden>
+    <div class="wrap">
+      <div class="sec-head center"><p class="eyebrow">Feedbacks</p><h2>O que dizem <em>à mesa</em></h2></div>
+      <p style="text-align:center;color:var(--chalk-dim)">Em breve: mensagens reais de quem está no grupo.</p>
+    </div>
   </section>
 
   <!-- 1b · INVESTIMENTO DO DIA (troca a imagem todos os dias: CONFIG.investimento no fim da página) -->
@@ -736,6 +779,14 @@ var CONFIG = {
     imagem: "vfinal/img/investimento-do-dia.jpg",
     texto: "Investimento do dia: 5 stakes no Barcelona – Atlético de Madrid"
   },
+  // MESA PRIVADA 24H diária: secção com contador que recomeça todos os dias (hora de Lisboa). ativo:false esconde a secção e o link no menu.
+  mesa: {
+    ativo: true,
+    horaFecho: 16,   // entradas até às 16h (Lisboa); depois o contador passa para o dia seguinte
+    link: "https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20entrar%20na%20mesa%20privada%2024H."
+  },
+  // FEEDBACKS (referências): false até haver mensagens verdadeiras para mostrar
+  mostrarFeedbacks: false,
   promo: {
     ativo: false,   // Mesa Privada 24H terminou (3/12). Põe true e muda as datas para voltar a usar.
     inicio: "2026-12-03T14:00:00+00:00",   // começo: quinta 3/12 às 14:00 (Lisboa/GMT+0); antes disso mostra "Abre em"
@@ -799,6 +850,24 @@ var CONFIG = {
   /* ---- Ementa VIP (liga/desliga) ---- */
   if(CONFIG.mostrarEmenta===false){var em=$("#ementa");if(em){em.hidden=true;var nx=em.nextElementSibling;if(nx&&nx.classList.contains("marquee"))nx.style.display="none"}
     $$('a[href="#ementa"]').forEach(function(a){var li=a.closest("header li");if(li)li.hidden=true;else a.setAttribute("href","#parceiros")});}
+
+  /* ---- Mesa Privada 24H diária ---- */
+  (function(){var M=CONFIG.mesa||{},sec=$("#mesa");if(!sec)return;
+    if(M.ativo===false){sec.hidden=true;$$('a[href="#mesa"]').forEach(function(a){var li=a.closest("header li");if(li)li.hidden=true;else a.hidden=true});return}
+    var H=+M.horaFecho||16,hh=(H<10?"0":"")+H;$("#mesaLink").href=M.link||CONFIG.telegram;
+    $("#mesaPill").textContent="Todos os dias · entradas até às "+H+"h";
+    var fmt;try{fmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"})}catch(e){}
+    function agora(){var d=new Date();if(!fmt)return d.getHours()*3600+d.getMinutes()*60+d.getSeconds();var p={};fmt.formatToParts(d).forEach(function(x){p[x.type]=+x.value});return p.hour*3600+p.minute*60+p.second}
+    function pad(n){return (n<10?"0":"")+n}
+    var b=$$("#mesaClock b");
+    function tick(){var t=H*3600-agora(),hoje=t>0;if(!hoje)t+=86400;
+      b[0].textContent=pad(Math.floor(t/3600));b[1].textContent=pad(Math.floor(t%3600/60));b[2].textContent=pad(t%60);
+      $("#mesaDates").textContent=(hoje?"Hoje":"Amanhã")+" às "+hh+":00 (hora de Lisboa)";
+      $("#mesaWhen").textContent=hoje?"Entradas fecham em":"Próxima mesa: entradas até amanhã";}
+    tick();setInterval(tick,1000);
+  })();
+  if(CONFIG.mostrarFeedbacks===true)$("#feedbacks").hidden=false;
+  else $$('a[href="#feedbacks"]').forEach(function(a){var li=a.closest("header li");if(li)li.hidden=true;else a.hidden=true});
 
   /* ---- Parceiros e faixas (liga/desliga) ---- */
   if(CONFIG.mostrarParceiros===false){var pa=$("#parceiros");if(pa)pa.hidden=true;var fq=$("#faq");if(fq)fq.style.paddingTop="";
