@@ -726,6 +726,10 @@ var CONFIG = {
   // PROMOÇÃO ESPECIAL (pop-up). ativo:false desliga tudo. Também dá para testar com ?promo=on / ?promo=off no link.
   // EMENTA VIP: false esconde a secção (e o link no menu). Põe true para voltar a mostrar.
   mostrarEmenta: false,
+  // PARCEIROS: false esconde a secção "Escolhe a tua casa" e o link "Parceiros" no menu. Põe true para voltar a mostrar.
+  mostrarParceiros: false,
+  // FAIXAS AMARELAS a passar (marquees): false esconde-as. Põe true para voltar a mostrar.
+  mostrarFaixas: false,
   // INVESTIMENTO DO DIA: troca a imagem todos os dias (põe o ficheiro em vfinal/img/ e muda aqui). ativo:false esconde a secção.
   investimento: {
     ativo: false,
@@ -795,6 +799,11 @@ var CONFIG = {
   /* ---- Ementa VIP (liga/desliga) ---- */
   if(CONFIG.mostrarEmenta===false){var em=$("#ementa");if(em){em.hidden=true;var nx=em.nextElementSibling;if(nx&&nx.classList.contains("marquee"))nx.style.display="none"}
     $$('a[href="#ementa"]').forEach(function(a){var li=a.closest("header li");if(li)li.hidden=true;else a.setAttribute("href","#parceiros")});}
+
+  /* ---- Parceiros e faixas (liga/desliga) ---- */
+  if(CONFIG.mostrarParceiros===false){var pa=$("#parceiros");if(pa)pa.hidden=true;var fq=$("#faq");if(fq)fq.style.paddingTop="";
+    $$('a[href="#parceiros"]').forEach(function(a){var li=a.closest("header li");if(li)li.hidden=true;else a.hidden=true});}
+  if(CONFIG.mostrarFaixas===false)$$(".marquee").forEach(function(m){m.style.display="none"});
 
   /* ---- Investimento do Dia ---- */
   (function(){var I=CONFIG.investimento||{},sec=$("#investimento");if(!sec)return;if(I.ativo===false){sec.hidden=true;$$('a[href="#investimento"]').forEach(function(a){var li=a.closest("header li");if(li)li.hidden=true});return}
