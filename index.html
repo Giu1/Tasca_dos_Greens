@@ -719,7 +719,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
       <div class="mesa-final rv">
         <img class="mesa-tbl" src="vfinal/img/mesa-final.webp" alt="Mesa da Tasca com quatro cervejas e petiscos" width="1100" height="553" loading="lazy">
         <h2>Há mesa <em>livre.</em></h2>
-        <a class="btn solid" href="https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20mesa%20privada." target="_blank" rel="noopener">Entrar na mesa</a>
+        <a class="btn solid" id="mesaLink2" href="https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20mesa%20privada." target="_blank" rel="noopener">Entrar na mesa</a>
       </div>
     </div>
   </section>
@@ -787,7 +787,11 @@ var CONFIG = {
   mesa: {
     ativo: true,
     horaFecho: 16,   // entradas até às 16h (Lisboa); depois o contador passa para o dia seguinte
-    link: "https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20entrar%20na%20mesa%20privada%2024H."
+    link: "https://t.me/donotasca?text=Ol%C3%A1!%20Quero%20entrar%20na%20mesa%20privada%2024H.",
+    // links só para um dia (data de Lisboa, AAAA-MM-DD): nesse dia os dois botões "Entrar na mesa" vão para este link; nos outros dias voltam ao normal
+    linksPorDia: {
+      "2026-12-05": "https://t.me/+kKCjDX8hV9Y0N2I0"
+    }
   },
   // FEEDBACKS (referências): false até haver mensagens verdadeiras para mostrar
   mostrarFeedbacks: false,
@@ -858,7 +862,10 @@ var CONFIG = {
   /* ---- Mesa Privada 24H diária ---- */
   (function(){var M=CONFIG.mesa||{},sec=$("#mesa");if(!sec)return;
     if(M.ativo===false){sec.hidden=true;$$('a[href="#mesa"]').forEach(function(a){var li=a.closest("header li");if(li)li.hidden=true;else a.hidden=true});return}
-    var H=+M.horaFecho||16,hh=(H<10?"0":"")+H;$("#mesaLink").href=M.link||CONFIG.telegram;
+    var H=+M.horaFecho||16,hh=(H<10?"0":"")+H,l2=$("#mesaLink2"),l2base=l2?l2.href:"";
+    function hojeLx(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return ""}}
+    function links(){var d=(M.linksPorDia||{})[hojeLx()];$("#mesaLink").href=d||M.link||CONFIG.telegram;if(l2)l2.href=d||l2base}
+    links();setInterval(links,60000);
     $("#mesaPill").textContent="Todos os dias · entradas até às "+H+"h";
     var fmt;try{fmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"})}catch(e){}
     function agora(){var d=new Date();if(!fmt)return d.getHours()*3600+d.getMinutes()*60+d.getSeconds();var p={};fmt.formatToParts(d).forEach(function(x){p[x.type]=+x.value});return p.hour*3600+p.minute*60+p.second}
